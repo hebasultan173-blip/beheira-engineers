@@ -1,0 +1,1781 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="المكتبة الرقمية الهندسية لنقابة المهندسين بالبحيرة - مرجعك الشامل للكتب والمعايير والأبحاث الهندسية" />
+  <title>المكتبة الرقمية الهندسية | نقابة المهندسين بالبحيرة</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6.5 -->
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --blue-dark: #1E5F8A;
+      --blue-mid:  #3B82B6;
+      --orange:    #E67E22;
+      --bg:        #F4F7FA;
+      --white:     #ffffff;
+      --gray-100:  #f8f9fa;
+      --gray-200:  #e9ecef;
+      --gray-600:  #6c757d;
+      --gray-800:  #343a40;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,.08);
+      --shadow-md: 0 6px 24px rgba(0,0,0,.12);
+      --radius:    12px;
+      --transition: .3s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--gray-800);
+      line-height: 1.7;
+      direction: rtl;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    .section { padding: 5rem 0; }
+    .section-alt { background: var(--white); }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      background: var(--blue-dark);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,.2);
+    }
+    .header-top {
+      background: rgba(0,0,0,.2);
+      padding: .4rem 0;
+      font-size: .82rem;
+      color: rgba(255,255,255,.85);
+    }
+    .header-top .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .header-top-info { display: flex; gap: 1.5rem; align-items: center; }
+    .header-top-info span { display: flex; align-items: center; gap: .4rem; }
+    .header-top-social { display: flex; gap: .6rem; }
+    .header-top-social a {
+      color: rgba(255,255,255,.75);
+      font-size: .9rem;
+      transition: color var(--transition);
+    }
+    .header-top-social a:hover { color: var(--orange); }
+
+    .header-main { padding: 1rem 0; }
+    .header-main .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .logo { display: flex; align-items: center; gap: .9rem; }
+    .logo-icon {
+      width: 56px; height: 56px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; color: var(--white);
+      flex-shrink: 0;
+    }
+    .logo-text { color: var(--white); }
+    .logo-text h1 { font-size: 1.1rem; font-weight: 800; line-height: 1.3; }
+    .logo-text span { font-size: .78rem; opacity: .85; }
+
+    .main-nav ul { display: flex; gap: .3rem; align-items: center; }
+    .main-nav a {
+      color: rgba(255,255,255,.9);
+      font-size: .9rem;
+      font-weight: 600;
+      padding: .5rem .85rem;
+      border-radius: 6px;
+      transition: background var(--transition), color var(--transition);
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .main-nav a:hover, .main-nav a.active { background: var(--orange); color: var(--white); }
+    .main-nav .has-dropdown { position: relative; }
+    .main-nav .dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      min-width: 200px;
+      overflow: hidden;
+      z-index: 999;
+    }
+    .main-nav .has-dropdown:hover .dropdown { display: block; }
+    .main-nav .dropdown a {
+      color: var(--gray-800);
+      padding: .65rem 1rem;
+      border-radius: 0;
+      display: flex; align-items: center; gap: .5rem;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: .88rem;
+    }
+    .main-nav .dropdown a:last-child { border-bottom: none; }
+    .main-nav .dropdown a:hover { background: var(--bg); color: var(--blue-dark); }
+
+    .header-cta { background: var(--orange); color: var(--white) !important; border-radius: 8px !important; font-weight: 700 !important; }
+    .header-cta:hover { background: #d35400 !important; }
+
+    .menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.6rem; cursor: pointer; }
+
+    /* ===== PAGE BANNER ===== */
+    .page-banner {
+      background: linear-gradient(135deg, #0f2f45 0%, var(--blue-dark) 50%, var(--blue-mid) 100%);
+      padding: 4rem 0 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .page-banner-content { position: relative; z-index: 1; }
+    .page-banner-icon {
+      width: 80px; height: 80px;
+      background: rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; color: var(--white);
+      margin-bottom: 1.2rem;
+      border: 2px solid rgba(255,255,255,.3);
+    }
+    .page-banner h2 { font-size: 2.2rem; font-weight: 800; color: var(--white); margin-bottom: .6rem; line-height: 1.4; }
+    .page-banner p { color: rgba(255,255,255,.85); font-size: 1.1rem; max-width: 600px; }
+    .breadcrumb {
+      display: flex; align-items: center; gap: .5rem;
+      margin-top: 1.5rem;
+      font-size: .88rem; color: rgba(255,255,255,.75);
+    }
+    .breadcrumb a { color: rgba(255,255,255,.85); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--orange); }
+    .breadcrumb .sep { font-size: .75rem; }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-header h3 { font-size: 2rem; font-weight: 800; color: var(--blue-dark); margin-bottom: .6rem; }
+    .section-header p { color: var(--gray-600); font-size: 1.05rem; }
+    .section-header .line { width: 60px; height: 4px; background: var(--orange); border-radius: 2px; margin: .8rem auto; }
+
+    /* ===== SEARCH BAR ===== */
+    .search-section {
+      background: var(--white);
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .search-wrapper { max-width: 700px; margin: 0 auto; }
+    .search-box {
+      display: flex;
+      background: var(--bg);
+      border: 2px solid var(--gray-200);
+      border-radius: 50px;
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .search-box:focus-within {
+      border-color: var(--blue-mid);
+      box-shadow: 0 0 0 4px rgba(59,130,182,.15);
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: none;
+      padding: .9rem 1.5rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      color: var(--gray-800);
+      outline: none;
+    }
+    .search-box input::placeholder { color: var(--gray-600); }
+    .search-box button {
+      background: var(--blue-dark);
+      color: var(--white);
+      border: none;
+      padding: .9rem 1.8rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; gap: .5rem;
+      transition: background var(--transition);
+    }
+    .search-box button:hover { background: var(--blue-mid); }
+    .search-tags { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem; }
+    .search-tag {
+      background: var(--bg);
+      border: 1px solid var(--gray-200);
+      color: var(--gray-600);
+      font-size: .82rem;
+      padding: .3rem .9rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Cairo', sans-serif;
+    }
+    .search-tag:hover { background: var(--blue-dark); color: var(--white); border-color: var(--blue-dark); }
+
+    /* ===== TABS ===== */
+    .tabs-nav {
+      display: flex;
+      gap: .5rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: .5rem;
+      box-shadow: var(--shadow-sm);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .tab-btn {
+      padding: .65rem 1.4rem;
+      border-radius: 8px;
+      border: none;
+      background: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .tab-btn:hover { background: var(--bg); color: var(--blue-dark); }
+    .tab-btn.active { background: var(--blue-dark); color: var(--white); box-shadow: 0 4px 12px rgba(30,95,138,.3); }
+    .tab-btn .count {
+      background: rgba(255,255,255,.25);
+      padding: .1rem .45rem;
+      border-radius: 10px;
+      font-size: .78rem;
+    }
+    .tab-btn:not(.active) .count { background: var(--gray-200); color: var(--gray-800); }
+    .tab-panel { display: none; animation: fadeIn .3s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== BOOKS GRID ===== */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .book-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .book-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+
+    .book-cover {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      position: relative;
+    }
+    .book-cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.03);
+    }
+    .book-category-badge {
+      position: absolute;
+      top: .7rem;
+      right: .7rem;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: .25rem .65rem;
+      border-radius: 20px;
+      color: var(--white);
+    }
+    .book-free-badge {
+      position: absolute;
+      top: .7rem;
+      left: .7rem;
+      background: #27ae60;
+      color: var(--white);
+      font-size: .72rem;
+      font-weight: 700;
+      padding: .25rem .65rem;
+      border-radius: 20px;
+      display: flex; align-items: center; gap: .2rem;
+    }
+
+    .book-body { padding: 1.1rem; flex: 1; display: flex; flex-direction: column; }
+    .book-body h4 { font-size: .95rem; font-weight: 700; color: var(--blue-dark); margin-bottom: .4rem; line-height: 1.4; }
+    .book-author { font-size: .82rem; color: var(--gray-600); margin-bottom: .4rem; display: flex; align-items: center; gap: .3rem; }
+    .book-meta { display: flex; gap: .6rem; font-size: .78rem; color: var(--gray-600); margin-bottom: .9rem; flex-wrap: wrap; }
+    .book-meta span { display: flex; align-items: center; gap: .25rem; }
+
+    .book-actions { display: flex; gap: .5rem; margin-top: auto; }
+    .btn-read, .btn-download {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center; gap: .4rem;
+      padding: .55rem .4rem;
+      border-radius: 7px;
+      font-family: 'Cairo', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-read { background: var(--blue-dark); color: var(--white); }
+    .btn-read:hover { background: var(--blue-mid); }
+    .btn-download { background: var(--bg); color: var(--blue-dark); border: 2px solid var(--blue-dark); }
+    .btn-download:hover { background: var(--blue-dark); color: var(--white); }
+
+    /* ===== STANDARDS SECTION ===== */
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .standard-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: all var(--transition);
+      border-right: 4px solid var(--blue-dark);
+    }
+    .standard-card:hover { transform: translateX(-4px); box-shadow: var(--shadow-md); }
+    .standard-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--white);
+      flex-shrink: 0;
+    }
+    .standard-info h4 { font-size: 1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: .3rem; }
+    .standard-info p { font-size: .85rem; color: var(--gray-600); margin-bottom: .6rem; }
+    .standard-info .std-meta { display: flex; gap: .6rem; font-size: .78rem; color: var(--gray-600); }
+
+    /* ===== ACCESS SECTION ===== */
+    .access-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .access-info h3 { font-size: 1.7rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 1rem; }
+    .access-info p { color: var(--gray-600); margin-bottom: 1.5rem; }
+    .access-steps { display: flex; flex-direction: column; gap: 1rem; }
+    .access-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--bg);
+      border-radius: var(--radius);
+    }
+    .access-step-icon {
+      width: 44px; height: 44px;
+      background: var(--blue-dark);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .access-step-text strong { display: block; font-size: .95rem; color: var(--blue-dark); margin-bottom: .2rem; }
+    .access-step-text p { font-size: .85rem; color: var(--gray-600); margin: 0; }
+
+    /* Digital Card Mockup */
+    .digital-card {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #0f2f45 100%);
+      border-radius: 20px;
+      padding: 2rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(30,95,138,.35);
+    }
+    .digital-card::before {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,.05);
+      border-radius: 50%;
+      top: -80px; left: -60px;
+    }
+    .digital-card::after {
+      content: '';
+      position: absolute;
+      width: 150px; height: 150px;
+      background: rgba(255,255,255,.05);
+      border-radius: 50%;
+      bottom: -50px; right: -40px;
+    }
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.8rem;
+      position: relative; z-index: 1;
+    }
+    .card-logo { font-size: 1.1rem; font-weight: 800; }
+    .card-logo span { display: block; font-size: .75rem; opacity: .7; font-weight: 400; }
+    .card-nfc { font-size: 1.5rem; opacity: .6; }
+    .card-barcode {
+      background: var(--white);
+      border-radius: 8px;
+      padding: .8rem 1rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .barcode-lines {
+      display: flex;
+      gap: 2px;
+      height: 40px;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: .4rem;
+    }
+    .barcode-lines span {
+      display: block;
+      background: #111;
+      border-radius: 1px;
+    }
+    .card-barcode small { color: #333; font-size: .75rem; font-family: monospace; }
+    .card-info { position: relative; z-index: 1; }
+    .card-info h4 { font-size: 1.1rem; font-weight: 800; margin-bottom: .2rem; }
+    .card-info p { font-size: .82rem; opacity: .7; margin-bottom: .8rem; }
+    .card-info-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .5rem;
+    }
+    .card-field label { font-size: .7rem; opacity: .6; display: block; margin-bottom: .1rem; }
+    .card-field span { font-size: .88rem; font-weight: 600; }
+    .card-chip {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      width: 40px; height: 32px;
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+      border-radius: 5px;
+      z-index: 1;
+    }
+    .card-valid {
+      background: rgba(255,255,255,.1);
+      border-radius: 8px;
+      padding: .4rem .8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .8rem;
+      margin-top: .8rem;
+    }
+
+    /* ===== UPLOAD SECTION ===== */
+    .upload-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .upload-info h3 { font-size: 1.6rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 1rem; }
+    .upload-info p { color: var(--gray-600); margin-bottom: 1.2rem; }
+    .upload-rules { background: #FEF9E7; border-right: 4px solid var(--orange); border-radius: 0 var(--radius) var(--radius) 0; padding: 1rem 1.2rem; }
+    .upload-rules h5 { color: var(--orange); font-weight: 700; margin-bottom: .6rem; }
+    .upload-rules ul { display: flex; flex-direction: column; gap: .4rem; }
+    .upload-rules ul li { font-size: .88rem; color: var(--gray-800); display: flex; align-items: center; gap: .5rem; }
+    .upload-rules ul li i { color: var(--orange); font-size: .8rem; }
+
+    .upload-form-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      border-top: 4px solid var(--blue-dark);
+    }
+    .upload-form-card h4 { font-size: 1.2rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 1.5rem; display: flex; align-items: center; gap: .5rem; }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: .9rem; font-weight: 600; color: var(--gray-800); margin-bottom: .4rem; }
+    .form-group label .req { color: #e74c3c; margin-right: .2rem; }
+    .form-control {
+      width: 100%;
+      padding: .7rem 1rem;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: .95rem;
+      color: var(--gray-800);
+      background: var(--bg);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--blue-mid); box-shadow: 0 0 0 3px rgba(59,130,182,.15); background: var(--white); }
+    select.form-control { cursor: pointer; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .file-drop {
+      border: 2px dashed var(--gray-200);
+      border-radius: var(--radius);
+      padding: 2.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      background: var(--bg);
+    }
+    .file-drop:hover, .file-drop.dragover { border-color: var(--blue-mid); background: rgba(59,130,182,.05); }
+    .file-drop i { font-size: 2.5rem; color: var(--blue-mid); margin-bottom: .8rem; display: block; }
+    .file-drop p { font-size: .88rem; color: var(--gray-600); }
+    .file-drop strong { color: var(--blue-dark); }
+    .file-drop input { display: none; }
+
+    .btn-submit {
+      width: 100%;
+      padding: .85rem;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30,95,138,.4); }
+
+    /* ===== STATS ===== */
+    .stats-bar { background: linear-gradient(90deg, var(--blue-dark), var(--blue-mid)); padding: 2.5rem 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center; }
+    .stat-item { color: var(--white); }
+    .stat-item .num { font-size: 2.4rem; font-weight: 900; color: var(--orange); display: block; line-height: 1; }
+    .stat-item .label { font-size: .9rem; opacity: .9; margin-top: .3rem; display: block; }
+
+    /* ===== FOOTER ===== */
+    .site-footer { background: #0f2f45; color: rgba(255,255,255,.85); padding: 4rem 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; padding-bottom: 3rem; }
+    .footer-about .logo { margin-bottom: 1rem; }
+    .footer-about p { font-size: .88rem; opacity: .8; line-height: 1.8; }
+    .footer-social { display: flex; gap: .6rem; margin-top: 1.2rem; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.8);
+      font-size: .9rem;
+      transition: all var(--transition);
+    }
+    .footer-social a:hover { background: var(--orange); color: var(--white); }
+    .footer-col h5 {
+      font-size: 1rem; font-weight: 700; color: var(--white);
+      margin-bottom: 1.2rem; padding-bottom: .6rem;
+      border-bottom: 2px solid var(--orange);
+      display: inline-block;
+    }
+    .footer-col ul li { margin-bottom: .6rem; }
+    .footer-col ul li a { color: rgba(255,255,255,.75); font-size: .88rem; transition: color var(--transition); display: flex; align-items: center; gap: .4rem; }
+    .footer-col ul li a:hover { color: var(--orange); }
+    .footer-col ul li a i { font-size: .75rem; }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: .8rem; margin-bottom: .9rem; font-size: .88rem; }
+    .footer-contact-item i { color: var(--orange); margin-top: .2rem; flex-shrink: 0; }
+    .footer-contact-item span { color: rgba(255,255,255,.8); }
+    .footer-bottom { background: rgba(0,0,0,.2); padding: 1.2rem 0; text-align: center; font-size: .85rem; color: rgba(255,255,255,.6); }
+    .footer-bottom span { color: #e74c3c; }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #27ae60; color: var(--white);
+      padding: 1rem 2rem; border-radius: var(--radius);
+      font-weight: 700; font-size: .95rem;
+      display: flex; align-items: center; gap: .6rem;
+      box-shadow: var(--shadow-md); z-index: 9999;
+      transition: transform .4s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ===== BACK TO TOP ===== */
+    .back-top {
+      position: fixed; bottom: 2rem; left: 1.5rem;
+      width: 44px; height: 44px;
+      background: var(--blue-dark); color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; cursor: pointer;
+      box-shadow: var(--shadow-md); transition: all var(--transition);
+      opacity: 0; pointer-events: none; z-index: 999;
+      border: none;
+    }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
+    .back-top:hover { background: var(--orange); transform: translateY(-3px); }
+
+    /* ===== FILTER RESULTS ===== */
+    .no-results {
+      text-align: center; padding: 3rem 1rem;
+      color: var(--gray-600); display: none;
+    }
+    .no-results i { font-size: 3rem; display: block; margin-bottom: 1rem; opacity: .4; }
+    .book-card.hidden { display: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .access-wrapper, .upload-wrapper { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: block; }
+      .main-nav.open {
+        display: block; position: absolute; top: 100%; right: 0; left: 0;
+        background: var(--blue-dark); padding: 1rem; z-index: 999;
+      }
+      .main-nav.open ul { flex-direction: column; }
+      .page-banner h2 { font-size: 1.6rem; }
+      .books-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .digital-card { margin-top: 2rem; }
+    }
+    @media (max-width: 480px) {
+      .books-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===========================
+     HEADER
+=========================== -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="header-top-info">
+        <span><i class="fas fa-phone-alt"></i> 046-3221456</span>
+        <span><i class="fas fa-envelope"></i> info@engsyn-beheira.org.eg</span>
+        <span><i class="fas fa-map-marker-alt"></i> دمنهور، البحيرة</span>
+      </div>
+      <div class="header-top-social">
+        <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-main">
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon"><img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" /></div>
+        <div class="logo-text">
+          <h1>نقابة المهندسين بالبحيرة</h1>
+          <span>Engineers Syndicate – Beheira</span>
+        </div>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="../index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+          <li class="has-dropdown">
+            <a href="#"><i class="fas fa-info-circle"></i> عن النقابة <i class="fas fa-chevron-down" style="font-size:.7rem"></i></a>
+            <ul class="dropdown">
+              <li><a href="#"><i class="fas fa-angle-left"></i> من نحن</a></li>
+              <li><a href="#"><i class="fas fa-angle-left"></i> مجلس النقابة</a></li>
+              <li><a href="#"><i class="fas fa-angle-left"></i> النظام الداخلي</a></li>
+            </ul>
+          </li>
+          <li><a href="./services.html"><i class="fas fa-cogs"></i> الخدمات</a></li>
+          <li><a href="./news.html"><i class="fas fa-newspaper"></i> الأخبار</a></li>
+          <li><a href="./education.html"><i class="fas fa-graduation-cap"></i> التعليم</a></li>
+          <li><a href="./library.html" class="active"><i class="fas fa-book"></i> المكتبة</a></li>
+          <li><a href="./contact.html" class="header-cta"><i class="fas fa-phone"></i> تواصل معنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ===========================
+     PAGE BANNER
+=========================== -->
+<section class="page-banner">
+  <div class="container">
+    <div class="page-banner-content">
+      <div class="page-banner-icon"><i class="fas fa-book-open"></i></div>
+      <h2>المكتبة الرقمية الهندسية - مرجعك الشامل</h2>
+      <p>آلاف الكتب والمعايير والأبحاث الهندسية المتاحة مجاناً لجميع أعضاء نقابة المهندسين بالبحيرة</p>
+      <nav class="breadcrumb" aria-label="مسار التنقل">
+        <a href="../index.html"><i class="fas fa-home"></i> الرئيسية</a>
+        <i class="fas fa-chevron-left sep"></i>
+        <span>المكتبة الرقمية</span>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     SEARCH BAR
+=========================== -->
+<div class="search-section">
+  <div class="container">
+    <div class="search-wrapper">
+      <div class="search-box">
+        <input type="text" id="bookSearch" placeholder="ابحث عن كتاب، مؤلف، أو موضوع هندسي..." aria-label="بحث في المكتبة" />
+        <button id="searchBtn" type="button">
+          <i class="fas fa-search"></i> بحث
+        </button>
+      </div>
+      <div class="search-tags">
+        <span>بحث سريع:</span>
+        <button class="search-tag" data-q="كود">كود المنشآت</button>
+        <button class="search-tag" data-q="ISO">معايير ISO</button>
+        <button class="search-tag" data-q="تصميم">تصميم معماري</button>
+        <button class="search-tag" data-q="كهرباء">كهرباء</button>
+        <button class="search-tag" data-q="خرسانة">خرسانة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     STATS BAR
+=========================== -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="num" data-target="1850">0</span>
+        <span class="label"><i class="fas fa-book"></i> كتاب وموسوعة</span>
+      </div>
+      <div class="stat-item">
+        <span class="num" data-target="340">0</span>
+        <span class="label"><i class="fas fa-file-alt"></i> معيار فني</span>
+      </div>
+      <div class="stat-item">
+        <span class="num" data-target="520">0</span>
+        <span class="label"><i class="fas fa-scroll"></i> بحث ودراسة</span>
+      </div>
+      <div class="stat-item">
+        <span class="num" data-target="6200">0</span>
+        <span class="label"><i class="fas fa-users"></i> عضو مستخدم</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     BOOKS TABS & GRID
+=========================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h3><i class="fas fa-book"></i> تصفح المحتوى الرقمي</h3>
+      <div class="line"></div>
+      <p>اختر التصنيف للعرض الأمثل لاحتياجاتك الهندسية</p>
+    </div>
+
+    <div class="tabs-nav" role="tablist">
+      <button class="tab-btn active" data-tab="engineering" role="tab">
+        <i class="fas fa-hard-hat"></i> الكتب الهندسية <span class="count">12</span>
+      </button>
+      <button class="tab-btn" data-tab="egyptian" role="tab">
+        <i class="fas fa-landmark"></i> المعايير المصرية <span class="count">8</span>
+      </button>
+      <button class="tab-btn" data-tab="codes" role="tab">
+        <i class="fas fa-file-code"></i> الكودات الفنية <span class="count">6</span>
+      </button>
+      <button class="tab-btn" data-tab="research" role="tab">
+        <i class="fas fa-microscope"></i> الأبحاث <span class="count">9</span>
+      </button>
+      <button class="tab-btn" data-tab="magazines" role="tab">
+        <i class="fas fa-newspaper"></i> المجلات <span class="count">5</span>
+      </button>
+    </div>
+
+    <!-- Engineering Books -->
+    <div class="tab-panel active" id="tab-engineering">
+      <div class="books-grid" id="booksGrid">
+
+        <article class="book-card" data-title="كود المنشآت الخرسانية المصري" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#EBF5FB,#AED6F1);">
+            <span>🏗️</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:var(--blue-dark);">هندسة إنشائية</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>كود المنشآت الخرسانية المصري (ECP 203)</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> هيئة المواصفات القياسية المصرية</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2020</span>
+              <span><i class="fas fa-file-pdf"></i> 486 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-title="أسس التصميم المعماري" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#FEF9E7,#FAD7A0);">
+            <span>🏛️</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#f39c12;">معماري</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>أسس التصميم المعماري للمباني السكنية</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> أ.د. محمد عبد الغني</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2019</span>
+              <span><i class="fas fa-file-pdf"></i> 320 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-title="كتاب المقاول المصري" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#FDEDEC,#F5B7B1);">
+            <span>🔨</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#e74c3c;">إدارة مشاريع</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>كتاب المقاول المصري - الدليل الشامل للتنفيذ</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> م. طارق سالم</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2021</span>
+              <span><i class="fas fa-file-pdf"></i> 412 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-title="الكود العربي تصميم المباني" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#E9F7EF,#A9DFBF);">
+            <span>📐</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#27ae60;">كودات</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>الكود العربي الموحد لتصميم المباني</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> الاتحاد العربي للهندسة</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2022</span>
+              <span><i class="fas fa-file-pdf"></i> 580 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-title="هندسة التكييف والتبريد" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#E8F8F5,#A2D9CE);">
+            <span>❄️</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#1abc9c;">ميكانيكا</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>هندسة التكييف والتبريد - مرجع شامل</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> م. كريم الشاذلي</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2020</span>
+              <span><i class="fas fa-file-pdf"></i> 290 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-title="تصميم الشبكات الكهربائية" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#F4ECF7,#D7BDE2);">
+            <span>⚡</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#8e44ad;">كهرباء</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>تصميم الشبكات الكهربائية للمباني والمنشآت</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> أ.د. علاء الدين رضوان</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2021</span>
+              <span><i class="fas fa-file-pdf"></i> 350 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-title="ميكانيكا التربة والأساسات" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#FDF2E9,#FAD7A0);">
+            <span>🏔️</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#d35400;">جيوتكنيك</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>ميكانيكا التربة وتصميم الأساسات</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> أ.د. سامي البشبيشي</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2018</span>
+              <span><i class="fas fa-file-pdf"></i> 445 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-title="إدارة مشاريع البناء" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#EBF5FB,#85C1E9);">
+            <span>📊</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:var(--blue-dark);">إدارة</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>إدارة مشاريع البناء والتشييد</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> م. رامي حلمي</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2022</span>
+              <span><i class="fas fa-file-pdf"></i> 275 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-title="تقييم العقارات والمباني" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#E9F7EF,#82E0AA);">
+            <span>🏠</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#27ae60;">تقييم</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>تقييم العقارات والمباني - المنهج المصري</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> م. منى عبد اللطيف</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2023</span>
+              <span><i class="fas fa-file-pdf"></i> 180 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-title="مواد البناء والتشييد" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#FDEDEC,#F9A09A);">
+            <span>🧱</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#c0392b;">مواد</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>علم مواد البناء والتشييد الحديثة</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> أ.د. إبراهيم القيسي</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2019</span>
+              <span><i class="fas fa-file-pdf"></i> 380 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-title="رسم هندسي CAD" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#F4ECF7,#BB8FCE);">
+            <span>📏</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#8e44ad;">رسم هندسي</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>الرسم الهندسي باستخدام AutoCAD</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> م. ليلى السيد</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2023</span>
+              <span><i class="fas fa-file-pdf"></i> 220 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-title="السلامة والصحة المهنية" data-category="engineering">
+          <div class="book-cover" style="background:linear-gradient(135deg,#E8F8F5,#73C6B6);">
+            <span>🦺</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#1abc9c;">سلامة</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>السلامة والصحة المهنية في مواقع البناء</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> م. عصام درويش</p>
+            <div class="book-meta">
+              <span><i class="fas fa-calendar"></i> 2022</span>
+              <span><i class="fas fa-file-pdf"></i> 195 صفحة</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-read"><i class="fas fa-eye"></i> قراءة</button>
+              <button class="btn-download"><i class="fas fa-download"></i> تحميل</button>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /books-grid -->
+      <div class="no-results" id="noResults">
+        <i class="fas fa-search"></i>
+        <p>لا توجد نتائج مطابقة لبحثك. جرّب كلمات أخرى.</p>
+      </div>
+    </div>
+
+    <!-- Egyptian Standards -->
+    <div class="tab-panel" id="tab-egyptian">
+      <div class="books-grid">
+        <article class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#EBF5FB,#AED6F1);">
+            <span>📋</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:var(--blue-dark);">ES</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>المواصفة المصرية ES 1109 - الخرسانة الجاهزة</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> هيئة المواصفات المصرية</p>
+            <div class="book-meta"><span><i class="fas fa-calendar"></i> 2021</span><span><i class="fas fa-file-pdf"></i> 92 صفحة</span></div>
+            <div class="book-actions"><button class="btn-read"><i class="fas fa-eye"></i> قراءة</button><button class="btn-download"><i class="fas fa-download"></i> تحميل</button></div>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#E9F7EF,#A9DFBF);">
+            <span>⚙️</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#27ae60;">ES</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>المواصفة المصرية ES 262 - حديد التسليح</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> هيئة المواصفات المصرية</p>
+            <div class="book-meta"><span><i class="fas fa-calendar"></i> 2020</span><span><i class="fas fa-file-pdf"></i> 48 صفحة</span></div>
+            <div class="book-actions"><button class="btn-read"><i class="fas fa-eye"></i> قراءة</button><button class="btn-download"><i class="fas fa-download"></i> تحميل</button></div>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#FEF9E7,#FAD7A0);">
+            <span>🔩</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#f39c12;">ES</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>المواصفة ES 4461 - الصلب الإنشائي</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> هيئة المواصفات المصرية</p>
+            <div class="book-meta"><span><i class="fas fa-calendar"></i> 2022</span><span><i class="fas fa-file-pdf"></i> 74 صفحة</span></div>
+            <div class="book-actions"><button class="btn-read"><i class="fas fa-eye"></i> قراءة</button><button class="btn-download"><i class="fas fa-download"></i> تحميل</button></div>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#FDEDEC,#F5B7B1);">
+            <span>🏗️</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#e74c3c;">ES</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>المواصفة ES 72 - الأسمنت البورتلاندي</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> هيئة المواصفات المصرية</p>
+            <div class="book-meta"><span><i class="fas fa-calendar"></i> 2019</span><span><i class="fas fa-file-pdf"></i> 36 صفحة</span></div>
+            <div class="book-actions"><button class="btn-read"><i class="fas fa-eye"></i> قراءة</button><button class="btn-download"><i class="fas fa-download"></i> تحميل</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Technical Codes -->
+    <div class="tab-panel" id="tab-codes">
+      <div class="books-grid">
+        <article class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#E8F8F5,#73C6B6);">
+            <span>📗</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#1abc9c;">كود</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>الكود المصري للتحميلات والقوى ECP 201</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> وزارة الإسكان المصرية</p>
+            <div class="book-meta"><span><i class="fas fa-calendar"></i> 2021</span><span><i class="fas fa-file-pdf"></i> 320 صفحة</span></div>
+            <div class="book-actions"><button class="btn-read"><i class="fas fa-eye"></i> قراءة</button><button class="btn-download"><i class="fas fa-download"></i> تحميل</button></div>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#F4ECF7,#BB8FCE);">
+            <span>📘</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#8e44ad;">كود</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>الكود المصري للمنشآت الفولاذية ECP 205</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> وزارة الإسكان المصرية</p>
+            <div class="book-meta"><span><i class="fas fa-calendar"></i> 2020</span><span><i class="fas fa-file-pdf"></i> 290 صفحة</span></div>
+            <div class="book-actions"><button class="btn-read"><i class="fas fa-eye"></i> قراءة</button><button class="btn-download"><i class="fas fa-download"></i> تحميل</button></div>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#EBF5FB,#AED6F1);">
+            <span>📙</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:var(--blue-dark);">كود</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>كود العزل الحراري والصوتي للمباني</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> وزارة الإسكان المصرية</p>
+            <div class="book-meta"><span><i class="fas fa-calendar"></i> 2022</span><span><i class="fas fa-file-pdf"></i> 150 صفحة</span></div>
+            <div class="book-actions"><button class="btn-read"><i class="fas fa-eye"></i> قراءة</button><button class="btn-download"><i class="fas fa-download"></i> تحميل</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Research -->
+    <div class="tab-panel" id="tab-research">
+      <div class="books-grid">
+        <article class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#E9F7EF,#A9DFBF);">
+            <span>🔬</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#27ae60;">بحث</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>دراسة تأثير استخدام الرماد المتطاير على خواص الخرسانة</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> أ.د. أحمد سعيد</p>
+            <div class="book-meta"><span><i class="fas fa-calendar"></i> 2023</span><span><i class="fas fa-file-pdf"></i> 42 صفحة</span></div>
+            <div class="book-actions"><button class="btn-read"><i class="fas fa-eye"></i> قراءة</button><button class="btn-download"><i class="fas fa-download"></i> تحميل</button></div>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#FEF9E7,#FAD7A0);">
+            <span>☀️</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#f39c12;">بحث</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>كفاءة الطاقة الشمسية في المناخ المصري</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> م. دينا محسن</p>
+            <div class="book-meta"><span><i class="fas fa-calendar"></i> 2022</span><span><i class="fas fa-file-pdf"></i> 56 صفحة</span></div>
+            <div class="book-actions"><button class="btn-read"><i class="fas fa-eye"></i> قراءة</button><button class="btn-download"><i class="fas fa-download"></i> تحميل</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Magazines -->
+    <div class="tab-panel" id="tab-magazines">
+      <div class="books-grid">
+        <article class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#EBF5FB,#AED6F1);">
+            <span>📰</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:var(--blue-dark);">مجلة</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>مجلة المهندس المصري - العدد 48</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> نقابة المهندسين المصرية</p>
+            <div class="book-meta"><span><i class="fas fa-calendar"></i> 2024</span><span><i class="fas fa-file-pdf"></i> 120 صفحة</span></div>
+            <div class="book-actions"><button class="btn-read"><i class="fas fa-eye"></i> قراءة</button><button class="btn-download"><i class="fas fa-download"></i> تحميل</button></div>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#FDEDEC,#F5B7B1);">
+            <span>📰</span>
+            <div class="book-cover-overlay"></div>
+            <span class="book-category-badge" style="background:#e74c3c;">مجلة</span>
+            <span class="book-free-badge"><i class="fas fa-lock-open"></i> مجاني</span>
+          </div>
+          <div class="book-body">
+            <h4>نشرة نقابة المهندسين بالبحيرة - 2024</h4>
+            <p class="book-author"><i class="fas fa-user-tie"></i> نقابة المهندسين بالبحيرة</p>
+            <div class="book-meta"><span><i class="fas fa-calendar"></i> 2024</span><span><i class="fas fa-file-pdf"></i> 48 صفحة</span></div>
+            <div class="book-actions"><button class="btn-read"><i class="fas fa-eye"></i> قراءة</button><button class="btn-download"><i class="fas fa-download"></i> تحميل</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+</section>
+
+<!-- ===========================
+     FEATURED STANDARDS
+=========================== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h3><i class="fas fa-award"></i> المعايير الهندسية المميزة</h3>
+      <div class="line"></div>
+      <p>أهم المراجع الهندسية المعتمدة على المستوى المصري والدولي</p>
+    </div>
+
+    <div class="standards-grid">
+      <div class="standard-card">
+        <div class="standard-icon"><i class="fas fa-certificate"></i></div>
+        <div class="standard-info">
+          <h4>ISO 9001:2015 - إدارة الجودة</h4>
+          <p>معيار دولي لأنظمة إدارة الجودة، يُطبَّق على المشاريع الهندسية الكبرى</p>
+          <div class="std-meta">
+            <span><i class="fas fa-globe"></i> دولي</span>
+            <span><i class="fas fa-calendar"></i> 2015</span>
+            <button class="btn-read" style="padding:.3rem .8rem;font-size:.78rem;border-radius:5px;"><i class="fas fa-download"></i> تحميل</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="standard-card">
+        <div class="standard-icon"><i class="fas fa-hard-hat"></i></div>
+        <div class="standard-info">
+          <h4>ISO 45001 - السلامة والصحة المهنية</h4>
+          <p>المواصفة الدولية لأنظمة إدارة الصحة والسلامة في بيئة العمل</p>
+          <div class="std-meta">
+            <span><i class="fas fa-globe"></i> دولي</span>
+            <span><i class="fas fa-calendar"></i> 2018</span>
+            <button class="btn-read" style="padding:.3rem .8rem;font-size:.78rem;border-radius:5px;"><i class="fas fa-download"></i> تحميل</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="standard-card">
+        <div class="standard-icon"><i class="fas fa-leaf"></i></div>
+        <div class="standard-info">
+          <h4>ISO 14001 - الإدارة البيئية</h4>
+          <p>إطار عمل دولي للتخطيط وتطبيق برنامج الإدارة البيئية الفعّالة</p>
+          <div class="std-meta">
+            <span><i class="fas fa-globe"></i> دولي</span>
+            <span><i class="fas fa-calendar"></i> 2015</span>
+            <button class="btn-read" style="padding:.3rem .8rem;font-size:.78rem;border-radius:5px;"><i class="fas fa-download"></i> تحميل</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="standard-card">
+        <div class="standard-icon"><i class="fas fa-bolt"></i></div>
+        <div class="standard-info">
+          <h4>IEC 60364 - التركيبات الكهربائية</h4>
+          <p>المعيار الدولي لتركيبات الجهد المنخفض في المباني والمنشآت</p>
+          <div class="std-meta">
+            <span><i class="fas fa-globe"></i> دولي</span>
+            <span><i class="fas fa-calendar"></i> 2020</span>
+            <button class="btn-read" style="padding:.3rem .8rem;font-size:.78rem;border-radius:5px;"><i class="fas fa-download"></i> تحميل</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="standard-card">
+        <div class="standard-icon"><i class="fas fa-fire"></i></div>
+        <div class="standard-info">
+          <h4>الاشتراطات المصرية للحماية من الحريق</h4>
+          <p>الاشتراطات الوطنية المصرية للحماية من الحريق في المنشآت</p>
+          <div class="std-meta">
+            <span><i class="fas fa-landmark"></i> مصري</span>
+            <span><i class="fas fa-calendar"></i> 2021</span>
+            <button class="btn-read" style="padding:.3rem .8rem;font-size:.78rem;border-radius:5px;"><i class="fas fa-download"></i> تحميل</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="standard-card">
+        <div class="standard-icon"><i class="fas fa-water"></i></div>
+        <div class="standard-info">
+          <h4>الكود المصري لشبكات الصرف الصحي</h4>
+          <p>الاشتراطات الفنية لتصميم وتنفيذ شبكات الصرف الصحي في مصر</p>
+          <div class="std-meta">
+            <span><i class="fas fa-landmark"></i> مصري</span>
+            <span><i class="fas fa-calendar"></i> 2019</span>
+            <button class="btn-read" style="padding:.3rem .8rem;font-size:.78rem;border-radius:5px;"><i class="fas fa-download"></i> تحميل</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     HOW TO ACCESS (Digital Card)
+=========================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h3><i class="fas fa-id-card"></i> كيفية الوصول إلى المكتبة</h3>
+      <div class="line"></div>
+      <p>خدمة مجانية حصرية للأعضاء — لا توجد أي رسوم أو اشتراكات</p>
+    </div>
+
+    <div class="access-wrapper">
+      <div class="access-info">
+        <h3>وصول فوري بكارتك الرقمي</h3>
+        <p>يستطيع كل عضو مسجّل في نقابة المهندسين بالبحيرة الوصول الفوري لجميع محتويات المكتبة الرقمية مجاناً باستخدام رقم عضويته.</p>
+        <div class="access-steps">
+          <div class="access-step">
+            <div class="access-step-icon"><i class="fas fa-user-check"></i></div>
+            <div class="access-step-text">
+              <strong>تسجيل الدخول بحسابك</strong>
+              <p>استخدم رقم العضوية وكلمة السر المرسلة لهاتفك</p>
+            </div>
+          </div>
+          <div class="access-step">
+            <div class="access-step-icon"><i class="fas fa-id-card"></i></div>
+            <div class="access-step-text">
+              <strong>تحقق الكارت الرقمي</strong>
+              <p>يتم التحقق تلقائياً من عضويتك دون أي إجراء إضافي</p>
+            </div>
+          </div>
+          <div class="access-step">
+            <div class="access-step-icon"><i class="fas fa-download"></i></div>
+            <div class="access-step-text">
+              <strong>تحميل وقراءة مجاناً</strong>
+              <p>استمتع بالوصول الكامل لجميع الكتب والمعايير</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Digital Membership Card Mockup -->
+      <div class="digital-card" role="img" aria-label="نموذج بطاقة العضوية الرقمية">
+        <div class="card-chip"></div>
+        <div class="card-header-row">
+          <div class="card-logo">
+            نقابة المهندسين بالبحيرة
+            <span>Engineers Syndicate – Beheira</span>
+          </div>
+          <div class="card-nfc"><i class="fas fa-wifi"></i></div>
+        </div>
+
+        <div class="card-barcode">
+          <div class="barcode-lines">
+            <span style="width:3px;height:35px;"></span><span style="width:1px;height:28px;"></span>
+            <span style="width:4px;height:40px;"></span><span style="width:2px;height:32px;"></span>
+            <span style="width:1px;height:38px;"></span><span style="width:3px;height:25px;"></span>
+            <span style="width:2px;height:40px;"></span><span style="width:4px;height:30px;"></span>
+            <span style="width:1px;height:36px;"></span><span style="width:3px;height:28px;"></span>
+            <span style="width:2px;height:40px;"></span><span style="width:1px;height:33px;"></span>
+            <span style="width:4px;height:38px;"></span><span style="width:2px;height:26px;"></span>
+            <span style="width:3px;height:40px;"></span><span style="width:1px;height:31px;"></span>
+            <span style="width:2px;height:35px;"></span><span style="width:4px;height:40px;"></span>
+            <span style="width:1px;height:28px;"></span><span style="width:3px;height:40px;"></span>
+          </div>
+          <small>BH-2024-005621</small>
+        </div>
+
+        <div class="card-info">
+          <h4>م. أحمد محمود السيد</h4>
+          <p>عضو عامل — هندسة مدنية</p>
+          <div class="card-info-row">
+            <div class="card-field">
+              <label>رقم العضوية</label>
+              <span>BH-005621</span>
+            </div>
+            <div class="card-field">
+              <label>سنة التسجيل</label>
+              <span>2018</span>
+            </div>
+            <div class="card-field">
+              <label>التخصص</label>
+              <span>إنشائي</span>
+            </div>
+            <div class="card-field">
+              <label>الحالة</label>
+              <span style="color:#2ecc71;">● نشط</span>
+            </div>
+          </div>
+          <div class="card-valid">
+            <i class="fas fa-shield-halved"></i>
+            <span>وصول كامل للمكتبة الرقمية — مجاني</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     UPLOAD A RESOURCE
+=========================== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h3><i class="fas fa-cloud-upload-alt"></i> أضف مورداً للمكتبة</h3>
+      <div class="line"></div>
+      <p>شارك معرفتك مع زملائك المهندسين — كل إسهام يُثري مكتبتنا</p>
+    </div>
+
+    <div class="upload-wrapper">
+      <div class="upload-info">
+        <h3>ساهم في إثراء المكتبة</h3>
+        <p>إذا كان لديك كتاب أو بحث أو معيار هندسي تريد مشاركته مع زملائك في النقابة، يمكنك رفعه هنا ليتم مراجعته ونشره مجاناً.</p>
+        <div class="upload-rules">
+          <h5><i class="fas fa-info-circle"></i> شروط المشاركة</h5>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> يجب أن يكون المحتوى هندسياً أو علمياً</li>
+            <li><i class="fas fa-check-circle"></i> لا يُقبل المحتوى المحمي بحقوق النشر بدون إذن</li>
+            <li><i class="fas fa-check-circle"></i> يتم مراجعة كل مورد قبل نشره</li>
+            <li><i class="fas fa-check-circle"></i> الملفات المقبولة: PDF, DOC, DOCX</li>
+            <li><i class="fas fa-check-circle"></i> الحجم الأقصى للملف: 50 ميجابايت</li>
+            <li><i class="fas fa-check-circle"></i> المشاركة متاحة للأعضاء النشطين فقط</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="upload-form-card">
+        <h4><i class="fas fa-upload" style="color:var(--blue-mid);"></i> نموذج رفع المورد</h4>
+        <form id="uploadForm" novalidate>
+          <div class="form-group">
+            <label>رقم عضويتك في النقابة <span class="req">*</span></label>
+            <input type="text" class="form-control" placeholder="مثال: BH-12345" required />
+          </div>
+          <div class="form-group">
+            <label>عنوان المورد <span class="req">*</span></label>
+            <input type="text" class="form-control" placeholder="أدخل عنوان الكتاب أو البحث" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>اسم المؤلف <span class="req">*</span></label>
+              <input type="text" class="form-control" placeholder="اسم المؤلف" required />
+            </div>
+            <div class="form-group">
+              <label>سنة الإصدار <span class="req">*</span></label>
+              <input type="number" class="form-control" placeholder="2024" min="1900" max="2026" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>التصنيف <span class="req">*</span></label>
+              <select class="form-control" required>
+                <option value="" disabled selected>اختر التصنيف</option>
+                <option>الكتب الهندسية</option>
+                <option>المعايير المصرية</option>
+                <option>الكودات الفنية</option>
+                <option>الأبحاث والدراسات</option>
+                <option>المجلات الهندسية</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>اللغة</label>
+              <select class="form-control">
+                <option>العربية</option>
+                <option>الإنجليزية</option>
+                <option>ثنائية اللغة</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>وصف مختصر</label>
+            <textarea class="form-control" rows="2" placeholder="وصف مختصر عن محتوى الكتاب أو البحث..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>رفع الملف <span class="req">*</span></label>
+            <div class="file-drop" id="fileDrop">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>اسحب وأفلت الملف هنا أو <strong>اضغط للاختيار</strong></p>
+              <p style="font-size:.78rem;margin-top:.3rem;">PDF, DOC, DOCX — الحجم الأقصى 50MB</p>
+              <input type="file" id="fileInput" accept=".pdf,.doc,.docx" />
+            </div>
+            <div id="fileNameDisplay" style="font-size:.85rem;color:var(--blue-dark);margin-top:.5rem;display:none;">
+              <i class="fas fa-file-pdf"></i> <span id="fileName"></span>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-cloud-upload-alt"></i> رفع المورد للمراجعة
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     FOOTER
+=========================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="logo">
+          <div class="logo-icon"><img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" /></div>
+          <div class="logo-text">
+            <h1>نقابة المهندسين بالبحيرة</h1>
+            <span>Engineers Syndicate – Beheira</span>
+          </div>
+        </div>
+        <p>نقابة مهنية تُعنى بشؤون المهندسين في محافظة البحيرة، وتسعى لتطوير القطاع الهندسي وخدمة المجتمع من خلال برامج متنوعة وشاملة.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>روابط سريعة</h5>
+        <ul>
+          <li><a href="../index.html"><i class="fas fa-angle-left"></i> الرئيسية</a></li>
+          <li><a href="./services.html"><i class="fas fa-angle-left"></i> خدمات الأعضاء</a></li>
+          <li><a href="./news.html"><i class="fas fa-angle-left"></i> الأخبار والإعلانات</a></li>
+          <li><a href="./education.html"><i class="fas fa-angle-left"></i> المنصة التعليمية</a></li>
+          <li><a href="./library.html"><i class="fas fa-angle-left"></i> المكتبة الرقمية</a></li>
+          <li><a href="./contact.html"><i class="fas fa-angle-left"></i> تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>المكتبة الرقمية</h5>
+        <ul>
+          <li><a href="#"><i class="fas fa-angle-left"></i> الكتب الهندسية</a></li>
+          <li><a href="#"><i class="fas fa-angle-left"></i> المعايير المصرية</a></li>
+          <li><a href="#"><i class="fas fa-angle-left"></i> الكودات الفنية</a></li>
+          <li><a href="#"><i class="fas fa-angle-left"></i> الأبحاث والدراسات</a></li>
+          <li><a href="#"><i class="fas fa-angle-left"></i> المجلات الهندسية</a></li>
+          <li><a href="#"><i class="fas fa-angle-left"></i> إضافة مورد</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>تواصل معنا</h5>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>شارع الجيش، دمنهور، محافظة البحيرة</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone-alt"></i><span>046-3221456 / 046-3221789</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@engsyn-beheira.org.eg</span></div>
+        <div class="footer-contact-item"><i class="fas fa-clock"></i><span>السبت - الخميس: 9ص - 3م</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 نقابة المهندسين بالبحيرة — جميع الحقوق محفوظة | صُنع بـ <span>❤</span> لخدمة المهندسين</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" aria-label="العودة للأعلى">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMsg">تمت العملية بنجاح!</span>
+</div>
+
+<!-- Scripts -->
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script>
+  // ---- Menu Toggle ----
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav    = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', () => {
+    mainNav.classList.toggle('open');
+    const icon = menuToggle.querySelector('i');
+    icon.classList.toggle('fa-bars');
+    icon.classList.toggle('fa-times');
+  });
+
+  // ---- Tabs ----
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ---- Book Search ----
+  function doSearch(query) {
+    const q = query.trim().toLowerCase();
+    const cards = document.querySelectorAll('#booksGrid .book-card');
+    let found = 0;
+    cards.forEach(card => {
+      const title = (card.dataset.title || '').toLowerCase();
+      if (!q || title.includes(q)) {
+        card.classList.remove('hidden');
+        found++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    document.getElementById('noResults').style.display = found === 0 ? 'block' : 'none';
+
+    // Switch to engineering tab if searching
+    if (q) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelector('[data-tab="engineering"]').classList.add('active');
+      document.getElementById('tab-engineering').classList.add('active');
+    }
+  }
+
+  document.getElementById('searchBtn').addEventListener('click', () => {
+    doSearch(document.getElementById('bookSearch').value);
+  });
+
+  document.getElementById('bookSearch').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch(e.target.value);
+  });
+
+  document.querySelectorAll('.search-tag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      const q = tag.dataset.q;
+      document.getElementById('bookSearch').value = q;
+      doSearch(q);
+    });
+  });
+
+  // ---- Animated Counters ----
+  function animateCounters() {
+    document.querySelectorAll('.num[data-target]').forEach(el => {
+      const target   = +el.dataset.target;
+      const duration = 1800;
+      const step     = target / (duration / 16);
+      let current    = 0;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current).toLocaleString('ar-EG');
+      }, 16);
+    });
+  }
+  const statsObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { animateCounters(); statsObs.disconnect(); }
+  }, { threshold: 0.4 });
+  statsObs.observe(document.querySelector('.stats-bar'));
+
+  // ---- Book action buttons ----
+  document.querySelectorAll('.btn-read').forEach(btn => {
+    btn.addEventListener('click', () => showToast('جارٍ فتح الكتاب... يرجى تسجيل الدخول بعضويتك.'));
+  });
+  document.querySelectorAll('.btn-download').forEach(btn => {
+    btn.addEventListener('click', () => showToast('جارٍ تحميل الملف... يرجى الانتظار لحظة.'));
+  });
+
+  // ---- File Drop ----
+  const fileDrop  = document.getElementById('fileDrop');
+  const fileInput = document.getElementById('fileInput');
+
+  fileDrop.addEventListener('click', () => fileInput.click());
+  fileDrop.addEventListener('dragover', e => { e.preventDefault(); fileDrop.classList.add('dragover'); });
+  fileDrop.addEventListener('dragleave', () => fileDrop.classList.remove('dragover'));
+  fileDrop.addEventListener('drop', e => {
+    e.preventDefault();
+    fileDrop.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) showFile(file);
+  });
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files[0]) showFile(fileInput.files[0]);
+  });
+  function showFile(file) {
+    document.getElementById('fileName').textContent = file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
+    document.getElementById('fileNameDisplay').style.display = 'block';
+    fileDrop.style.borderColor = 'var(--blue-mid)';
+  }
+
+  // ---- Upload Form ----
+  document.getElementById('uploadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const inputs = this.querySelectorAll('[required]');
+    let valid = true;
+    inputs.forEach(inp => {
+      if (!inp.value.trim()) { inp.style.borderColor = '#e74c3c'; valid = false; }
+      else { inp.style.borderColor = '#27ae60'; }
+    });
+    if (!fileInput.files[0]) {
+      fileDrop.style.borderColor = '#e74c3c';
+      valid = false;
+    }
+    if (valid) showToast('تم إرسال المورد بنجاح! سيتم مراجعته ونشره خلال 48 ساعة.');
+  });
+
+  // ---- Toast ----
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // ---- Back to Top ----
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 400));
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>

@@ -1,0 +1,706 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الاستعلام الفوري – نقابة المهندسين بالبحيرة</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+  <meta name="description" content="الاستعلام الفوري عن الأعضاء والمشاريع والمناقصات والخدمات – نقابة المهندسين بالبحيرة" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    :root {
+      --blue-dark:  #1E5F8A;
+      --blue-mid:   #3B82B6;
+      --orange:     #E67E22;
+      --bg:         #F4F7FA;
+      --white:      #ffffff;
+      --text:       #2d3748;
+      --text-muted: #718096;
+      --border:     #e2e8f0;
+      --radius:     12px;
+      --shadow:     0 4px 24px rgba(30,95,138,.10);
+      --shadow-hover: 0 8px 32px rgba(30,95,138,.18);
+      --transition: .3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    /* HEADER */
+    .site-header { background: var(--blue-dark); color: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,.2); }
+    .header-inner { max-width: 1280px; margin: auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .site-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); }
+    .site-logo .logo-icon { width: 48px; height: 48px; background: var(--orange); border-radius: 50%; display: grid; place-items: center; font-size: 22px; }
+    .site-logo .logo-text strong { display: block; font-size: 15px; font-weight: 800; }
+    .site-logo .logo-text span { font-size: 12px; opacity: .85; }
+    .main-nav { display: flex; gap: 4px; list-style: none; }
+    .main-nav a { color: rgba(255,255,255,.88); text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: var(--transition); }
+    .main-nav a:hover, .main-nav a.active { background: rgba(255,255,255,.15); color: var(--white); }
+    .nav-toggle { display: none; background: none; border: none; color: var(--white); font-size: 22px; cursor: pointer; }
+
+    /* HERO */
+    .page-hero { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%); color: var(--white); padding: 64px 24px 48px; text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+    .page-hero h1 { font-size: clamp(28px,5vw,46px); font-weight: 900; margin-bottom: 12px; position: relative; }
+    .page-hero p { font-size: 17px; opacity: .88; max-width: 540px; margin: 0 auto 20px; position: relative; }
+    .breadcrumb { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; opacity: .82; position: relative; list-style: none; flex-wrap: wrap; }
+    .breadcrumb li + li::before { content: '\f053'; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 10px; }
+    .breadcrumb a { color: var(--white); text-decoration: none; }
+
+    /* SECTIONS */
+    .section { padding: 72px 24px; }
+    .section-alt { background: var(--white); }
+    .container { max-width: 1100px; margin: auto; }
+    .section-title { font-size: clamp(22px,4vw,32px); font-weight: 800; color: var(--blue-dark); margin-bottom: 8px; }
+    .section-title span { color: var(--orange); }
+    .section-subtitle { color: var(--text-muted); font-size: 15px; margin-bottom: 32px; }
+    .divider { width: 56px; height: 4px; background: var(--orange); border-radius: 4px; margin-bottom: 20px; }
+
+    /* TABS */
+    .tabs-wrap { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .tabs-nav {
+      display: flex; overflow-x: auto; border-bottom: 2px solid var(--border);
+      scrollbar-width: none;
+    }
+    .tabs-nav::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0; padding: 18px 28px;
+      background: none; border: none; cursor: pointer;
+      font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700;
+      color: var(--text-muted); border-bottom: 3px solid transparent; margin-bottom: -2px;
+      display: flex; align-items: center; gap: 10px; transition: var(--transition);
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--blue-dark); }
+    .tab-btn.active { color: var(--blue-dark); border-bottom-color: var(--orange); }
+    .tab-btn i { font-size: 18px; }
+
+    .tab-panel { display: none; padding: 36px; }
+    .tab-panel.active { display: block; animation: fadeIn .3s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+    /* SEARCH FORM */
+    .search-form { background: var(--bg); border-radius: 10px; padding: 28px; margin-bottom: 28px; }
+    .search-form h3 { font-size: 17px; font-weight: 800; color: var(--blue-dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .search-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 16px; align-items: end; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 13px; font-weight: 700; color: var(--text); }
+    .form-control {
+      padding: 11px 14px; border: 2px solid var(--border); border-radius: 8px;
+      font-family: 'Cairo', sans-serif; font-size: 14px; color: var(--text);
+      background: var(--white); outline: none; transition: var(--transition);
+    }
+    .form-control:focus { border-color: var(--blue-mid); box-shadow: 0 0 0 3px rgba(59,130,182,.12); }
+    .btn-search {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue-dark); color: var(--white);
+      padding: 11px 28px; border-radius: 8px; border: none;
+      font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: var(--transition); width: 100%; justify-content: center;
+    }
+    .btn-search:hover { background: var(--blue-mid); }
+
+    /* RESULTS TABLE */
+    .results-wrap { overflow-x: auto; }
+    .results-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .results-table thead { background: var(--blue-dark); color: var(--white); }
+    .results-table th { padding: 14px 16px; text-align: right; font-weight: 700; white-space: nowrap; }
+    .results-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .results-table tbody tr:hover { background: #f0f7ff; }
+    .results-table tbody tr:last-child td { border-bottom: none; }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 50px; font-size: 12px; font-weight: 700; }
+    .badge-active { background: #d4edda; color: #155724; }
+    .badge-inactive { background: #f8d7da; color: #721c24; }
+    .badge-open { background: #d1ecf1; color: #0c5460; }
+    .badge-closed { background: #e2e3e5; color: #383d41; }
+    .badge-pending { background: #fff3cd; color: #856404; }
+    .badge-approved { background: #d4edda; color: #155724; }
+
+    /* CARDS RESULTS */
+    .cards-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 20px; }
+    .result-card {
+      background: var(--white); border-radius: var(--radius); border: 2px solid var(--border);
+      padding: 20px; transition: var(--transition);
+    }
+    .result-card:hover { border-color: var(--blue-mid); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .result-card h4 { font-size: 15px; font-weight: 800; color: var(--blue-dark); margin-bottom: 8px; }
+    .result-card .meta { display: flex; flex-direction: column; gap: 4px; }
+    .result-card .meta-row { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+    .result-card .meta-row i { color: var(--blue-mid); width: 16px; }
+    .result-card .meta-row span { color: var(--text-muted); }
+    .result-card .meta-row strong { color: var(--text); }
+
+    /* RECENT */
+    .recent-list { display: flex; flex-direction: column; gap: 10px; }
+    .recent-item {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--white); border-radius: 10px; padding: 14px 18px;
+      border: 1px solid var(--border); transition: var(--transition); cursor: pointer;
+    }
+    .recent-item:hover { border-color: var(--blue-mid); background: #f0f7ff; }
+    .recent-item i { color: var(--blue-mid); font-size: 18px; flex-shrink: 0; }
+    .recent-item .r-text { flex: 1; }
+    .recent-item .r-text strong { display: block; font-size: 14px; }
+    .recent-item .r-text span { font-size: 12px; color: var(--text-muted); }
+    .recent-item .r-time { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--white); border-radius: var(--radius); border: 2px solid var(--border); overflow: hidden; }
+    .faq-item.open { border-color: var(--blue-mid); }
+    .faq-question { padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--text); background: none; border: none; width: 100%; text-align: right; font-family: 'Cairo', sans-serif; }
+    .faq-question i { color: var(--blue-mid); transition: var(--transition); font-size: 13px; }
+    .faq-item.open .faq-question i { transform: rotate(180deg); color: var(--orange); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    .faq-answer p { padding: 0 22px 18px; font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+    .faq-item.open .faq-answer { max-height: 200px; }
+
+    /* EMPTY STATE */
+    .empty-state { text-align: center; padding: 48px 24px; }
+    .empty-state i { font-size: 52px; color: var(--border); display: block; margin-bottom: 14px; }
+    .empty-state p { color: var(--text-muted); font-size: 15px; }
+
+    /* LOADING */
+    .loading-state { text-align: center; padding: 32px; }
+    .loading-state i { font-size: 32px; color: var(--blue-mid); display: block; margin-bottom: 10px; }
+
+    /* FOOTER */
+    .site-footer { background: #12344d; color: rgba(255,255,255,.8); padding: 48px 24px 0; }
+    .footer-grid { max-width: 1280px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+    .footer-brand .logo-text strong { font-size: 18px; font-weight: 800; color: var(--white); display: block; margin-bottom: 4px; }
+    .footer-brand p { font-size: 13px; line-height: 1.8; max-width: 280px; }
+    .footer-col h4 { color: var(--white); font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul a { color: rgba(255,255,255,.75); text-decoration: none; font-size: 13px; transition: var(--transition); }
+    .footer-col ul a:hover { color: var(--orange); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); max-width: 1280px; margin: auto; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+
+    @media(max-width:768px){
+      .main-nav { display: none; position: absolute; top: 72px; right: 0; left: 0; background: var(--blue-dark); flex-direction: column; padding: 16px; gap: 4px; }
+      .main-nav.open { display: flex; }
+      .nav-toggle { display: block; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .section { padding: 48px 16px; }
+      .tab-panel { padding: 20px 16px; }
+      .tab-btn { padding: 14px 16px; font-size: 13px; }
+      .search-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo">
+      <div class="logo-icon"><img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" /></div>
+      <div class="logo-text">
+        <strong>نقابة المهندسين</strong>
+        <span>بالبحيرة – دمنهور</span>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="main-nav" id="mainNav">
+      <li><a href="../index.html">الرئيسية</a></li>
+      <li><a href="about.html">عن النقابة</a></li>
+      <li><a href="inquiry.html" class="active">الاستعلام</a></li>
+      <li><a href="contractors-portal.html">بوابة المتعاقدين</a></li>
+      <li><a href="qr-verify.html">التحقق بـ QR</a></li>
+      <li><a href="contact.html">تواصل معنا</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="page-hero">
+  <h1><i class="fas fa-search" style="color:var(--orange);margin-left:12px"></i> الاستعلام الفوري</h1>
+  <p>استعلم فوراً عن الأعضاء والمشاريع والمناقصات والخدمات المتاحة</p>
+  <ul class="breadcrumb">
+    <li><a href="../index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+    <li>الاستعلام الفوري</li>
+  </ul>
+</section>
+
+<!-- TABS SECTION -->
+<section class="section">
+  <div class="container">
+    <!-- 6-Role Evaluation Switcher Bar -->
+    <div style="background:#f8fbff;border:2px solid #3B82B6;border-radius:12px;padding:16px 20px;margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <strong style="color:#1E5F8A;font-size:15px;"><i class="fas fa-user-shield"></i> شريط معاينة الصلاحيات الـ 6 للتقييم:</strong>
+        <span id="inquiryRoleBadge" class="badge badge-active">الدور الحالي: مدير عام المنظومة</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" id="inquiryRoleBtns">
+        <button class="tab-btn" style="flex:0 0 auto;padding:8px 14px;border:1px solid #cbd5e1;border-radius:50px;background:#1E5F8A;color:#fff;" onclick="switchInquiryRole('مدير عام المنظومة', this)">مدير عام المنظومة</button>
+        <button class="tab-btn" style="flex:0 0 auto;padding:8px 14px;border:1px solid #cbd5e1;border-radius:50px;background:#fff;color:#1E5F8A;" onclick="switchInquiryRole('مدير النقابة الفرعية بالبحيرة', this)">مدير النقابة الفرعية بالبحيرة</button>
+        <button class="tab-btn" style="flex:0 0 auto;padding:8px 14px;border:1px solid #cbd5e1;border-radius:50px;background:#fff;color:#1E5F8A;" onclick="switchInquiryRole('مسؤول التعاقدات', this)">مسؤول التعاقدات</button>
+        <button class="tab-btn" style="flex:0 0 auto;padding:8px 14px;border:1px solid #cbd5e1;border-radius:50px;background:#fff;color:#1E5F8A;" onclick="switchInquiryRole('مسؤول اللجنة', this)">مسؤول اللجنة</button>
+        <button class="tab-btn" style="flex:0 0 auto;padding:8px 14px;border:1px solid #cbd5e1;border-radius:50px;background:#fff;color:#1E5F8A;" onclick="switchInquiryRole('موظف خدمة الأعضاء', this)">موظف خدمة الأعضاء</button>
+        <button class="tab-btn" style="flex:0 0 auto;padding:8px 14px;border:1px solid #cbd5e1;border-radius:50px;background:#fff;color:#1E5F8A;" onclick="switchInquiryRole('المتعاقد/المورد', this)">المتعاقد/المورد</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <h2 class="section-title">اختر نوع <span>الاستعلام</span></h2>
+    <p class="section-subtitle">أربع خدمات استعلام فورية متاحة على مدار الساعة</p>
+
+    <div class="tabs-wrap">
+      <div class="tabs-nav" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('member',this)">
+          <i class="fas fa-user-tie"></i> الاستعلام عن عضو
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('project',this)">
+          <i class="fas fa-drafting-compass"></i> الاستعلام عن مشروع
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tender',this)">
+          <i class="fas fa-file-contract"></i> الاستعلام عن مناقصة
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('service',this)">
+          <i class="fas fa-cogs"></i> الاستعلام عن خدمة
+        </button>
+      </div>
+
+      <!-- TAB 1: MEMBER -->
+      <div class="tab-panel active" id="tab-member" role="tabpanel">
+        <div class="search-form">
+          <h3><i class="fas fa-magnifying-glass"></i> البحث عن عضو</h3>
+          <div class="search-row">
+            <div class="form-group">
+              <label>الاسم أو رقم العضوية</label>
+              <input type="text" class="form-control" id="m_query" placeholder="اسم المهندس أو رقم BEH-..." />
+            </div>
+            <div class="form-group">
+              <label>التخصص</label>
+              <select class="form-control" id="m_spec">
+                <option value="">جميع التخصصات</option>
+                <option>هندسة مدنية</option>
+                <option>هندسة معمارية</option>
+                <option>هندسة كهربائية</option>
+                <option>هندسة ميكانيكية</option>
+                <option>هندسة كيميائية</option>
+                <option>هندسة حاسبات</option>
+                <option>هندسة زراعية</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>المركز</label>
+              <select class="form-control" id="m_district">
+                <option value="">جميع المراكز</option>
+                <option>دمنهور</option><option>كفر الدوار</option><option>رشيد</option>
+                <option>إيتاي البارود</option><option>أبو حمص</option><option>الدلنجات</option>
+                <option>المحمودية</option><option>وادي النطرون</option><option>حوش عيسى</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <button class="btn-search" onclick="searchMembers()">
+                <i class="fas fa-search"></i> بحث
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="memberResults">
+          <div class="empty-state">
+            <i class="fas fa-users"></i>
+            <p>أدخل بيانات البحث لعرض النتائج</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PROJECT -->
+      <div class="tab-panel" id="tab-project" role="tabpanel">
+        <div class="search-form">
+          <h3><i class="fas fa-building"></i> البحث عن مشروع معتمد</h3>
+          <div class="search-row">
+            <div class="form-group">
+              <label>اسم المشروع أو رقمه</label>
+              <input type="text" class="form-control" id="p_query" placeholder="اسم المشروع أو رقم الاعتماد" />
+            </div>
+            <div class="form-group">
+              <label>نوع المشروع</label>
+              <select class="form-control" id="p_type">
+                <option value="">جميع الأنواع</option>
+                <option>سكني</option><option>تجاري</option><option>صناعي</option>
+                <option>خدمي</option><option>بنية تحتية</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>سنة الاعتماد</label>
+              <select class="form-control" id="p_year">
+                <option value="">جميع السنوات</option>
+                <option>2026</option><option>2025</option><option>2024</option>
+                <option>2023</option><option>2022</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <button class="btn-search" onclick="searchProjects()">
+                <i class="fas fa-search"></i> بحث
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="projectResults">
+          <div class="empty-state">
+            <i class="fas fa-drafting-compass"></i>
+            <p>أدخل بيانات البحث لعرض المشاريع المعتمدة</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: TENDER -->
+      <div class="tab-panel" id="tab-tender" role="tabpanel">
+        <div class="search-form">
+          <h3><i class="fas fa-file-contract"></i> البحث عن مناقصة</h3>
+          <div class="search-row">
+            <div class="form-group">
+              <label>اسم المناقصة أو الجهة</label>
+              <input type="text" class="form-control" id="t_query" placeholder="اسم المناقصة أو الجهة المُصدِرة" />
+            </div>
+            <div class="form-group">
+              <label>حالة المناقصة</label>
+              <select class="form-control" id="t_status">
+                <option value="">الكل</option>
+                <option>مفتوحة</option><option>مغلقة</option><option>قيد الدراسة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>التخصص المطلوب</label>
+              <select class="form-control" id="t_spec">
+                <option value="">جميع التخصصات</option>
+                <option>مدني</option><option>كهربائي</option><option>ميكانيكي</option><option>معماري</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <button class="btn-search" onclick="searchTenders()">
+                <i class="fas fa-search"></i> بحث
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="tenderResults">
+          <div class="empty-state">
+            <i class="fas fa-file-alt"></i>
+            <p>أدخل بيانات البحث لعرض المناقصات المتاحة</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SERVICE -->
+      <div class="tab-panel" id="tab-service" role="tabpanel">
+        <div class="search-form">
+          <h3><i class="fas fa-cogs"></i> البحث عن خدمة</h3>
+          <div class="search-row">
+            <div class="form-group">
+              <label>اسم الخدمة</label>
+              <input type="text" class="form-control" id="s_query" placeholder="مثال: شهادة خبرة، اعتماد مشروع..." />
+            </div>
+            <div class="form-group">
+              <label>تصنيف الخدمة</label>
+              <select class="form-control" id="s_cat">
+                <option value="">جميع التصنيفات</option>
+                <option>وثائق وشهادات</option><option>اعتمادات</option>
+                <option>تدريب</option><option>استشارات</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <button class="btn-search" onclick="searchServices()">
+                <i class="fas fa-search"></i> بحث
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="serviceResults">
+          <div class="empty-state">
+            <i class="fas fa-cogs"></i>
+            <p>أدخل بيانات البحث لعرض الخدمات المتاحة</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tabs-wrap -->
+  </div>
+</section>
+
+<!-- RECENT QUERIES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="divider"></div>
+    <h2 class="section-title">آخر <span>الاستعلامات</span></h2>
+    <p class="section-subtitle">الاستعلامات الحديثة على النظام</p>
+    <div class="recent-list">
+      <div class="recent-item"><i class="fas fa-user-tie"></i><div class="r-text"><strong>م. أحمد محمد السيد – BEH-2021-00456</strong><span>استعلام عن عضو</span></div><span class="r-time">منذ 5 دقائق</span></div>
+      <div class="recent-item"><i class="fas fa-building"></i><div class="r-text"><strong>مشروع عمارة سكنية – دمنهور 2024</strong><span>استعلام عن مشروع</span></div><span class="r-time">منذ 12 دقيقة</span></div>
+      <div class="recent-item"><i class="fas fa-file-contract"></i><div class="r-text"><strong>مناقصة رصف طرق المحمودية</strong><span>استعلام عن مناقصة</span></div><span class="r-time">منذ 28 دقيقة</span></div>
+      <div class="recent-item"><i class="fas fa-cogs"></i><div class="r-text"><strong>استفسار عن شهادة الخبرة المهنية</strong><span>استعلام عن خدمة</span></div><span class="r-time">منذ 45 دقيقة</span></div>
+      <div class="recent-item"><i class="fas fa-user-tie"></i><div class="r-text"><strong>م. سارة إبراهيم حسن – هندسة معمارية</strong><span>استعلام عن عضو</span></div><span class="r-time">منذ ساعة</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="divider"></div>
+    <h2 class="section-title">أسئلة شائعة عن <span>الاستعلام</span></h2>
+    <p class="section-subtitle">ما تحتاج معرفته عن خدمة الاستعلام الفوري</p>
+    <div class="faq-list" style="max-width:800px;margin:auto;">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>هل الاستعلام مجاني ومتاح للجميع؟</span><i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer"><p>نعم، خدمة الاستعلام الفوري مجانية ومتاحة للجميع على مدار الساعة. يمكن لأي شخص التحقق من عضوية مهندس أو البحث عن مشاريع ومناقصات دون الحاجة لتسجيل الدخول.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>كم تستغرق نتائج الاستعلام عن عضو؟</span><i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer"><p>النتائج تظهر فورياً خلال ثوانٍ معدودة بمجرد إدخال بيانات البحث. قاعدة البيانات تُحدَّث يومياً لتعكس أحدث حالات العضوية والاعتمادات.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>هل يمكنني الاستعلام عن مشروع لم يُعتمد بعد؟</span><i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer"><p>قاعدة البيانات تُظهر المشاريع المعتمدة رسمياً فقط. للاستفسار عن مشروع قيد الدراسة، يرجى التواصل المباشر مع النقابة عبر صفحة تواصل معنا.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>كيف أُبلّغ عن بيانات خاطئة في نتائج الاستعلام؟</span><i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer"><p>إذا لاحظت بيانات غير دقيقة، يرجى التواصل مع النقابة مباشرة عبر صفحة <a href="contact.html" style="color:var(--blue-dark);font-weight:700">تواصل معنا</a> مع ذكر الرقم أو الاسم الخاطئ ليُعالَج في أقرب وقت.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">
+        <strong>نقابة المهندسين بالبحيرة</strong>
+        <span style="font-size:13px;color:rgba(255,255,255,.7)">دمنهور – جمهورية مصر العربية</span>
+      </div>
+      <p style="margin-top:12px;">خدمة الاستعلام الفوري تُيسّر الوصول إلى معلومات الأعضاء والمشاريع والمناقصات بشفافية وكفاءة.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="about.html">عن النقابة</a></li>
+        <li><a href="contractors-portal.html">بوابة المتعاقدين</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الخدمات</h4>
+      <ul>
+        <li><a href="qr-verify.html">التحقق بـ QR</a></li>
+        <li><a href="#">اعتماد المشاريع</a></li>
+        <li><a href="#">شهادات الخبرة</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="tel:0453452201">045 / 3452201</a></li>
+        <li><a href="mailto:info@eng-beheira.org.eg">info@eng-beheira.org.eg</a></li>
+        <li><a href="#">دمنهور، البحيرة</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 نقابة المهندسين بالبحيرة – جميع الحقوق محفوظة</span>
+    <span>الاستعلام الفوري – متاح 24/7</span>
+  </div>
+</footer>
+
+<script src="../js/data.js" defer></script>
+<script src="../js/app.js" defer></script>
+<script>
+  /* ---- MOCK DATA ---- */
+  const MEMBERS = [
+    { id:'BEH-2021-00456', name:'م. أحمد محمد السيد', spec:'هندسة مدنية', district:'دمنهور', status:'active', expiry:'2027' },
+    { id:'BEH-2019-00123', name:'م. سارة إبراهيم حسن', spec:'هندسة معمارية', district:'كفر الدوار', status:'expired', expiry:'2025' },
+    { id:'BEH-2023-00789', name:'م. محمود عبد الرحمن', spec:'هندسة كهربائية', district:'رشيد', status:'active', expiry:'2026' },
+    { id:'BEH-2020-00334', name:'م. هدى علي مصطفى', spec:'هندسة ميكانيكية', district:'دمنهور', status:'active', expiry:'2027' },
+    { id:'BEH-2022-00567', name:'م. خالد نصر الدين', spec:'هندسة مدنية', district:'إيتاي البارود', status:'active', expiry:'2026' },
+    { id:'BEH-2018-00089', name:'م. منى السيد فراج', spec:'هندسة معمارية', district:'المحمودية', status:'active', expiry:'2028' },
+  ];
+  const PROJECTS = [
+    { id:'PRJ-2024-0881', name:'عمارة سكنية – شارع النيل دمنهور', type:'سكني', engineer:'م. أحمد السيد', year:'2024', status:'approved' },
+    { id:'PRJ-2025-0045', name:'مجمع تجاري – كفر الدوار', type:'تجاري', engineer:'م. خالد نصر الدين', year:'2025', status:'approved' },
+    { id:'PRJ-2023-1123', name:'مصنع ألمونيوم – المحمودية', type:'صناعي', engineer:'م. هدى علي مصطفى', year:'2023', status:'approved' },
+    { id:'PRJ-2026-0012', name:'مدرسة رشيد الابتدائية – توسعة', type:'خدمي', engineer:'م. منى السيد فراج', year:'2026', status:'pending' },
+  ];
+  const TENDERS = [
+    { id:'TND-2026-001', name:'رصف وتحسين طرق مركز المحمودية', org:'محافظة البحيرة', spec:'مدني', deadline:'2026-12-30', status:'مفتوحة' },
+    { id:'TND-2026-002', name:'تركيب شبكة إنارة بمركز رشيد', org:'وزارة الكهرباء', spec:'كهربائي', deadline:'2026-12-15', status:'مفتوحة' },
+    { id:'TND-2025-018', name:'إنشاء وحدة صحية – وادي النطرون', org:'وزارة الصحة', spec:'مدني', deadline:'2025-10-01', status:'مغلقة' },
+    { id:'TND-2026-003', name:'صيانة مبنى مديرية التربية والتعليم', org:'محافظة البحيرة', spec:'ميكانيكي', deadline:'2027-01-10', status:'مفتوحة' },
+  ];
+  const SERVICES = [
+    { id:'SRV-001', name:'شهادة خبرة مهنية', cat:'وثائق وشهادات', duration:'5 أيام عمل', desc:'إصدار شهادة رسمية بخبرة المهندس' },
+    { id:'SRV-002', name:'اعتماد مشروع إنشائي', cat:'اعتمادات', duration:'7-14 يوم', desc:'اعتماد رسومات ومستندات المشروع' },
+    { id:'SRV-003', name:'تجديد بطاقة العضوية', cat:'وثائق وشهادات', duration:'يوم عمل واحد', desc:'تجديد صلاحية بطاقة عضوية النقابة' },
+    { id:'SRV-004', name:'دورة BIM للمهندسين', cat:'تدريب', duration:'4 أسابيع', desc:'دورة نمذجة معلومات البناء' },
+    { id:'SRV-005', name:'استشارة هندسية مجانية', cat:'استشارات', duration:'بالتنسيق', desc:'جلسات استشارية لحل المشكلات الهندسية' },
+  ];
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function showLoading(el) { el.innerHTML = '<div class="loading-state"><i class="fas fa-spinner fa-spin"></i><p>جاري البحث...</p></div>'; }
+
+  function searchMembers() {
+    const q = document.getElementById('m_query').value.toLowerCase().trim();
+    const spec = document.getElementById('m_spec').value;
+    const dist = document.getElementById('m_district').value;
+    const el = document.getElementById('memberResults');
+    showLoading(el);
+    setTimeout(() => {
+      let results = MEMBERS.filter(m =>
+        (!q || m.name.includes(q) || m.id.toLowerCase().includes(q)) &&
+        (!spec || m.spec.includes(spec.replace('هندسة ',''))) &&
+        (!dist || m.district === dist)
+      );
+      if (!results.length) { el.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><p>لا توجد نتائج مطابقة</p></div>'; return; }
+      el.innerHTML = `<div class="results-wrap"><table class="results-table">
+        <thead><tr><th>رقم العضوية</th><th>الاسم</th><th>التخصص</th><th>المركز</th><th>الحالة</th><th>انتهاء</th><th>رد واتساب</th></tr></thead>
+        <tbody>${results.map(m => {
+          const wa = `مرحباً ${m.name}، رقم العضوية (${m.id}) - التخصص: ${m.spec} - الحالة: ${m.status==='active'?'فعّالة':'منتهية'} حتى ${m.expiry}.`;
+          return `<tr>
+            <td><code>${m.id}</code></td>
+            <td><strong>${m.name}</strong></td>
+            <td>${m.spec}</td><td>${m.district}</td>
+            <td><span class="badge ${m.status==='active'?'badge-active':'badge-inactive'}">${m.status==='active'?'فعّال':'منتهية'}</span></td>
+            <td>${m.expiry}</td>
+            <td><button class="btn-search" style="padding:6px 12px;font-size:12px;background:#16a34a;width:auto;" onclick="copyWhatsApp('${wa.replace(/'/g, "\\'")}')"><i class="fab fa-whatsapp"></i> نسخ الرد الجاهز للواتساب</button></td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table></div><p style="margin-top:12px;font-size:13px;color:var(--text-muted)">
+        <i class="fas fa-info-circle" style="color:var(--blue-mid)"></i> إجمالي النتائج: ${results.length} عضو
+      </p>`;
+    }, 800);
+  }
+
+  function searchProjects() {
+    const q = document.getElementById('p_query').value.toLowerCase();
+    const type = document.getElementById('p_type').value;
+    const year = document.getElementById('p_year').value;
+    const el = document.getElementById('projectResults');
+    showLoading(el);
+    setTimeout(() => {
+      let results = PROJECTS.filter(p =>
+        (!q || p.name.includes(q) || p.id.toLowerCase().includes(q)) &&
+        (!type || p.type === type) &&
+        (!year || p.year === year)
+      );
+      if (!results.length) { el.innerHTML = '<div class="empty-state"><i class="fas fa-drafting-compass"></i><p>لا توجد مشاريع مطابقة</p></div>'; return; }
+      el.innerHTML = `<div class="results-wrap"><table class="results-table">
+        <thead><tr><th>رقم الاعتماد</th><th>اسم المشروع</th><th>النوع</th><th>المهندس المشرف</th><th>السنة</th><th>الحالة</th></tr></thead>
+        <tbody>${results.map(p => `<tr>
+          <td><code>${p.id}</code></td>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.type}</td><td>${p.engineer}</td><td>${p.year}</td>
+          <td><span class="badge ${p.status==='approved'?'badge-approved':'badge-pending'}">${p.status==='approved'?'معتمد':'قيد الدراسة'}</span></td>
+        </tr>`).join('')}</tbody>
+      </table></div>`;
+    }, 800);
+  }
+
+  function searchTenders() {
+    const q = document.getElementById('t_query').value.toLowerCase();
+    const status = document.getElementById('t_status').value;
+    const spec = document.getElementById('t_spec').value;
+    const el = document.getElementById('tenderResults');
+    showLoading(el);
+    setTimeout(() => {
+      let results = TENDERS.filter(t =>
+        (!q || t.name.includes(q) || t.org.includes(q)) &&
+        (!status || t.status === status) &&
+        (!spec || t.spec === spec)
+      );
+      if (!results.length) { el.innerHTML = '<div class="empty-state"><i class="fas fa-file-contract"></i><p>لا توجد مناقصات مطابقة</p></div>'; return; }
+      el.innerHTML = `<div class="cards-results">${results.map(t => `<div class="result-card">
+        <h4>${t.name}</h4>
+        <div class="meta">
+          <div class="meta-row"><i class="fas fa-hashtag"></i><span>${t.id}</span></div>
+          <div class="meta-row"><i class="fas fa-building"></i><strong>${t.org}</strong></div>
+          <div class="meta-row"><i class="fas fa-cogs"></i><span>${t.spec}</span></div>
+          <div class="meta-row"><i class="fas fa-calendar"></i><span>آخر موعد: ${t.deadline}</span></div>
+          <div class="meta-row"><i class="fas fa-circle"></i><span class="badge ${t.status==='مفتوحة'?'badge-open':'badge-closed'}">${t.status}</span></div>
+        </div>
+      </div>`).join('')}</div>`;
+    }, 800);
+  }
+
+  function searchServices() {
+    const q = document.getElementById('s_query').value.toLowerCase();
+    const cat = document.getElementById('s_cat').value;
+    const el = document.getElementById('serviceResults');
+    showLoading(el);
+    setTimeout(() => {
+      let results = SERVICES.filter(s =>
+        (!q || s.name.includes(q) || s.desc.includes(q)) &&
+        (!cat || s.cat === cat)
+      );
+      if (!results.length) { el.innerHTML = '<div class="empty-state"><i class="fas fa-cogs"></i><p>لا توجد خدمات مطابقة</p></div>'; return; }
+      el.innerHTML = `<div class="cards-results">${results.map(s => `<div class="result-card">
+        <h4><i class="fas fa-wrench" style="color:var(--orange);margin-left:8px"></i>${s.name}</h4>
+        <div class="meta">
+          <div class="meta-row"><i class="fas fa-tag"></i><strong>${s.cat}</strong></div>
+          <div class="meta-row"><i class="fas fa-clock"></i><span>المدة: ${s.duration}</span></div>
+          <div class="meta-row"><i class="fas fa-info-circle"></i><span>${s.desc}</span></div>
+        </div>
+      </div>`).join('')}</div>`;
+    }, 800);
+  }
+
+  function switchInquiryRole(roleTitle, btn) {
+    document.querySelectorAll('#inquiryRoleBtns button').forEach(b => {
+      b.style.background = '#fff';
+      b.style.color = '#1E5F8A';
+    });
+    btn.style.background = '#1E5F8A';
+    btn.style.color = '#fff';
+    document.getElementById('inquiryRoleBadge').textContent = 'الدور الحالي: ' + roleTitle;
+  }
+
+  function copyWhatsApp(text) {
+    if (navigator.clipboard) navigator.clipboard.writeText(text);
+    alert('تم نسخ الرد الجاهز للواتساب:\n\n' + text);
+  }
+
+  /* Auto-load all results on page load */
+  window.addEventListener('DOMContentLoaded', () => {
+    searchMembers();
+    const mq = document.getElementById('m_query');
+    if (mq) mq.addEventListener('input', searchMembers);
+  });
+</script>
+</body>
+</html>

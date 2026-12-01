@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="الخدمات الأسرية والاجتماعية لأعضاء نقابة المهندسين بالبحيرة وأسرهم" />
+  <title>الخدمات الأسرية - نقابة المهندسين بالبحيرة</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header" id="mainHeader">
+    <div class="header-top-bar">
+      <div class="container">
+        <div class="top-bar-content">
+          <span class="top-bar-date" id="currentDate"></span>
+          <span class="top-bar-sep">|</span>
+          <span class="top-bar-welcome">الخدمات الأسرية والرعاية الاجتماعية - نقابة المهندسين بالبحيرة</span>
+          <div class="top-bar-social">
+            <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container">
+        <div class="header-grid">
+          <div class="header-logo">
+            <div class="logo-icon">
+              <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+            </div>
+            <div class="logo-text">
+              <span class="logo-title">نقابة المهندسين بالبحيرة</span>
+              <span class="logo-subtitle">الرعاية الأسرية والاجتماعية</span>
+            </div>
+          </div>
+
+          <nav class="main-nav" id="mainNav">
+            <ul class="nav-list">
+              <li><a href="../index.html">الرئيسية</a></li>
+              <li><a href="digital-card.html">البطاقة الرقمية</a></li>
+              <li><a href="family.html" class="active">الخدمات الأسرية</a></li>
+              <li><a href="education.html">المنصة التعليمية</a></li>
+              <li><a href="volunteer.html">التطوع</a></li>
+              <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+          </nav>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="القائمة">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner">
+    <div class="container">
+      <h1><i class="fas fa-heart"></i> الخدمات الأسرية والاجتماعية</h1>
+      <p>برامج الرعاية الصحية والاجتماعية والرحلات والمصايف والتكافل لأسر المهندسين</p>
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <i class="fas fa-chevron-left"></i>
+        <span>الخدمات الأسرية</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <section class="page-content">
+    <div class="container">
+
+      <!-- Family Services Grid -->
+      <div class="services-grid" style="margin-bottom:44px;">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-notes-medical"></i></div>
+          <h3>مشروع الرعاية الصحية</h3>
+          <p>تغطية طبية شاملة للمهندس والزوجة والأبناء والوالدين مع شبكة مستشفيات ومعامل معتمدة.</p>
+          <a href="discounts.html" class="service-link">استعرض الشبكة الطبية <i class="fas fa-arrow-left"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-umbrella-beach"></i></div>
+          <h3>المصايف والرحلات</h3>
+          <p>حجز شقق ومصايف النقابة بمطروح ورأس البر والإسكندرية والعين السخنة بأسعار مدعمة.</p>
+          <a href="#familyForm" class="service-link">احجز رحلتك <i class="fas fa-arrow-left"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-kaaba"></i></div>
+          <h3>رحلات الحج والعمرة</h3>
+          <p>برامج عمرة وحج منظمة للمهندسين وأسرهم بالتقسيط الميسر وإشراف نقابي كامل.</p>
+          <a href="#familyForm" class="service-link">سجل اهتمامك <i class="fas fa-arrow-left"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-hand-holding-heart"></i></div>
+          <h3>التكافل والإعانات</h3>
+          <p>دعم مالي واجتماعي في حالات الزواج والمواليد والظروف الطارئة والمعاشات التكميلية.</p>
+          <a href="#familyForm" class="service-link">تقديم طلب دعم <i class="fas fa-arrow-left"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-child"></i></div>
+          <h3>نادي الطفل والأسرة</h3>
+          <p>أنشطة صيفية ورياضية وفنية لأبناء المهندسين بمقر النادي الاجتماعي بدمنهور.</p>
+          <a href="events.html" class="service-link">جدول الأنشطة <i class="fas fa-arrow-left"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>تفوق الأبناء الدراسي</h3>
+          <p>تكريم أوائل الشهادات العامة والأزهرية من أبناء المهندسين سنوياً ومنح دراسية.</p>
+          <a href="education.html" class="service-link">المنصة التعليمية <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </div>
+
+      <!-- Request Form -->
+      <div id="familyForm" class="contact-form-card" style="max-width:760px;margin:0 auto;">
+        <h2 style="color:var(--blue-dark);margin-bottom:8px;"><i class="fas fa-file-alt"></i> تقديم طلب خدمة أسرية أو حجز</h2>
+        <p style="color:var(--text-light);font-size:.9rem;margin-bottom:24px;">املأ البيانات التالية وسيتواصل معك مسؤول الرعاية الاجتماعية بالنقابة خلال 48 ساعة.</p>
+
+        <form onsubmit="submitFamilyRequest(event)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+            <div class="form-group">
+              <label>اسم المهندس / العضو</label>
+              <input type="text" class="form-control" required placeholder="الاسم رباعي" />
+            </div>
+            <div class="form-group">
+              <label>رقم القيد النقابي</label>
+              <input type="text" class="form-control" required placeholder="مثال: BH-14520" />
+            </div>
+            <div class="form-group">
+              <label>رقم الهاتف (واتساب)</label>
+              <input type="tel" class="form-control" required placeholder="010xxxxxxxx" />
+            </div>
+            <div class="form-group">
+              <label>نوع الخدمة المطلوبة</label>
+              <select class="form-control" required>
+                <option value="مصايف ورحلات">حجز مصايف ورحلات</option>
+                <option value="رعاية صحية">اشتراك أو تجديد الرعاية الصحية</option>
+                <option value="حج وعمرة">برامج الحج والعمرة</option>
+                <option value="إعانة اجتماعية">طلب تكافل أو إعانة اجتماعية</option>
+                <option value="تكريم متفوقين">تسجيل أبناء في تكريم المتفوقين</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ملاحظات إضافية</label>
+            <textarea class="form-control" rows="3" placeholder="عدد أفراد الأسرة أو تفاصيل الطلب..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-about">
+            <div class="footer-logo">
+              <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+              <span>نقابة المهندسين بالبحيرة</span>
+            </div>
+            <p>المنظومة الرقمية المتكاملة لنقابة المهندسين المصرية - فرع البحيرة.</p>
+          </div>
+          <div class="footer-col">
+            <h4>الخدمات</h4>
+            <ul>
+              <li><a href="digital-card.html">البطاقة الرقمية</a></li>
+              <li><a href="discounts.html">منظومة الخصومات</a></li>
+              <li><a href="family.html">الخدمات الأسرية</a></li>
+              <li><a href="volunteer.html">التطوع والمبادرات</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>روابط مهمة</h4>
+            <ul>
+              <li><a href="about.html">عن النقابة</a></li>
+              <li><a href="events.html">الفعاليات</a></li>
+              <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-content">
+          <p>© 2026 نقابة المهندسين بالبحيرة - جميع الحقوق محفوظة</p>
+          <p>تصميم وتطوير: وحدة التحول الرقمي - نقابة المهندسين بالبحيرة</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    function submitFamilyRequest(e) {
+      e.preventDefault();
+      alert('تم تسجيل طلبك بنجاح! رقم المتابعة: FAM-' + Math.floor(1000 + Math.random() * 9000));
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

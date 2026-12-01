@@ -1,0 +1,465 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E5F8A" />
+  <meta name="description" content="المنظومة الرقمية المتكاملة لنقابة المهندسين المصرية - نقابة المهندسين بالبحيرة" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>نقابة المهندسين بالبحيرة - المنظومة الرقمية المتكاملة</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="main-header" id="mainHeader">
+    <div class="header-top-bar">
+      <div class="container">
+        <div class="top-bar-content">
+          <span class="top-bar-date" id="currentDate"></span>
+          <span class="top-bar-sep">|</span>
+          <span class="top-bar-welcome">مرحباً بكم في المنظومة الرقمية لنقابة المهندسين بالبحيرة</span>
+          <div class="top-bar-social">
+            <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container">
+        <div class="header-grid">
+
+          <!-- Logo (Right) -->
+          <div class="header-logo">
+            <div class="logo-icon">
+              <img src="images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+            </div>
+            <div class="logo-text">
+              <span class="logo-title">نقابة المهندسين بالبحيرة</span>
+              <span class="logo-subtitle">بيت المهندس.. وعطاء مستمر</span>
+            </div>
+          </div>
+
+          <!-- Navigation (Center) -->
+          <nav class="main-nav" id="mainNav">
+            <ul class="nav-list">
+              <li><a href="index.html" class="active">الرئيسية</a></li>
+              <li class="has-dropdown">
+                <a href="#">الخدمات <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                  <li><a href="pages/digital-card.html"><i class="fas fa-id-card"></i> البطاقة الرقمية</a></li>
+                  <li><a href="pages/discounts.html"><i class="fas fa-tags"></i> منظومة الخصومات</a></li>
+                  <li><a href="pages/employment.html"><i class="fas fa-briefcase"></i> التوظيف وريادة الأعمال</a></li>
+                  <li><a href="pages/tenders.html"><i class="fas fa-handshake"></i> المناقصات B2B</a></li>
+                  <li><a href="pages/family.html"><i class="fas fa-heart"></i> الخدمات الأسرية</a></li>
+                </ul>
+              </li>
+              <li class="has-dropdown">
+                <a href="#">المعرفة <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                  <li><a href="pages/education.html"><i class="fas fa-graduation-cap"></i> المنصة التعليمية</a></li>
+                  <li><a href="pages/library.html"><i class="fas fa-book"></i> المكتبة الرقمية</a></li>
+                  <li><a href="pages/media.html"><i class="fas fa-newspaper"></i> المركز الإعلامي</a></li>
+                </ul>
+              </li>
+              <li class="has-dropdown">
+                <a href="#">النقابة <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                  <li><a href="pages/about.html"><i class="fas fa-info-circle"></i> عن النقابة</a></li>
+                  <li><a href="pages/committees.html"><i class="fas fa-users"></i> اللجان</a></li>
+                  <li><a href="pages/events.html"><i class="fas fa-calendar-alt"></i> الفعاليات</a></li>
+                  <li><a href="pages/news.html"><i class="fas fa-rss"></i> الأخبار</a></li>
+                </ul>
+              </li>
+              <li><a href="pages/volunteer.html">التطوع</a></li>
+              <li><a href="pages/contact.html">تواصل معنا</a></li>
+            </ul>
+          </nav>
+
+          <!-- Search + Location (Left) -->
+          <div class="header-controls">
+            <div class="location-selector">
+              <i class="fas fa-map-marker-alt"></i>
+              <select id="governorateSelect" class="location-select" onchange="updateDistricts()">
+                <option value="">-- اختر المحافظة --</option>
+              </select>
+              <select id="districtSelect" class="location-select">
+                <option value="">-- اختر المركز --</option>
+              </select>
+            </div>
+            <div class="header-search">
+              <input type="text" placeholder="ابحث في المنظومة..." class="search-input" id="searchInput" />
+              <button class="search-btn" onclick="performSearch()">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile Menu Toggle -->
+          <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="القائمة">
+            <span></span><span></span><span></span>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-award"></i>
+          المنظومة الرقمية المتكاملة
+        </div>
+        <h1 class="hero-title">
+          نقابة المهندسين بالبحيرة
+          <span class="hero-title-accent">شريككم في بناء مستقبل أفضل</span>
+        </h1>
+        <p class="hero-subtitle">
+          منصة رقمية شاملة تجمع جميع خدمات المهندسين وأسرهم في مكان واحد،
+          من الخصومات الطبية والتجارية إلى التوظيف والتعليم والمكتبة الرقمية
+        </p>
+        <div class="hero-actions">
+          <a href="#quick-services" class="btn btn-primary btn-lg hero-btn">
+            <i class="fas fa-rocket"></i>
+            استعرض خدماتنا
+          </a>
+          <a href="pages/digital-card.html" class="btn btn-outline-light btn-lg">
+            <i class="fas fa-id-card"></i>
+            بطاقتي الرقمية
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number" data-target="12000">0</span>
+            <span class="stat-label">مهندس مسجل</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="500">0</span>
+            <span class="stat-label">شريك تجاري</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="16">0</span>
+            <span class="stat-label">مركز ومدينة</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="98">0</span>
+            <span class="stat-label">% رضا الأعضاء</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ===== QUICK SERVICES STRIP ===== -->
+  <section class="quick-services" id="quick-services">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">خدماتنا الرئيسية</h2>
+        <p class="section-subtitle">منظومة متكاملة من الخدمات المصممة خصيصاً للمهندسين المصريين</p>
+      </div>
+      <div class="services-grid">
+
+        <a href="pages/digital-card.html" class="service-card">
+          <div class="service-icon-wrap" style="--icon-color:#1E5F8A">
+            <i class="fas fa-id-card"></i>
+          </div>
+          <h3>البطاقة الرقمية والأسرة</h3>
+          <p>بطاقتك الرقمية الموحدة بكود QR لك ولأسرتك</p>
+          <span class="service-link">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+        </a>
+
+        <a href="pages/discounts.html" class="service-card">
+          <div class="service-icon-wrap" style="--icon-color:#3B82B6">
+            <i class="fas fa-percentage"></i>
+          </div>
+          <h3>منظومة الخصومات</h3>
+          <p>خصومات طبية وتجارية حصرية للمهندسين وأسرهم</p>
+          <span class="service-link">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+        </a>
+
+        <a href="pages/committees.html" class="service-card">
+          <div class="service-icon-wrap" style="--icon-color:#1E5F8A">
+            <i class="fas fa-users-cog"></i>
+          </div>
+          <h3>اللجان والمركز الإعلامي</h3>
+          <p>لجان متخصصة وأنشطة ثقافية ومهنية متنوعة</p>
+          <span class="service-link">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+        </a>
+
+        <a href="pages/education.html" class="service-card">
+          <div class="service-icon-wrap" style="--icon-color:#3B82B6">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3>المنصة التعليمية للأبناء</h3>
+          <p>محتوى تعليمي متميز لأبناء المهندسين في جميع المراحل</p>
+          <span class="service-link">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+        </a>
+
+        <a href="pages/library.html" class="service-card">
+          <div class="service-icon-wrap" style="--icon-color:#1E5F8A">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <h3>المكتبة الرقمية</h3>
+          <p>مكتبة هندسية شاملة بالمراجع والكتب والمعايير الفنية</p>
+          <span class="service-link">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+        </a>
+
+        <a href="pages/employment.html" class="service-card">
+          <div class="service-icon-wrap" style="--icon-color:#3B82B6">
+            <i class="fas fa-briefcase"></i>
+          </div>
+          <h3>التوظيف وريادة الأعمال</h3>
+          <p>فرص عمل وريادة أعمال ودعم المشاريع الهندسية</p>
+          <span class="service-link">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+        </a>
+
+        <a href="pages/tenders.html" class="service-card">
+          <div class="service-icon-wrap" style="--icon-color:#1E5F8A">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3>المناقصات B2B</h3>
+          <p>منصة المناقصات والتعاقدات بين المهندسين والشركات</p>
+          <span class="service-link">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+        </a>
+
+        <a href="pages/family.html" class="service-card">
+          <div class="service-icon-wrap" style="--icon-color:#3B82B6">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>الخدمات الأسرية والتطوع</h3>
+          <p>رعاية اجتماعية وخدمات للأسرة وبرامج التطوع المجتمعي</p>
+          <span class="service-link">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN CONTENT SECTION: 3 COLUMNS ===== -->
+  <section class="main-content-section">
+    <div class="container">
+      <div class="three-col-grid">
+
+        <!-- Column 1 (Right): Events Agenda -->
+        <div class="col-events">
+          <div class="col-header">
+            <i class="fas fa-calendar-alt"></i>
+            <h2>أجندة الفعاليات</h2>
+            <a href="pages/events.html" class="col-more">عرض الكل</a>
+          </div>
+          <div class="events-list" id="eventsList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Column 2 (Center): News -->
+        <div class="col-news">
+          <div class="col-header">
+            <i class="fas fa-newspaper"></i>
+            <h2>أخبار النقابة</h2>
+            <a href="pages/news.html" class="col-more">عرض الكل</a>
+          </div>
+          <div class="news-list" id="newsList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Column 3 (Left): Quick Info + Contact -->
+        <div class="col-info">
+          <div class="col-header">
+            <i class="fas fa-info-circle"></i>
+            <h2>معلومات سريعة</h2>
+          </div>
+
+          <div class="info-cards">
+            <div class="info-card info-card-blue">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>مواعيد العمل</strong>
+                <span>السبت - الخميس: 9ص - 3م</span>
+              </div>
+            </div>
+            <div class="info-card info-card-orange">
+              <i class="fas fa-phone-alt"></i>
+              <div>
+                <strong>خط المهندسين</strong>
+                <span>045-xxxxxxx</span>
+              </div>
+            </div>
+            <div class="info-card info-card-blue">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>العنوان</strong>
+                <span>دمنهور، محافظة البحيرة</span>
+              </div>
+            </div>
+            <div class="info-card info-card-orange">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <strong>البريد الإلكتروني</strong>
+                <span>info@eng-beheira.org</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-buttons">
+            <a href="https://wa.me/201000000000" class="btn btn-whatsapp" target="_blank">
+              <i class="fab fa-whatsapp"></i>
+              تواصل عبر واتساب
+            </a>
+            <a href="pages/contact.html" class="btn btn-primary">
+              <i class="fas fa-envelope"></i>
+              نموذج التواصل
+            </a>
+          </div>
+
+          <div class="quick-links-box">
+            <h4><i class="fas fa-link"></i> روابط سريعة</h4>
+            <ul>
+              <li><a href="pages/contractors-portal.html"><i class="fas fa-hard-hat"></i> بوابة المتعاقدين</a></li>
+              <li><a href="pages/admin.html"><i class="fas fa-cog"></i> لوحة الإدارة</a></li>
+              <li><a href="pages/inquiry.html"><i class="fas fa-search"></i> الاستعلام الفوري</a></li>
+              <li><a href="pages/qr-verify.html"><i class="fas fa-qrcode"></i> التحقق بـ QR Code</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS BANNER ===== -->
+  <section class="stats-banner">
+    <div class="container">
+      <div class="stats-banner-grid">
+        <div class="stats-banner-item">
+          <i class="fas fa-shield-alt"></i>
+          <div>
+            <strong>منظومة غير مالية</strong>
+            <span>بدون أي مدفوعات إلكترونية</span>
+          </div>
+        </div>
+        <div class="stats-banner-item">
+          <i class="fas fa-qrcode"></i>
+          <div>
+            <strong>التحقق بـ QR Code</strong>
+            <span>هوية رقمية آمنة وموثوقة</span>
+          </div>
+        </div>
+        <div class="stats-banner-item">
+          <i class="fas fa-mobile-alt"></i>
+          <div>
+            <strong>متوافق مع الجوال</strong>
+            <span>تجربة مثالية على جميع الأجهزة</span>
+          </div>
+        </div>
+        <div class="stats-banner-item">
+          <i class="fas fa-map-marked-alt"></i>
+          <div>
+            <strong>27 محافظة مصرية</strong>
+            <span>تغطية جغرافية شاملة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="main-footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+
+          <div class="footer-col footer-brand">
+            <div class="footer-logo">
+              <img src="images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+              <span>نقابة المهندسين بالبحيرة</span>
+            </div>
+            <p>المنظومة الرقمية المتكاملة لنقابة المهندسين المصرية - فرع البحيرة. بيت المهندس.. وعطاء مستمر.</p>
+            <div class="footer-social">
+              <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+              <a href="#" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>الخدمات الرئيسية</h4>
+            <ul>
+              <li><a href="pages/digital-card.html">البطاقة الرقمية والأسرة</a></li>
+              <li><a href="pages/discounts.html">منظومة الخصومات الطبية والتجارية</a></li>
+              <li><a href="pages/employment.html">التوظيف وريادة الأعمال</a></li>
+              <li><a href="pages/tenders.html">المناقصات B2B</a></li>
+              <li><a href="pages/family.html">الخدمات الأسرية والتطوع</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>المعرفة والتعليم</h4>
+            <ul>
+              <li><a href="pages/education.html">المنصة التعليمية للأبناء</a></li>
+              <li><a href="pages/library.html">المكتبة الرقمية</a></li>
+              <li><a href="pages/media.html">المركز الإعلامي</a></li>
+              <li><a href="pages/news.html">أخبار النقابة</a></li>
+              <li><a href="pages/events.html">الفعاليات والأنشطة</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>روابط مهمة</h4>
+            <ul>
+              <li><a href="pages/contractors-portal.html"><i class="fas fa-hard-hat"></i> بوابة المتعاقدين</a></li>
+              <li><a href="pages/admin.html"><i class="fas fa-cog"></i> لوحة الإدارة</a></li>
+              <li><a href="pages/inquiry.html"><i class="fas fa-search"></i> الاستعلام الفوري</a></li>
+              <li><a href="pages/qr-verify.html"><i class="fas fa-qrcode"></i> التحقق بـ QR</a></li>
+              <li><a href="pages/about.html"><i class="fas fa-info-circle"></i> عن النقابة</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-content">
+          <p>© 2026 نقابة المهندسين بالبحيرة - جميع الحقوق محفوظة | المنظومة الرقمية المتكاملة</p>
+          <p>تصميم وتطوير: وحدة التحول الرقمي - نقابة المهندسين بالبحيرة</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

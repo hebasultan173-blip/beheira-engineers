@@ -1,0 +1,1540 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="البطاقة الرقمية الموحدة لأعضاء نقابة المهندسين بالبحيرة - هويتك الرقمية بكود QR" />
+  <title>البطاقة الرقمية والأسرة | نقابة المهندسين بالبحيرة</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6.5 -->
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    /* =====================================================
+       CSS VARIABLES & RESET
+    ===================================================== */
+    :root {
+      --blue-dark: #1E5F8A;
+      --blue-mid:  #3B82B6;
+      --orange:    #E67E22;
+      --orange-light: #F39C12;
+      --bg:        #F4F7FA;
+      --white:     #ffffff;
+      --gray-100:  #f8f9fa;
+      --gray-200:  #e9ecef;
+      --gray-400:  #adb5bd;
+      --gray-600:  #6c757d;
+      --gray-800:  #343a40;
+      --text-dark: #1a2b3c;
+      --text-mid:  #2c4a62;
+      --shadow-sm: 0 2px 8px rgba(30,95,138,.08);
+      --shadow-md: 0 6px 24px rgba(30,95,138,.14);
+      --shadow-lg: 0 16px 48px rgba(30,95,138,.18);
+      --radius:    12px;
+      --radius-lg: 20px;
+      --transition: .3s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      line-height: 1.7;
+      direction: rtl;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+    .site-header {
+      background: var(--blue-dark);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(0,0,0,.25);
+    }
+
+    .header-top {
+      background: rgba(0,0,0,.2);
+      padding: 6px 0;
+      font-size: .78rem;
+      color: rgba(255,255,255,.8);
+    }
+
+    .header-top .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .header-top-info { display: flex; gap: 20px; align-items: center; }
+    .header-top-info span { display: flex; align-items: center; gap: 5px; }
+
+    .header-top-social { display: flex; gap: 10px; }
+    .header-top-social a {
+      color: rgba(255,255,255,.75);
+      transition: color var(--transition);
+      font-size: .85rem;
+    }
+    .header-top-social a:hover { color: var(--orange); }
+
+    .header-main { padding: 14px 0; }
+    .header-main .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap { display: flex; align-items: center; gap: 14px; }
+    .logo-icon {
+      width: 56px; height: 56px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    }
+    .logo-icon i { font-size: 1.6rem; color: var(--blue-dark); }
+
+    .logo-text { color: var(--white); }
+    .logo-text .logo-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: .3px;
+    }
+    .logo-text .logo-sub {
+      font-size: .72rem;
+      color: rgba(255,255,255,.75);
+      font-weight: 400;
+    }
+
+    /* ---- NAV ---- */
+    .main-nav ul {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .main-nav a {
+      color: rgba(255,255,255,.88);
+      font-size: .88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background var(--transition), color var(--transition);
+      display: flex; align-items: center; gap: 5px;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      background: rgba(255,255,255,.12);
+      color: var(--white);
+    }
+
+    .main-nav .has-dropdown { position: relative; }
+    .main-nav .has-dropdown > a::after {
+      content: '\f107';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: .7rem;
+      margin-right: 4px;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      min-width: 220px;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .has-dropdown:hover .dropdown-menu { display: block; }
+
+    .dropdown-menu a {
+      color: var(--text-dark) !important;
+      padding: 10px 18px;
+      font-size: .85rem;
+      border-radius: 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .dropdown-menu a:hover {
+      background: var(--bg) !important;
+      color: var(--blue-dark) !important;
+    }
+
+    .btn-portal {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: 10px 20px !important;
+      border-radius: 8px !important;
+      font-weight: 700 !important;
+      font-size: .85rem !important;
+      transition: background var(--transition), transform var(--transition) !important;
+    }
+    .btn-portal:hover {
+      background: var(--orange-light) !important;
+      transform: translateY(-1px) !important;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* =====================================================
+       PAGE BANNER / HERO
+    ===================================================== */
+    .page-banner {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #1a4f75 50%, var(--blue-mid) 100%);
+      padding: 70px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,.04) 0%, transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(230,126,34,.08) 0%, transparent 50%);
+    }
+
+    .page-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0; right: 0;
+      height: 60px;
+      background: var(--bg);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .page-banner .container { position: relative; z-index: 1; text-align: center; }
+
+    .banner-icon {
+      width: 80px; height: 80px;
+      background: rgba(255,255,255,.12);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255,255,255,.2);
+    }
+    .banner-icon i { font-size: 2.2rem; color: var(--white); }
+
+    .page-banner h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .page-banner p {
+      font-size: 1rem;
+      color: rgba(255,255,255,.8);
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: .82rem;
+      color: rgba(255,255,255,.65);
+      margin-top: 16px;
+    }
+
+    .breadcrumb a { color: rgba(255,255,255,.75); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--orange); }
+    .breadcrumb .sep { font-size: .65rem; }
+    .breadcrumb .current { color: var(--orange); font-weight: 600; }
+
+    /* =====================================================
+       SECTION HELPERS
+    ===================================================== */
+    .section { padding: 72px 0; }
+    .section-alt { background: var(--white); }
+    .section-dark { background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid)); color: var(--white); }
+
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .section-badge {
+      display: inline-block;
+      background: rgba(59,130,182,.1);
+      color: var(--blue-mid);
+      border: 1px solid rgba(59,130,182,.25);
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      margin-bottom: 12px;
+    }
+    .section-dark .section-badge {
+      background: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.9);
+      border-color: rgba(255,255,255,.25);
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+    .section-dark .section-title { color: var(--white); }
+
+    .section-line {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--orange), var(--orange-light));
+      border-radius: 2px;
+      margin: 14px auto 0;
+    }
+
+    .section-desc {
+      font-size: .95rem;
+      color: var(--gray-600);
+      max-width: 580px;
+      margin: 14px auto 0;
+    }
+    .section-dark .section-desc { color: rgba(255,255,255,.75); }
+
+    /* =====================================================
+       HOW IT WORKS — 3 STEPS
+    ===================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .step-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(30,95,138,.07);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .step-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .step-number {
+      position: absolute;
+      top: -16px;
+      right: 50%;
+      transform: translateX(50%);
+      width: 36px; height: 36px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: .9rem;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(230,126,34,.4);
+    }
+
+    .step-icon {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 10px auto 20px;
+    }
+    .step-icon i { font-size: 1.8rem; color: var(--white); }
+
+    .step-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: .9rem;
+      color: var(--gray-600);
+      line-height: 1.8;
+    }
+
+    /* connector arrows */
+    .steps-grid .step-card:not(:last-child)::after {
+      content: '\f060';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: -22px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      color: var(--blue-mid);
+      opacity: .35;
+    }
+
+    /* =====================================================
+       CARD MOCKUP
+    ===================================================== */
+    .card-preview-section {
+      background: linear-gradient(135deg, #0d3a56 0%, #1E5F8A 50%, #2d7ab5 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-preview-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .card-preview-section .container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .card-info-text { max-width: 400px; color: var(--white); }
+    .card-info-text h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .card-info-text p {
+      font-size: .95rem;
+      color: rgba(255,255,255,.8);
+      margin-bottom: 24px;
+      line-height: 1.9;
+    }
+
+    .card-features { display: flex; flex-direction: column; gap: 12px; }
+    .card-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .9rem;
+      color: rgba(255,255,255,.85);
+    }
+    .card-feature i { color: var(--orange); font-size: .9rem; width: 18px; }
+
+    /* The ID Card itself */
+    .id-card-mockup {
+      width: 380px;
+      max-width: 100%;
+      background: linear-gradient(135deg, #0a2d44 0%, #1E5F8A 60%, #3B82B6 100%);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .id-card-mockup::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+    }
+
+    .id-card-mockup::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(230,126,34,.06);
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .card-logo-area { display: flex; align-items: center; gap: 10px; }
+    .card-logo-circle {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,.25);
+    }
+    .card-logo-circle i { font-size: 1.1rem; color: var(--white); }
+
+    .card-org-name { color: var(--white); }
+    .card-org-name .org-title { font-size: .78rem; font-weight: 700; display: block; }
+    .card-org-name .org-sub { font-size: .65rem; color: rgba(255,255,255,.65); }
+
+    .chip-icon {
+      width: 36px; height: 28px;
+      background: linear-gradient(135deg, #d4af37, #f5d771);
+      border-radius: 5px;
+    }
+
+    .card-divider {
+      height: 1px;
+      background: rgba(255,255,255,.12);
+      margin: 16px 0;
+    }
+
+    .card-member-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .card-avatar {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      border: 2px solid rgba(255,255,255,.25);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-avatar i { font-size: 1.8rem; color: rgba(255,255,255,.7); }
+
+    .card-member-info { flex: 1; }
+    .card-member-name { font-size: 1.05rem; font-weight: 800; color: var(--white); margin-bottom: 3px; }
+    .card-member-id { font-size: .75rem; color: rgba(255,255,255,.65); margin-bottom: 2px; }
+    .card-member-spec { font-size: .78rem; color: var(--orange-light); font-weight: 600; }
+
+    .card-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .card-expiry { color: rgba(255,255,255,.7); }
+    .card-expiry .label { font-size: .65rem; display: block; margin-bottom: 2px; }
+    .card-expiry .date { font-size: .85rem; font-weight: 700; color: var(--white); }
+
+    .card-qr-box {
+      width: 70px; height: 70px;
+      background: var(--white);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,.3);
+    }
+    .card-qr-box i { font-size: 2.2rem; color: var(--blue-dark); }
+
+    .card-status-bar {
+      margin-top: 16px;
+      background: rgba(255,255,255,.08);
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      background: #2ecc71;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #2ecc71;
+      display: inline-block;
+      margin-left: 6px;
+    }
+    .card-status-text { font-size: .72rem; color: rgba(255,255,255,.8); display: flex; align-items: center; }
+    .card-id-num { font-size: .7rem; color: rgba(255,255,255,.5); font-family: monospace; letter-spacing: 2px; }
+
+    /* =====================================================
+       FAMILY SECTION
+    ===================================================== */
+    .family-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .family-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--gray-200);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .family-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 90px; height: 90px;
+      background: linear-gradient(135deg, transparent 50%, rgba(59,130,182,.05) 50%);
+    }
+
+    .family-card:hover {
+      border-color: var(--blue-mid);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .family-type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .badge-spouse { background: #fff3e0; color: #e65100; }
+    .badge-child  { background: #e3f2fd; color: #0d47a1; }
+
+    .family-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .avatar-spouse { background: linear-gradient(135deg, #e91e63, #f06292); }
+    .avatar-child  { background: linear-gradient(135deg, #2196f3, #64b5f6); }
+    .family-avatar i { font-size: 1.8rem; color: var(--white); }
+
+    .family-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .family-relation {
+      font-size: .82rem;
+      color: var(--gray-600);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .family-card-mini {
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue-mid));
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .family-card-mini .mini-name { font-size: .78rem; color: rgba(255,255,255,.9); font-weight: 600; }
+    .family-card-mini .mini-qr i { font-size: 1.1rem; color: rgba(255,255,255,.7); }
+
+    .add-family-card {
+      border: 2px dashed var(--blue-mid);
+      border-radius: var(--radius-lg);
+      padding: 36px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(59,130,182,.03);
+      transition: background var(--transition);
+      cursor: pointer;
+      text-align: center;
+    }
+    .add-family-card:hover { background: rgba(59,130,182,.07); }
+    .add-family-card i { font-size: 2.4rem; color: var(--blue-mid); opacity: .5; }
+    .add-family-card span { font-size: .9rem; color: var(--blue-mid); font-weight: 600; }
+    .add-family-card small { font-size: .78rem; color: var(--gray-400); }
+
+    /* =====================================================
+       REQUIRED DOCUMENTS
+    ===================================================== */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .doc-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+      border-right: 4px solid var(--blue-mid);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .doc-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+    .doc-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(30,95,138,.08);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .doc-icon i { font-size: 1.1rem; color: var(--blue-dark); }
+
+    .doc-info .doc-name { font-weight: 700; color: var(--blue-dark); font-size: .9rem; margin-bottom: 3px; }
+    .doc-info .doc-note { font-size: .8rem; color: var(--gray-600); }
+
+    /* =====================================================
+       NOTICE / ALERT BOXES
+    ===================================================== */
+    .notice-box {
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin: 32px 0;
+    }
+
+    .notice-info {
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
+      border-right: 5px solid #1976d2;
+    }
+
+    .notice-warning {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-right: 5px solid var(--orange);
+    }
+
+    .notice-success {
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      border-right: 5px solid #2e7d32;
+    }
+
+    .notice-box .notice-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+    .notice-info .notice-icon { color: #1565c0; }
+    .notice-warning .notice-icon { color: var(--orange); }
+    .notice-success .notice-icon { color: #1b5e20; }
+
+    .notice-box .notice-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .notice-info .notice-title { color: #0d47a1; }
+    .notice-warning .notice-title { color: #bf360c; }
+    .notice-success .notice-title { color: #1b5e20; }
+
+    .notice-box .notice-text { font-size: .88rem; color: var(--gray-800); line-height: 1.8; }
+
+    /* =====================================================
+       BUTTONS
+    ===================================================== */
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-size: .9rem;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--blue-dark);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: #164d72;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(30,95,138,.35);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--blue-dark);
+      border-color: var(--blue-dark);
+    }
+    .btn-secondary:hover {
+      background: var(--blue-dark);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: var(--white);
+    }
+    .btn-orange:hover {
+      background: var(--orange-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(230,126,34,.4);
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    .site-footer {
+      background: #0d1f2d;
+      color: rgba(255,255,255,.8);
+      padding: 60px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.3fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .footer-brand .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .footer-logo-icon {
+      width: 48px; height: 48px;
+      background: rgba(255,255,255,.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .footer-logo-icon i { font-size: 1.3rem; color: var(--blue-mid); }
+    .footer-logo-text { font-size: 1rem; font-weight: 800; color: var(--white); }
+
+    .footer-desc { font-size: .85rem; line-height: 1.9; margin-bottom: 20px; }
+
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.7);
+      font-size: .9rem;
+      transition: all var(--transition);
+    }
+    .footer-social a:hover { background: var(--blue-mid); color: var(--white); }
+
+    .footer-col h4 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--orange);
+      display: inline-block;
+    }
+
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: .85rem;
+      color: rgba(255,255,255,.65);
+      display: flex; align-items: center; gap: 7px;
+      transition: color var(--transition);
+    }
+    .footer-links a::before {
+      content: '\f105';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: .7rem;
+      color: var(--orange);
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-contact-list { display: flex; flex-direction: column; gap: 14px; }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: .85rem; }
+    .footer-contact-item i { color: var(--blue-mid); font-size: .9rem; margin-top: 3px; flex-shrink: 0; }
+
+    .footer-bottom {
+      padding: 20px 0;
+      text-align: center;
+      font-size: .8rem;
+      color: rgba(255,255,255,.4);
+    }
+
+    .footer-bottom a { color: var(--orange); }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .steps-grid .step-card:not(:last-child)::after { display: none; }
+      .card-preview-section .container { flex-direction: column; }
+      .id-card-mockup { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hamburger { display: flex; }
+      .main-nav { display: none; }
+      .main-nav.open { display: block; }
+      .main-nav ul { flex-direction: column; padding: 12px 0; }
+    }
+
+    @media (max-width: 480px) {
+      .btn-group { flex-direction: column; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header class="site-header" id="site-header">
+  <!-- Top Bar -->
+  <div class="header-top">
+    <div class="container">
+      <div class="header-top-info">
+        <span><i class="fas fa-phone"></i> 045-123-4567</span>
+        <span><i class="fas fa-envelope"></i> info@beheira-eng.org</span>
+        <span><i class="fas fa-map-marker-alt"></i> دمنهور — محافظة البحيرة</span>
+      </div>
+      <div class="header-top-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Nav -->
+  <div class="header-main">
+    <div class="container">
+      <!-- Logo -->
+      <a href="../index.html" class="logo-wrap" aria-label="نقابة المهندسين بالبحيرة">
+        <div class="logo-icon"><img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" /></div>
+        <div class="logo-text">
+          <span class="logo-title">نقابة المهندسين بالبحيرة</span>
+          <span class="logo-sub">Beheira Engineers Syndicate</span>
+        </div>
+      </a>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Nav links -->
+      <nav class="main-nav" id="main-nav" aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="../index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+          <li class="has-dropdown">
+            <a href="#"><i class="fas fa-info-circle"></i> عن النقابة</a>
+            <ul class="dropdown-menu">
+              <li><a href="../pages/about.html"><i class="fas fa-landmark"></i> من نحن</a></li>
+              <li><a href="../pages/board.html"><i class="fas fa-users"></i> مجلس النقابة</a></li>
+              <li><a href="../pages/history.html"><i class="fas fa-history"></i> تاريخ النقابة</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="#"><i class="fas fa-concierge-bell"></i> الخدمات</a>
+            <ul class="dropdown-menu">
+              <li><a href="../pages/membership.html"><i class="fas fa-id-card"></i> العضوية</a></li>
+              <li><a href="../pages/digital-card.html" class="active"><i class="fas fa-qrcode"></i> البطاقة الرقمية</a></li>
+              <li><a href="../pages/discounts.html"><i class="fas fa-tags"></i> الخصومات</a></li>
+              <li><a href="../pages/training.html"><i class="fas fa-chalkboard-teacher"></i> التدريب</a></li>
+              <li><a href="../pages/licenses.html"><i class="fas fa-certificate"></i> التراخيص</a></li>
+            </ul>
+          </li>
+          <li><a href="../pages/news.html"><i class="fas fa-newspaper"></i> الأخبار</a></li>
+          <li><a href="../pages/projects.html"><i class="fas fa-hard-hat"></i> المشاريع</a></li>
+          <li><a href="../pages/contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+          <li><a href="../pages/portal.html" class="btn-portal"><i class="fas fa-sign-in-alt"></i> البوابة الإلكترونية</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     PAGE BANNER
+============================================================ -->
+<section class="page-banner" aria-label="البطاقة الرقمية">
+  <div class="container">
+    <div class="banner-icon" aria-hidden="true">
+      <i class="fas fa-id-card-alt"></i>
+    </div>
+    <h1>بطاقتك الرقمية الموحدة</h1>
+    <p>هويتك الرقمية بكود QR — احمل هويتك المهنية في جيبك وتمتّع بالخدمات والخصومات بضغطة واحدة</p>
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <a href="../index.html"><i class="fas fa-home"></i> الرئيسية</a>
+      <span class="sep" aria-hidden="true"><i class="fas fa-chevron-left"></i></span>
+      <a href="#">الخدمات</a>
+      <span class="sep" aria-hidden="true"><i class="fas fa-chevron-left"></i></span>
+      <span class="current">البطاقة الرقمية والأسرة</span>
+    </nav>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS
+============================================================ -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge"><i class="fas fa-info-circle"></i> آلية العمل</span>
+      <h2 class="section-title">كيف تعمل البطاقة الرقمية؟</h2>
+      <div class="section-line"></div>
+      <p class="section-desc">ثلاث خطوات بسيطة تُمكّنك من الحصول على بطاقتك الرقمية والاستفادة الفورية من الخدمات</p>
+    </div>
+
+    <div class="steps-grid">
+      <!-- Step 1 -->
+      <div class="step-card">
+        <div class="step-number" aria-hidden="true">١</div>
+        <div class="step-icon" aria-hidden="true">
+          <i class="fas fa-user-plus"></i>
+        </div>
+        <h3 class="step-title">التسجيل والتحقق</h3>
+        <p class="step-desc">
+          قدّم بياناتك وملف عضويتك في مقر النقابة أو عبر البوابة الإلكترونية.
+          يتحقق الموظف المختص من استيفاء كافة الاشتراطات ويُصدر موافقة الإصدار.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card">
+        <div class="step-number" aria-hidden="true">٢</div>
+        <div class="step-icon" aria-hidden="true">
+          <i class="fas fa-qrcode"></i>
+        </div>
+        <h3 class="step-title">استلام البطاقة بـ QR</h3>
+        <p class="step-desc">
+          تُصدر البطاقة الرقمية مُضمَّنةً كود QR فريد مرتبط بملف عضويتك.
+          يمكن طباعتها أو حفظها على هاتفك — صالحة لمدة سنة قابلة للتجديد.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card">
+        <div class="step-number" aria-hidden="true">٣</div>
+        <div class="step-icon" aria-hidden="true">
+          <i class="fas fa-star"></i>
+        </div>
+        <h3 class="step-title">الاستفادة من الخدمات</h3>
+        <p class="step-desc">
+          اعرض بطاقتك لدى الشركاء للحصول على الخصومات الطبية والتجارية.
+          يُفعّل الشريك كود QR للتحقق الفوري من هويتك دون أي معاملات مالية.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CARD PREVIEW MOCKUP
+============================================================ -->
+<section class="card-preview-section" aria-label="نموذج البطاقة الرقمية">
+  <div class="container">
+    <!-- Text Side -->
+    <div class="card-info-text">
+      <h2>بطاقتك المهنية الذكية</h2>
+      <p>
+        صُمِّمت البطاقة الرقمية الموحدة لتجمع هويتك المهنية الكاملة في مكان واحد،
+        مع كود QR للتحقق الفوري من صحة عضويتك لدى جميع الشركاء.
+      </p>
+      <div class="card-features">
+        <div class="card-feature"><i class="fas fa-check-circle"></i> هوية مهنية رسمية معتمدة من النقابة العامة</div>
+        <div class="card-feature"><i class="fas fa-check-circle"></i> كود QR فريد للتحقق الفوري من الصلاحية</div>
+        <div class="card-feature"><i class="fas fa-check-circle"></i> تشمل أفراد الأسرة (الزوج/ة وحتى 4 أبناء)</div>
+        <div class="card-feature"><i class="fas fa-check-circle"></i> صلاحية سنة كاملة قابلة للتجديد</div>
+        <div class="card-feature"><i class="fas fa-check-circle"></i> مقبولة في أكثر من 80 منشأة شريكة بالمحافظة</div>
+        <div class="card-feature"><i class="fas fa-check-circle"></i> لا توجد معاملات مالية — التحقق بـ QR فقط</div>
+      </div>
+    </div>
+
+    <!-- Card Mockup -->
+    <div class="id-card-mockup" role="img" aria-label="نموذج البطاقة الرقمية">
+      <!-- Header Row -->
+      <div class="card-header-row">
+        <div class="card-logo-area">
+          <div class="card-logo-circle">
+            <i class="fas fa-drafting-compass"></i>
+          </div>
+          <div class="card-org-name">
+            <span class="org-title">نقابة المهندسين</span>
+            <span class="org-sub">محافظة البحيرة</span>
+          </div>
+        </div>
+        <div class="chip-icon" aria-hidden="true"></div>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <!-- Member Info -->
+      <div class="card-member-section">
+        <div class="card-avatar" aria-hidden="true">
+          <i class="fas fa-user-tie"></i>
+        </div>
+        <div class="card-member-info">
+          <div class="card-member-name">م. أحمد محمد عبدالله</div>
+          <div class="card-member-id"><i class="fas fa-hashtag" style="font-size:.6rem;margin-left:3px;"></i> رقم العضوية: BEH-2019-04521</div>
+          <div class="card-member-spec"><i class="fas fa-cogs" style="font-size:.65rem;margin-left:3px;"></i> مهندس مدني — الدرجة الأولى</div>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="card-bottom-row">
+        <div class="card-expiry">
+          <span class="label">تاريخ الانتهاء</span>
+          <span class="date">12 / 2026</span>
+        </div>
+        <div class="card-qr-box" aria-label="كود QR للتحقق">
+          <i class="fas fa-qrcode"></i>
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="card-status-bar">
+        <div class="card-status-text">
+          <span class="status-dot" aria-hidden="true"></span>
+          عضوية سارية المفعول
+        </div>
+        <div class="card-id-num">•••• •••• 4521</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAMILY SECTION
+============================================================ -->
+<section class="section section-alt" id="family">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge"><i class="fas fa-users"></i> الأسرة</span>
+      <h2 class="section-title">أفراد الأسرة المضافون</h2>
+      <div class="section-line"></div>
+      <p class="section-desc">يمكنك إضافة أفراد أسرتك للاستفادة من خصومات النقابة — تصدر لكل فرد بطاقة فرعية بكود QR خاص</p>
+    </div>
+
+    <div class="family-grid">
+      <!-- Spouse Card -->
+      <div class="family-card">
+        <span class="family-type-badge badge-spouse"><i class="fas fa-heart"></i> زوجة</span>
+        <div class="family-avatar avatar-spouse" aria-hidden="true">
+          <i class="fas fa-female"></i>
+        </div>
+        <div class="family-name">السيدة / سماح إبراهيم حسن</div>
+        <div class="family-relation">زوجة العضو — مضافة منذ يناير 2022</div>
+        <div class="family-card-mini">
+          <span class="mini-name">BEH-FAM-2022-SPO-04521</span>
+          <span class="mini-qr"><i class="fas fa-qrcode"></i></span>
+        </div>
+      </div>
+
+      <!-- Child 1 -->
+      <div class="family-card">
+        <span class="family-type-badge badge-child"><i class="fas fa-child"></i> نجل</span>
+        <div class="family-avatar avatar-child" aria-hidden="true">
+          <i class="fas fa-male"></i>
+        </div>
+        <div class="family-name">عمر أحمد محمد عبدالله</div>
+        <div class="family-relation">ابن العضو — 16 سنة</div>
+        <div class="family-card-mini">
+          <span class="mini-name">BEH-FAM-2022-CH1-04521</span>
+          <span class="mini-qr"><i class="fas fa-qrcode"></i></span>
+        </div>
+      </div>
+
+      <!-- Child 2 -->
+      <div class="family-card">
+        <span class="family-type-badge badge-child"><i class="fas fa-child"></i> ابنة</span>
+        <div class="family-avatar avatar-child" aria-hidden="true">
+          <i class="fas fa-female"></i>
+        </div>
+        <div class="family-name">نور أحمد محمد عبدالله</div>
+        <div class="family-relation">ابنة العضو — 13 سنة</div>
+        <div class="family-card-mini">
+          <span class="mini-name">BEH-FAM-2023-CH2-04521</span>
+          <span class="mini-qr"><i class="fas fa-qrcode"></i></span>
+        </div>
+      </div>
+
+      <!-- Add More -->
+      <div class="add-family-card" role="button" tabindex="0" aria-label="إضافة فرد جديد للأسرة">
+        <i class="fas fa-user-plus" aria-hidden="true"></i>
+        <span>إضافة فرد جديد</span>
+        <small>يمكن إضافة حتى 4 أبناء + زوج/ة</small>
+      </div>
+    </div>
+
+    <div class="notice-box notice-info" role="note">
+      <i class="fas fa-info-circle notice-icon" aria-hidden="true"></i>
+      <div>
+        <div class="notice-title">ملاحظة بشأن بطاقات الأسرة</div>
+        <div class="notice-text">
+          بطاقات الأسرة مرتبطة بعضوية المهندس الأساسية، وتنتهي صلاحيتها بانتهاء صلاحية بطاقته.
+          يتم التحقق من كل بطاقة عبر كود QR فريد، ولا يتضمن النظام أي معاملات مالية إلكترونية.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REQUIRED DOCUMENTS
+============================================================ -->
+<section class="section" id="documents">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge"><i class="fas fa-file-alt"></i> المستندات المطلوبة</span>
+      <h2 class="section-title">كيف تحصل على بطاقتك الرقمية؟</h2>
+      <div class="section-line"></div>
+      <p class="section-desc">قدّم المستندات التالية في مقر النقابة أو أرسلها عبر البوابة الإلكترونية للحصول على بطاقتك</p>
+    </div>
+
+    <div class="docs-grid">
+      <div class="doc-item">
+        <div class="doc-icon" aria-hidden="true"><i class="fas fa-id-card"></i></div>
+        <div class="doc-info">
+          <div class="doc-name">صورة بطاقة الرقم القومي</div>
+          <div class="doc-note">سارية المفعول — الوجهان</div>
+        </div>
+      </div>
+
+      <div class="doc-item">
+        <div class="doc-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
+        <div class="doc-info">
+          <div class="doc-name">صورة شهادة التخرج</div>
+          <div class="doc-note">مصدّقة من الجهة المختصة</div>
+        </div>
+      </div>
+
+      <div class="doc-item">
+        <div class="doc-icon" aria-hidden="true"><i class="fas fa-camera"></i></div>
+        <div class="doc-info">
+          <div class="doc-name">صورة شخصية حديثة</div>
+          <div class="doc-note">خلفية بيضاء — مقاس 4×6</div>
+        </div>
+      </div>
+
+      <div class="doc-item">
+        <div class="doc-icon" aria-hidden="true"><i class="fas fa-file-contract"></i></div>
+        <div class="doc-info">
+          <div class="doc-name">نموذج طلب الإصدار</div>
+          <div class="doc-note">متاح للتحميل من البوابة</div>
+        </div>
+      </div>
+
+      <div class="doc-item">
+        <div class="doc-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
+        <div class="doc-info">
+          <div class="doc-name">ما يثبت العمل الحالي</div>
+          <div class="doc-note">خطاب من جهة العمل أو قيد تجاري</div>
+        </div>
+      </div>
+
+      <div class="doc-item">
+        <div class="doc-icon" aria-hidden="true"><i class="fas fa-users"></i></div>
+        <div class="doc-info">
+          <div class="doc-name">مستندات الأسرة (اختياري)</div>
+          <div class="doc-note">عقد زواج + شهادات الميلاد للأبناء</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Important Notice -->
+    <div class="notice-box notice-warning" role="alert">
+      <i class="fas fa-shield-alt notice-icon" aria-hidden="true"></i>
+      <div>
+        <div class="notice-title">النظام غير مالي — التحقق بـ QR Code فقط</div>
+        <div class="notice-text">
+          <strong>لا يتضمن نظام البطاقة الرقمية أي معاملات مالية إلكترونية.</strong>
+          الهدف الوحيد للبطاقة هو التحقق من هوية العضو وإثبات انتمائه للنقابة عند الشركاء.
+          يقوم الشريك بمسح كود QR للتحقق فقط، ويمنح الخصم مباشرةً دون أي دفع إلكتروني.
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-group" role="group" aria-label="إجراءات البطاقة">
+      <a href="../pages/portal.html" class="btn btn-primary">
+        <i class="fas fa-sign-in-alt"></i>
+        تسجيل الدخول للبوابة
+      </a>
+      <a href="#documents" class="btn btn-secondary">
+        <i class="fas fa-download"></i>
+        تحميل نموذج الطلب
+      </a>
+      <a href="../pages/digital-card.html#how-it-works" class="btn btn-orange">
+        <i class="fas fa-print"></i>
+        طباعة البطاقة
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+============================================================ -->
+<section class="section section-alt" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</span>
+      <h2 class="section-title">أسئلة متكررة حول البطاقة</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div style="max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:16px;">
+
+      <details style="background:var(--white);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);">
+        <summary style="font-weight:700;color:var(--blue-dark);cursor:pointer;font-size:.95rem;list-style:none;display:flex;align-items:center;justify-content:space-between;">
+          <span><i class="fas fa-question" style="color:var(--orange);margin-left:10px;"></i>هل البطاقة مجانية؟</span>
+          <i class="fas fa-chevron-down" style="font-size:.8rem;color:var(--gray-400);"></i>
+        </summary>
+        <p style="margin-top:14px;color:var(--gray-600);font-size:.88rem;line-height:1.9;">
+          تُصدر البطاقة الرقمية الأولى ضمن رسوم الاشتراك السنوي في النقابة، ولا تُحصَّل رسوم إضافية مستقلة عليها.
+          في حالة فقد البطاقة أو تلفها يُطلب رسم رمزي لإعادة الإصدار.
+        </p>
+      </details>
+
+      <details style="background:var(--white);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);">
+        <summary style="font-weight:700;color:var(--blue-dark);cursor:pointer;font-size:.95rem;list-style:none;display:flex;align-items:center;justify-content:space-between;">
+          <span><i class="fas fa-question" style="color:var(--orange);margin-left:10px;"></i>ما الفرق بين البطاقة المادية والرقمية؟</span>
+          <i class="fas fa-chevron-down" style="font-size:.8rem;color:var(--gray-400);"></i>
+        </summary>
+        <p style="margin-top:14px;color:var(--gray-600);font-size:.88rem;line-height:1.9;">
+          البطاقة الرقمية هي نسخة PDF/صورة يمكن حفظها على الهاتف وطباعتها، تحمل كود QR للتحقق.
+          كلتاهما مقبولتان لدى الشركاء، والبطاقة الرقمية لا تحتاج للإحضار المادي الدائم.
+        </p>
+      </details>
+
+      <details style="background:var(--white);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);">
+        <summary style="font-weight:700;color:var(--blue-dark);cursor:pointer;font-size:.95rem;list-style:none;display:flex;align-items:center;justify-content:space-between;">
+          <span><i class="fas fa-question" style="color:var(--orange);margin-left:10px;"></i>هل يمكن استخدام بطاقة الأسرة بدون حضور المهندس؟</span>
+          <i class="fas fa-chevron-down" style="font-size:.8rem;color:var(--gray-400);"></i>
+        </summary>
+        <p style="margin-top:14px;color:var(--gray-600);font-size:.88rem;line-height:1.9;">
+          نعم، لكل فرد من الأسرة بطاقة فرعية مستقلة بكود QR خاص به، يمكن استخدامها بدون حضور المهندس الأساسي.
+          يتحقق الشريك من صحة البطاقة الفرعية ويمنح الخصم المقرر.
+        </p>
+      </details>
+
+      <details style="background:var(--white);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);">
+        <summary style="font-weight:700;color:var(--blue-dark);cursor:pointer;font-size:.95rem;list-style:none;display:flex;align-items:center;justify-content:space-between;">
+          <span><i class="fas fa-question" style="color:var(--orange);margin-left:10px;"></i>ماذا أفعل إذا انتهت صلاحية البطاقة؟</span>
+          <i class="fas fa-chevron-down" style="font-size:.8rem;color:var(--gray-400);"></i>
+        </summary>
+        <p style="margin-top:14px;color:var(--gray-600);font-size:.88rem;line-height:1.9;">
+          تجديد الاشتراك السنوي يُجدد البطاقة الرقمية تلقائياً، وسيصلك إشعار بالبطاقة الجديدة عبر البريد الإلكتروني
+          المسجّل أو يمكنك تحميلها من البوابة الإلكترونية.
+        </p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="site-footer" aria-label="تذييل الصفحة">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon" aria-hidden="true">
+            <i class="fas fa-drafting-compass"></i>
+          </div>
+          <div class="footer-logo-text">نقابة المهندسين بالبحيرة</div>
+        </div>
+        <p class="footer-desc">
+          نقابة المهندسين بالبحيرة — الذراع المهني الذي يخدم ويدافع عن
+          حقوق المهندسين في محافظة البحيرة منذ عقود، بحلول رقمية حديثة.
+        </p>
+        <div class="footer-social" aria-label="وسائل التواصل الاجتماعي">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html">الرئيسية</a></li>
+          <li><a href="../pages/about.html">عن النقابة</a></li>
+          <li><a href="../pages/membership.html">العضوية</a></li>
+          <li><a href="../pages/digital-card.html">البطاقة الرقمية</a></li>
+          <li><a href="../pages/discounts.html">منظومة الخصومات</a></li>
+          <li><a href="../pages/training.html">التدريب والتطوير</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-col">
+        <h4>خدماتنا</h4>
+        <ul class="footer-links">
+          <li><a href="../pages/licenses.html">التراخيص</a></li>
+          <li><a href="../pages/projects.html">المشاريع</a></li>
+          <li><a href="../pages/news.html">الأخبار</a></li>
+          <li><a href="../pages/board.html">مجلس النقابة</a></li>
+          <li><a href="../pages/portal.html">البوابة الإلكترونية</a></li>
+          <li><a href="../pages/contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul class="footer-contact-list">
+          <li class="footer-contact-item">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <span>شارع الجمهورية، دمنهور، محافظة البحيرة، جمهورية مصر العربية</span>
+          </li>
+          <li class="footer-contact-item">
+            <i class="fas fa-phone-alt" aria-hidden="true"></i>
+            <span>045 - 123 - 4567</span>
+          </li>
+          <li class="footer-contact-item">
+            <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+            <span>01001234567 — 01112345678</span>
+          </li>
+          <li class="footer-contact-item">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <span>info@beheira-eng.org</span>
+          </li>
+          <li class="footer-contact-item">
+            <i class="fas fa-clock" aria-hidden="true"></i>
+            <span>السبت — الخميس: 9ص – 3م</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>
+        &copy; 2026 نقابة المهندسين بالبحيرة — جميع الحقوق محفوظة
+        <span style="margin: 0 8px;">|</span>
+        تصميم وتطوير: <a href="#">فريق التقنية</a>
+        <span style="margin: 0 8px;">|</span>
+        <a href="#">سياسة الخصوصية</a>
+        <span style="margin: 0 8px;">|</span>
+        <a href="#">شروط الاستخدام</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+<script src="../js/data.js" defer></script>
+<script src="../js/app.js" defer></script>
+<script>
+  // Hamburger menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const mainNav   = document.getElementById('main-nav');
+
+  if (hamburger && mainNav) {
+    hamburger.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Scroll-reveal animation (lightweight)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step-card, .family-card, .doc-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,684 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="فعاليات وأنشطة نقابة المهندسين بالبحيرة - ندوات ودورات ورحلات واحتفاليات" />
+  <title>الفعاليات والأنشطة - نقابة المهندسين بالبحيرة</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    :root {
+      --blue-dark: #1E5F8A;
+      --blue-mid:  #3B82B6;
+      --orange:    #E67E22;
+      --bg:        #F4F7FA;
+      --white:     #ffffff;
+      --text-dark: #1a2a3a;
+      --text-mid:  #4a5568;
+      --text-light:#718096;
+      --border:    #e2e8f0;
+      --shadow:    0 4px 20px rgba(30,95,138,.10);
+      --radius:    12px;
+      --transition:.3s ease;
+      --green:     #16a085;
+      --purple:    #8e44ad;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text-dark); direction: rtl; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── HEADER ── */
+    .site-header { background: var(--white); box-shadow: 0 2px 12px rgba(30,95,138,.12); position: sticky; top: 0; z-index: 1000; }
+    .header-top { background: var(--blue-dark); color: var(--white); padding: 6px 0; font-size: .82rem; }
+    .header-top .container { display: flex; justify-content: space-between; align-items: center; }
+    .header-top a { color: rgba(255,255,255,.85); margin-inline-start: 16px; }
+    .header-top a:hover { color: var(--orange); }
+    .header-main { padding: 14px 0; }
+    .header-main .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo-wrap { display: flex; align-items: center; gap: 12px; }
+    .logo-icon { width: 56px; height: 56px; background: linear-gradient(135deg,var(--blue-dark),var(--blue-mid)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.5rem; flex-shrink: 0; }
+    .logo-text { line-height: 1.3; }
+    .logo-text strong { display: block; font-size: 1.1rem; color: var(--blue-dark); font-weight: 800; }
+    .logo-text span { font-size: .78rem; color: var(--text-light); }
+    .main-nav { display: flex; gap: 4px; list-style: none; }
+    .main-nav a { padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: .9rem; color: var(--text-mid); transition: var(--transition); }
+    .main-nav a:hover, .main-nav a.active { background: var(--blue-dark); color: var(--white); }
+    .header-cta { background: var(--orange); color: var(--white); padding: 9px 20px; border-radius: 8px; font-weight: 700; font-size: .88rem; transition: var(--transition); white-space: nowrap; }
+    .header-cta:hover { background: #d35400; color: var(--white); }
+
+    /* ── PAGE BANNER ── */
+    .page-banner { background: linear-gradient(135deg,#16a085 0%,#0d7a66 60%,#1a5c4f 100%); color: var(--white); padding: 70px 0 60px; position: relative; overflow: hidden; }
+    .page-banner::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+    .page-banner .container { position: relative; }
+    .banner-content { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .banner-text h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 10px; }
+    .banner-text p { font-size: 1rem; opacity: .85; }
+    .banner-icon { width: 100px; height: 100px; background: rgba(255,255,255,.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; flex-shrink: 0; border: 2px solid rgba(255,255,255,.2); }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: .88rem; opacity: .8; list-style: none; }
+    .breadcrumb li + li::before { content: '\f104'; font-family: 'Font Awesome 6 Free'; font-weight: 900; margin-inline-end: 8px; font-size: .75rem; }
+    .breadcrumb a { opacity: .85; }
+    .breadcrumb a:hover { opacity: 1; color: #fff; text-decoration: underline; }
+
+    /* ── CONTAINER / HELPERS ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 60px 0; }
+    .section-alt { background: var(--white); }
+
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; }
+    .section-title { font-size: 1.5rem; font-weight: 800; color: var(--blue-dark); }
+    .section-title span { display: block; width: 50px; height: 3px; background: var(--orange); border-radius: 2px; margin-top: 6px; }
+    .section-sub { font-size: .9rem; color: var(--text-light); margin-top: 4px; }
+    .view-all { display: flex; align-items: center; gap: 6px; color: var(--blue-mid); font-weight: 600; font-size: .9rem; transition: var(--transition); }
+    .view-all:hover { color: var(--blue-dark); gap: 10px; }
+
+    /* ── CAT FILTER ── */
+    .cat-filter { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; padding-top: 30px; }
+    .cat-btn { padding: 9px 22px; border: 2px solid var(--border); border-radius: 50px; background: var(--white); cursor: pointer; font-family: 'Cairo',sans-serif; font-size: .88rem; font-weight: 600; color: var(--text-mid); transition: var(--transition); display: flex; align-items: center; gap: 7px; }
+    .cat-btn:hover, .cat-btn.active { background: var(--blue-dark); border-color: var(--blue-dark); color: var(--white); }
+    .cat-btn.green  { --hover-bg: var(--green); }
+    .cat-btn.purple { --hover-bg: var(--purple); }
+
+    /* ── EVENTS GRID ── */
+    .events-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(340px,1fr)); gap: 24px; }
+
+    .event-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; transition: var(--transition); }
+    .event-card:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(30,95,138,.15); }
+
+    .event-date-box { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 18px; min-width: 90px; color: var(--white); flex-shrink: 0; gap: 2px; }
+    .event-date-box.seminars   { background: linear-gradient(180deg,var(--blue-dark),#2980b9); }
+    .event-date-box.courses    { background: linear-gradient(180deg,var(--green),#1abc9c); }
+    .event-date-box.trips      { background: linear-gradient(180deg,var(--orange),#f39c12); }
+    .event-date-box.ceremonies { background: linear-gradient(180deg,var(--purple),#9b59b6); }
+    .event-date-box.sports     { background: linear-gradient(180deg,#e74c3c,#c0392b); }
+
+    .event-day { font-size: 2.2rem; font-weight: 900; line-height: 1; }
+    .event-month { font-size: .78rem; font-weight: 600; opacity: .85; letter-spacing: 1px; }
+    .event-year  { font-size: .7rem; opacity: .7; }
+
+    .event-body { padding: 18px; flex: 1; }
+    .event-cat-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 50px; font-size: .72rem; font-weight: 700; margin-bottom: 8px; }
+    .badge-seminars   { background: #dbeafe; color: var(--blue-dark); }
+    .badge-courses    { background: #d1fae5; color: #065f46; }
+    .badge-trips      { background: #fef3c7; color: #92400e; }
+    .badge-ceremonies { background: #ede9fe; color: #5b21b6; }
+    .badge-sports     { background: #fee2e2; color: #991b1b; }
+
+    .event-title { font-size: .97rem; font-weight: 700; margin-bottom: 8px; line-height: 1.6; color: var(--text-dark); }
+    .event-meta { display: flex; flex-direction: column; gap: 4px; }
+    .event-meta-item { display: flex; align-items: center; gap: 7px; font-size: .8rem; color: var(--text-light); }
+    .event-meta-item i { color: var(--blue-mid); width: 14px; }
+    .event-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-event-details { padding: 6px 14px; border-radius: 7px; background: var(--blue-dark); color: var(--white); font-size: .8rem; font-weight: 600; transition: var(--transition); display: flex; align-items: center; gap: 5px; }
+    .btn-event-details:hover { background: var(--orange); color: var(--white); }
+    .btn-event-register { padding: 6px 14px; border-radius: 7px; background: transparent; border: 2px solid var(--blue-dark); color: var(--blue-dark); font-size: .8rem; font-weight: 600; cursor: pointer; font-family: 'Cairo',sans-serif; transition: var(--transition); }
+    .btn-event-register:hover { background: var(--blue-dark); color: var(--white); }
+
+    /* ── PAST EVENTS ── */
+    .past-events-list { display: flex; flex-direction: column; gap: 16px; }
+    .past-event-item { background: var(--white); border-radius: var(--radius); padding: 20px 24px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 20px; transition: var(--transition); }
+    .past-event-item:hover { box-shadow: 0 8px 25px rgba(30,95,138,.12); }
+    .past-event-icon { width: 52px; height: 52px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--white); flex-shrink: 0; }
+    .past-event-info { flex: 1; }
+    .past-event-title { font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .past-event-meta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .past-event-meta span { font-size: .82rem; color: var(--text-light); display: flex; align-items: center; gap: 5px; }
+    .past-event-meta i { color: var(--blue-mid); }
+    .past-event-status { font-size: .78rem; font-weight: 700; padding: 4px 12px; border-radius: 50px; }
+    .status-done { background: #d1fae5; color: #065f46; }
+
+    /* ── REGISTRATION FORM ── */
+    .registration-section { background: linear-gradient(135deg,var(--blue-dark),#0d3a5c); padding: 60px 0; color: var(--white); }
+    .reg-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .reg-info h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 14px; }
+    .reg-info p { opacity: .85; line-height: 1.9; margin-bottom: 24px; }
+    .reg-features { list-style: none; }
+    .reg-features li { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: .9rem; opacity: .9; }
+    .reg-features li i { color: var(--orange); font-size: 1rem; }
+    .reg-form { background: var(--white); border-radius: var(--radius); padding: 36px; box-shadow: 0 20px 50px rgba(0,0,0,.2); }
+    .reg-form h3 { font-size: 1.3rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 24px; text-align: center; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: .88rem; font-weight: 600; color: var(--text-dark); margin-bottom: 7px; }
+    .form-group label span { color: #e74c3c; }
+    .form-control { width: 100%; padding: 12px 16px; border: 2px solid var(--border); border-radius: 9px; font-family: 'Cairo',sans-serif; font-size: .9rem; color: var(--text-dark); outline: none; transition: var(--transition); background: var(--bg); }
+    .form-control:focus { border-color: var(--blue-mid); background: var(--white); }
+    select.form-control { cursor: pointer; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .btn-submit { width: 100%; padding: 14px; background: linear-gradient(135deg,var(--blue-dark),var(--blue-mid)); color: var(--white); border: none; border-radius: 9px; font-family: 'Cairo',sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; }
+    .btn-submit:hover { background: linear-gradient(135deg,var(--orange),#d35400); }
+
+    /* ── CALENDAR VIEW ── */
+    .calendar-wrapper { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .calendar-header { background: var(--blue-dark); color: var(--white); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .calendar-header h3 { font-size: 1.1rem; font-weight: 700; }
+    .cal-nav { display: flex; gap: 10px; }
+    .cal-nav button { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.15); border: none; color: var(--white); cursor: pointer; font-size: .9rem; transition: var(--transition); }
+    .cal-nav button:hover { background: var(--orange); }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7,1fr); }
+    .cal-day-name { padding: 12px 6px; text-align: center; font-size: .78rem; font-weight: 700; color: var(--text-light); background: #f8fafc; border-bottom: 1px solid var(--border); }
+    .cal-cell { padding: 10px 6px; min-height: 70px; border: 1px solid var(--border); border-top: none; border-right: none; position: relative; vertical-align: top; }
+    .cal-cell:nth-child(7n) { border-left: none; }
+    .cal-cell.empty { background: #f8fafc; }
+    .cal-cell.today .cal-num { background: var(--blue-dark); color: var(--white); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+    .cal-num { font-size: .82rem; font-weight: 700; color: var(--text-mid); margin-bottom: 4px; }
+    .cal-event-dot { font-size: .65rem; padding: 2px 6px; border-radius: 4px; margin-top: 2px; color: var(--white); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+    .dot-blue   { background: var(--blue-dark); }
+    .dot-green  { background: var(--green); }
+    .dot-orange { background: var(--orange); }
+    .dot-purple { background: var(--purple); }
+
+    /* ── FOOTER ── */
+    .site-footer { background: #0d2035; color: rgba(255,255,255,.8); padding: 60px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-desc { font-size: .88rem; line-height: 1.9; color: rgba(255,255,255,.65); margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a { width: 38px; height: 38px; border-radius: 8px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); transition: var(--transition); font-size: .9rem; }
+    .footer-social a:hover { background: var(--orange); color: var(--white); }
+    .footer-heading { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid rgba(255,255,255,.08); }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: rgba(255,255,255,.65); font-size: .88rem; transition: var(--transition); display: flex; align-items: center; gap: 7px; }
+    .footer-links a:hover { color: var(--orange); padding-right: 5px; }
+    .footer-links a::before { content: '\f105'; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: .75rem; }
+    .footer-contact li { display: flex; align-items: flex-start; gap: 10px; color: rgba(255,255,255,.65); font-size: .88rem; margin-bottom: 12px; }
+    .footer-contact li i { color: var(--orange); margin-top: 3px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 20px 0; display: flex; align-items: center; justify-content: space-between; font-size: .82rem; color: rgba(255,255,255,.45); }
+    .footer-bottom a { color: var(--orange); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px) { .footer-grid { grid-template-columns: 1fr 1fr; } .reg-wrapper { grid-template-columns: 1fr; } }
+    @media(max-width:768px) { .banner-text h1 { font-size: 1.7rem; } .banner-icon { width: 70px; height: 70px; font-size: 2rem; } .events-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; } .main-nav { display: none; } .footer-bottom { flex-direction: column; gap: 8px; text-align: center; } .form-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div><span><i class="fas fa-map-marker-alt"></i> دمنهور - البحيرة - مصر</span><span style="margin-inline-start:16px"><i class="fas fa-phone"></i> 046-3330123</span></div>
+      <div class="header-top-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="logo-wrap">
+        <div class="logo-icon"><img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" /></div>
+        <div class="logo-text"><strong>نقابة المهندسين</strong><span>بالبحيرة - مصر</span></div>
+      </div>
+      <nav>
+        <ul class="main-nav">
+          <li><a href="../index.html">الرئيسية</a></li>
+          <li><a href="about.html">عن النقابة</a></li>
+          <li><a href="news.html">الأخبار</a></li>
+          <li><a href="events.html" class="active">الفعاليات</a></li>
+          <li><a href="committees.html">اللجان</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+          <li><a href="media.html">الإعلام</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </nav>
+      <a href="register.html" class="header-cta"><i class="fas fa-id-card"></i> بوابة العضوية</a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ PAGE BANNER ══════════ -->
+<section class="page-banner">
+  <div class="container">
+    <div class="banner-content">
+      <div class="banner-text">
+        <h1><i class="fas fa-calendar-check" style="margin-left:12px;opacity:.85"></i> الفعاليات والأنشطة</h1>
+        <p>تابع جميع فعاليات ونشاطات نقابة المهندسين بالبحيرة - ندوات، دورات، رحلات، احتفاليات، وأنشطة رياضية</p>
+        <ul class="breadcrumb">
+          <li><a href="../index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+          <li>الفعاليات والأنشطة</li>
+        </ul>
+      </div>
+      <div class="banner-icon"><i class="fas fa-calendar-alt"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CATEGORY FILTER ══════════ -->
+<div class="container">
+  <div class="cat-filter">
+    <button class="cat-btn active" onclick="filterEvents('all',this)"><i class="fas fa-th-large"></i> جميع الفعاليات</button>
+    <button class="cat-btn" onclick="filterEvents('seminars',this)"><i class="fas fa-chalkboard-teacher"></i> ندوات</button>
+    <button class="cat-btn" onclick="filterEvents('courses',this)"><i class="fas fa-book-open"></i> دورات تدريبية</button>
+    <button class="cat-btn" onclick="filterEvents('trips',this)"><i class="fas fa-bus"></i> رحلات</button>
+    <button class="cat-btn" onclick="filterEvents('ceremonies',this)"><i class="fas fa-award"></i> احتفاليات</button>
+    <button class="cat-btn" onclick="filterEvents('sports',this)"><i class="fas fa-futbol"></i> رياضية</button>
+  </div>
+</div>
+
+<!-- ══════════ UPCOMING EVENTS ══════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">الفعاليات القادمة <span></span></h2>
+        <p class="section-sub">لا تفوّت أي فعالية - سجّل الآن وكن جزءًا من الحدث</p>
+      </div>
+      <a href="#" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <div class="events-grid" id="eventsGrid">
+
+      <!-- Event 1 -->
+      <div class="event-card" data-category="seminars">
+        <div class="event-date-box seminars">
+          <span class="event-day">05</span>
+          <span class="event-month">ديسمبر</span>
+          <span class="event-year">2026</span>
+        </div>
+        <div class="event-body">
+          <span class="event-cat-badge badge-seminars"><i class="fas fa-chalkboard-teacher"></i> ندوة</span>
+          <h3 class="event-title">ندوة: مستقبل البنية التحتية الذكية في محافظة البحيرة</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="far fa-clock"></i> 10:00 صباحًا - 1:00 ظهرًا</div>
+            <div class="event-meta-item"><i class="fas fa-map-pin"></i> قاعة الاجتماعات الكبرى - مقر النقابة</div>
+            <div class="event-meta-item"><i class="fas fa-users"></i> متاح لجميع الأعضاء</div>
+          </div>
+          <div class="event-actions">
+            <a href="#regForm" class="btn-event-details"><i class="fas fa-info-circle"></i> التفاصيل</a>
+            <button class="btn-event-register" onclick="document.getElementById('regForm').scrollIntoView({behavior:'smooth'})">التسجيل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 2 -->
+      <div class="event-card" data-category="courses">
+        <div class="event-date-box courses">
+          <span class="event-day">10</span>
+          <span class="event-month">ديسمبر</span>
+          <span class="event-year">2026</span>
+        </div>
+        <div class="event-body">
+          <span class="event-cat-badge badge-courses"><i class="fas fa-book-open"></i> دورة تدريبية</span>
+          <h3 class="event-title">دورة AUTOCAD المتقدمة - المستوى الاحترافي</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="far fa-clock"></i> 9:00 صباحًا - 12:00 ظهرًا</div>
+            <div class="event-meta-item"><i class="fas fa-map-pin"></i> معمل الحاسب الآلي - النقابة</div>
+            <div class="event-meta-item"><i class="fas fa-calendar-week"></i> مدة الدورة: 5 أيام متتالية</div>
+          </div>
+          <div class="event-actions">
+            <a href="#regForm" class="btn-event-details"><i class="fas fa-info-circle"></i> التفاصيل</a>
+            <button class="btn-event-register" onclick="document.getElementById('regForm').scrollIntoView({behavior:'smooth'})">التسجيل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 3 -->
+      <div class="event-card" data-category="trips">
+        <div class="event-date-box trips">
+          <span class="event-day">15</span>
+          <span class="event-month">ديسمبر</span>
+          <span class="event-year">2026</span>
+        </div>
+        <div class="event-body">
+          <span class="event-cat-badge badge-trips"><i class="fas fa-bus"></i> رحلة</span>
+          <h3 class="event-title">رحلة ترفيهية إلى الإسكندرية - كورنيش البحر</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="far fa-clock"></i> 7:00 صباحًا (الانطلاق)</div>
+            <div class="event-meta-item"><i class="fas fa-map-pin"></i> أمام مقر النقابة</div>
+            <div class="event-meta-item"><i class="fas fa-users"></i> للأعضاء وأسرهم</div>
+          </div>
+          <div class="event-actions">
+            <a href="#regForm" class="btn-event-details"><i class="fas fa-info-circle"></i> التفاصيل</a>
+            <button class="btn-event-register" onclick="document.getElementById('regForm').scrollIntoView({behavior:'smooth'})">التسجيل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 4 -->
+      <div class="event-card" data-category="ceremonies">
+        <div class="event-date-box ceremonies">
+          <span class="event-day">20</span>
+          <span class="event-month">ديسمبر</span>
+          <span class="event-year">2026</span>
+        </div>
+        <div class="event-body">
+          <span class="event-cat-badge badge-ceremonies"><i class="fas fa-award"></i> احتفالية</span>
+          <h3 class="event-title">حفل تكريم المهندسين المتميزين لعام 2026</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="far fa-clock"></i> 6:00 مساءً - 9:00 مساءً</div>
+            <div class="event-meta-item"><i class="fas fa-map-pin"></i> قاعة الأفراح الكبرى - دمنهور</div>
+            <div class="event-meta-item"><i class="fas fa-users"></i> دعوة رسمية</div>
+          </div>
+          <div class="event-actions">
+            <a href="#regForm" class="btn-event-details"><i class="fas fa-info-circle"></i> التفاصيل</a>
+            <button class="btn-event-register" onclick="document.getElementById('regForm').scrollIntoView({behavior:'smooth'})">التسجيل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 5 -->
+      <div class="event-card" data-category="sports">
+        <div class="event-date-box sports">
+          <span class="event-day">25</span>
+          <span class="event-month">ديسمبر</span>
+          <span class="event-year">2026</span>
+        </div>
+        <div class="event-body">
+          <span class="event-cat-badge badge-sports"><i class="fas fa-futbol"></i> رياضية</span>
+          <h3 class="event-title">بطولة كرة القدم الخماسية للمهندسين - الدوري السنوي</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="far fa-clock"></i> 4:00 مساءً - 8:00 مساءً</div>
+            <div class="event-meta-item"><i class="fas fa-map-pin"></i> ملعب النادي الرياضي - دمنهور</div>
+            <div class="event-meta-item"><i class="fas fa-users"></i> تسجيل فرق: 6 لاعبين</div>
+          </div>
+          <div class="event-actions">
+            <a href="#regForm" class="btn-event-details"><i class="fas fa-info-circle"></i> التفاصيل</a>
+            <button class="btn-event-register" onclick="document.getElementById('regForm').scrollIntoView({behavior:'smooth'})">التسجيل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 6 -->
+      <div class="event-card" data-category="courses">
+        <div class="event-date-box courses">
+          <span class="event-day">28</span>
+          <span class="event-month">ديسمبر</span>
+          <span class="event-year">2026</span>
+        </div>
+        <div class="event-body">
+          <span class="event-cat-badge badge-courses"><i class="fas fa-book-open"></i> دورة تدريبية</span>
+          <h3 class="event-title">دورة إدارة المشاريع باستخدام MS Project</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="far fa-clock"></i> 10:00 صباحًا - 2:00 ظهرًا</div>
+            <div class="event-meta-item"><i class="fas fa-map-pin"></i> قاعة التدريب - مقر النقابة</div>
+            <div class="event-meta-item"><i class="fas fa-calendar-week"></i> مدة الدورة: 3 أيام</div>
+          </div>
+          <div class="event-actions">
+            <a href="#regForm" class="btn-event-details"><i class="fas fa-info-circle"></i> التفاصيل</a>
+            <button class="btn-event-register" onclick="document.getElementById('regForm').scrollIntoView({behavior:'smooth'})">التسجيل</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /events-grid -->
+  </div>
+</section>
+
+<!-- ══════════ PAST EVENTS ══════════ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">أرشيف الفعاليات السابقة <span></span></h2>
+        <p class="section-sub">استعرض ما أنجزناه معًا خلال العام الماضي</p>
+      </div>
+    </div>
+    <div class="past-events-list">
+      <div class="past-event-item">
+        <div class="past-event-icon" style="background:var(--blue-dark)"><i class="fas fa-chalkboard-teacher"></i></div>
+        <div class="past-event-info">
+          <h3 class="past-event-title">ندوة الطاقة المتجددة وتطبيقاتها في المباني الحديثة</h3>
+          <div class="past-event-meta">
+            <span><i class="far fa-calendar-alt"></i> 15 أكتوبر 2026</span>
+            <span><i class="fas fa-map-pin"></i> قاعة الاجتماعات - مقر النقابة</span>
+            <span><i class="fas fa-users"></i> 85 مشارك</span>
+          </div>
+        </div>
+        <span class="past-event-status status-done"><i class="fas fa-check"></i> منتهية</span>
+      </div>
+      <div class="past-event-item">
+        <div class="past-event-icon" style="background:var(--green)"><i class="fas fa-graduation-cap"></i></div>
+        <div class="past-event-info">
+          <h3 class="past-event-title">دورة السلامة والصحة المهنية في مواقع البناء - المستوى المتقدم</h3>
+          <div class="past-event-meta">
+            <span><i class="far fa-calendar-alt"></i> 2 أكتوبر 2026</span>
+            <span><i class="fas fa-map-pin"></i> معمل الحاسب - النقابة</span>
+            <span><i class="fas fa-users"></i> 42 مشارك</span>
+          </div>
+        </div>
+        <span class="past-event-status status-done"><i class="fas fa-check"></i> منتهية</span>
+      </div>
+      <div class="past-event-item">
+        <div class="past-event-icon" style="background:var(--orange)"><i class="fas fa-bus"></i></div>
+        <div class="past-event-info">
+          <h3 class="past-event-title">رحلة إلى مشاريع العاصمة الإدارية الجديدة - جولة ميدانية</h3>
+          <div class="past-event-meta">
+            <span><i class="far fa-calendar-alt"></i> 20 سبتمبر 2026</span>
+            <span><i class="fas fa-map-pin"></i> العاصمة الإدارية الجديدة</span>
+            <span><i class="fas fa-users"></i> 70 مشارك</span>
+          </div>
+        </div>
+        <span class="past-event-status status-done"><i class="fas fa-check"></i> منتهية</span>
+      </div>
+      <div class="past-event-item">
+        <div class="past-event-icon" style="background:var(--purple)"><i class="fas fa-award"></i></div>
+        <div class="past-event-info">
+          <h3 class="past-event-title">الاحتفال بعيد المهندس المصري الـ 72 - حفل تكريم كبار المهندسين</h3>
+          <div class="past-event-meta">
+            <span><i class="far fa-calendar-alt"></i> 10 سبتمبر 2026</span>
+            <span><i class="fas fa-map-pin"></i> قاعة الأفراح الكبرى - دمنهور</span>
+            <span><i class="fas fa-users"></i> 200+ ضيف</span>
+          </div>
+        </div>
+        <span class="past-event-status status-done"><i class="fas fa-check"></i> منتهية</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REGISTRATION FORM ══════════ -->
+<section class="registration-section" id="regForm">
+  <div class="container">
+    <div class="reg-wrapper">
+      <div class="reg-info">
+        <h2><i class="fas fa-clipboard-list" style="margin-left:10px"></i> سجّل في الفعاليات</h2>
+        <p>انضم إلينا واستفد من الفعاليات والأنشطة المتنوعة التي تنظمها نقابة المهندسين بالبحيرة. التسجيل سهل ومجاني لجميع أعضاء النقابة.</p>
+        <ul class="reg-features">
+          <li><i class="fas fa-check-circle"></i> التسجيل مجاني لجميع أعضاء النقابة</li>
+          <li><i class="fas fa-check-circle"></i> شهادات حضور معتمدة من النقابة</li>
+          <li><i class="fas fa-check-circle"></i> ساعات تدريبية معتمدة (CPD)</li>
+          <li><i class="fas fa-check-circle"></i> تواصل مهني مع الزملاء والخبراء</li>
+          <li><i class="fas fa-check-circle"></i> تأكيد التسجيل فوري عبر الرسائل</li>
+        </ul>
+      </div>
+      <div class="reg-form">
+        <h3><i class="fas fa-user-plus" style="margin-left:8px;color:var(--blue-mid)"></i> نموذج التسجيل</h3>
+        <form onsubmit="handleReg(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>الاسم الأول <span>*</span></label>
+              <input type="text" class="form-control" placeholder="محمد" required />
+            </div>
+            <div class="form-group">
+              <label>اسم العائلة <span>*</span></label>
+              <input type="text" class="form-control" placeholder="أحمد" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف <span>*</span></label>
+            <input type="tel" class="form-control" placeholder="01xxxxxxxxx" required />
+          </div>
+          <div class="form-group">
+            <label>رقم العضوية بالنقابة <span>*</span></label>
+            <input type="text" class="form-control" placeholder="BEH-XXXX" required />
+          </div>
+          <div class="form-group">
+            <label>الفعالية المراد التسجيل فيها <span>*</span></label>
+            <select class="form-control" required>
+              <option value="" disabled selected>اختر الفعالية</option>
+              <option>ندوة: مستقبل البنية التحتية الذكية (5 ديسمبر)</option>
+              <option>دورة AUTOCAD المتقدمة (10 ديسمبر)</option>
+              <option>رحلة الإسكندرية (15 ديسمبر)</option>
+              <option>حفل تكريم المهندسين المتميزين (20 ديسمبر)</option>
+              <option>بطولة كرة القدم الخماسية (25 ديسمبر)</option>
+              <option>دورة إدارة المشاريع MS Project (28 ديسمبر)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ملاحظات إضافية</label>
+            <textarea class="form-control" rows="3" placeholder="أي متطلبات أو ملاحظات خاصة..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-paper-plane"></i> إرسال طلب التسجيل
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MONTHLY CALENDAR ══════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">تقويم الفعاليات الشهري <span></span></h2>
+        <p class="section-sub">ديسمبر 2026</p>
+      </div>
+    </div>
+    <div class="calendar-wrapper">
+      <div class="calendar-header">
+        <h3><i class="fas fa-calendar-alt" style="margin-left:8px"></i> ديسمبر 2026</h3>
+        <div class="cal-nav">
+          <button><i class="fas fa-chevron-right"></i></button>
+          <button><i class="fas fa-chevron-left"></i></button>
+        </div>
+      </div>
+      <div class="calendar-grid">
+        <!-- Day names -->
+        <div class="cal-day-name">الأحد</div>
+        <div class="cal-day-name">الاثنين</div>
+        <div class="cal-day-name">الثلاثاء</div>
+        <div class="cal-day-name">الأربعاء</div>
+        <div class="cal-day-name">الخميس</div>
+        <div class="cal-day-name">الجمعة</div>
+        <div class="cal-day-name">السبت</div>
+        <!-- Row 1 -->
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell"><div class="cal-num">1</div></div>
+        <div class="cal-cell"><div class="cal-num">2</div></div>
+        <div class="cal-cell"><div class="cal-num">3</div></div>
+        <div class="cal-cell"><div class="cal-num">4</div></div>
+        <div class="cal-cell"><div class="cal-num">5</div><span class="cal-event-dot dot-blue">ندوة البنية التحتية</span></div>
+        <div class="cal-cell"><div class="cal-num">6</div></div>
+        <!-- Row 2 -->
+        <div class="cal-cell"><div class="cal-num">7</div></div>
+        <div class="cal-cell"><div class="cal-num">8</div></div>
+        <div class="cal-cell"><div class="cal-num">9</div></div>
+        <div class="cal-cell"><div class="cal-num">10</div><span class="cal-event-dot dot-green">دورة AutoCAD</span></div>
+        <div class="cal-cell"><div class="cal-num">11</div><span class="cal-event-dot dot-green">دورة AutoCAD</span></div>
+        <div class="cal-cell"><div class="cal-num">12</div><span class="cal-event-dot dot-green">دورة AutoCAD</span></div>
+        <div class="cal-cell"><div class="cal-num">13</div></div>
+        <!-- Row 3 -->
+        <div class="cal-cell"><div class="cal-num">14</div></div>
+        <div class="cal-cell today"><div class="cal-num">15</div><span class="cal-event-dot dot-orange">رحلة الإسكندرية</span></div>
+        <div class="cal-cell"><div class="cal-num">16</div></div>
+        <div class="cal-cell"><div class="cal-num">17</div></div>
+        <div class="cal-cell"><div class="cal-num">18</div></div>
+        <div class="cal-cell"><div class="cal-num">19</div></div>
+        <div class="cal-cell"><div class="cal-num">20</div><span class="cal-event-dot dot-purple">حفل التكريم</span></div>
+        <!-- Row 4 -->
+        <div class="cal-cell"><div class="cal-num">21</div></div>
+        <div class="cal-cell"><div class="cal-num">22</div></div>
+        <div class="cal-cell"><div class="cal-num">23</div></div>
+        <div class="cal-cell"><div class="cal-num">24</div></div>
+        <div class="cal-cell"><div class="cal-num">25</div><span class="cal-event-dot" style="background:#e74c3c">بطولة كرة القدم</span></div>
+        <div class="cal-cell"><div class="cal-num">26</div></div>
+        <div class="cal-cell"><div class="cal-num">27</div></div>
+        <!-- Row 5 -->
+        <div class="cal-cell"><div class="cal-num">28</div><span class="cal-event-dot dot-green">دورة MS Project</span></div>
+        <div class="cal-cell"><div class="cal-num">29</div><span class="cal-event-dot dot-green">دورة MS Project</span></div>
+        <div class="cal-cell"><div class="cal-num">30</div><span class="cal-event-dot dot-green">دورة MS Project</span></div>
+        <div class="cal-cell"><div class="cal-num">31</div></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo-wrap" style="margin-bottom:16px">
+          <div class="logo-icon" style="background:rgba(255,255,255,.1)"><i class="fas fa-hard-hat"></i></div>
+          <div class="logo-text"><strong style="color:#fff">نقابة المهندسين</strong><span style="color:rgba(255,255,255,.5)">بالبحيرة - مصر</span></div>
+        </div>
+        <p class="footer-desc">نقابة المهندسين بالبحيرة تأسست لخدمة المهندسين المصريين وتطوير المهنة الهندسية في محافظة البحيرة.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">روابط سريعة</h3>
+        <ul class="footer-links">
+          <li><a href="../index.html">الرئيسية</a></li>
+          <li><a href="about.html">عن النقابة</a></li>
+          <li><a href="news.html">الأخبار</a></li>
+          <li><a href="events.html">الفعاليات</a></li>
+          <li><a href="committees.html">اللجان</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">فئات الفعاليات</h3>
+        <ul class="footer-links">
+          <li><a href="#">ندوات علمية</a></li>
+          <li><a href="#">دورات تدريبية</a></li>
+          <li><a href="#">رحلات ترفيهية</a></li>
+          <li><a href="#">احتفاليات ومناسبات</a></li>
+          <li><a href="#">أنشطة رياضية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">تواصل معنا</h3>
+        <ul class="footer-contact" style="list-style:none">
+          <li><i class="fas fa-map-marker-alt"></i> شارع الجيش - دمنهور، البحيرة</li>
+          <li><i class="fas fa-phone"></i> 046-3330123 / 046-3330456</li>
+          <li><i class="fas fa-envelope"></i> info@eng-beheira.org</li>
+          <li><i class="fas fa-clock"></i> السبت - الخميس: 9ص - 3م</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 نقابة المهندسين بالبحيرة. جميع الحقوق محفوظة.</span>
+      <span>تصميم وتطوير <a href="#">وحدة تكنولوجيا المعلومات</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script>
+  function filterEvents(cat, btn) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.event-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.category === cat) ? 'flex' : 'none';
+    });
+  }
+  function handleReg(e) {
+    e.preventDefault();
+    alert('تم إرسال طلب التسجيل بنجاح! سيتم التواصل معك قريبًا.');
+    e.target.reset();
+  }
+</script>
+</body>
+</html>

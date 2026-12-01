@@ -1,0 +1,637 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="لجان نقابة المهندسين بالبحيرة - المركز الإعلامي - صور وفيديوهات ونشرات صحفية" />
+  <title>اللجان والمركز الإعلامي - نقابة المهندسين بالبحيرة</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    :root {
+      --blue-dark: #1E5F8A;
+      --blue-mid:  #3B82B6;
+      --orange:    #E67E22;
+      --bg:        #F4F7FA;
+      --white:     #ffffff;
+      --text-dark: #1a2a3a;
+      --text-mid:  #4a5568;
+      --text-light:#718096;
+      --border:    #e2e8f0;
+      --shadow:    0 4px 20px rgba(30,95,138,.10);
+      --radius:    12px;
+      --transition:.3s ease;
+      --green:     #16a085;
+      --purple:    #8e44ad;
+      --red:       #e74c3c;
+      --teal:      #0097a7;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text-dark); direction: rtl; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── HEADER ── */
+    .site-header { background: var(--white); box-shadow: 0 2px 12px rgba(30,95,138,.12); position: sticky; top: 0; z-index: 1000; }
+    .header-top { background: var(--blue-dark); color: var(--white); padding: 6px 0; font-size: .82rem; }
+    .header-top .container { display: flex; justify-content: space-between; align-items: center; }
+    .header-top a { color: rgba(255,255,255,.85); margin-inline-start: 16px; }
+    .header-top a:hover { color: var(--orange); }
+    .header-main { padding: 14px 0; }
+    .header-main .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo-wrap { display: flex; align-items: center; gap: 12px; }
+    .logo-icon { width: 56px; height: 56px; background: linear-gradient(135deg,var(--blue-dark),var(--blue-mid)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.5rem; flex-shrink: 0; }
+    .logo-text { line-height: 1.3; }
+    .logo-text strong { display: block; font-size: 1.1rem; color: var(--blue-dark); font-weight: 800; }
+    .logo-text span { font-size: .78rem; color: var(--text-light); }
+    .main-nav { display: flex; gap: 4px; list-style: none; }
+    .main-nav a { padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: .9rem; color: var(--text-mid); transition: var(--transition); }
+    .main-nav a:hover, .main-nav a.active { background: var(--blue-dark); color: var(--white); }
+    .header-cta { background: var(--orange); color: var(--white); padding: 9px 20px; border-radius: 8px; font-weight: 700; font-size: .88rem; transition: var(--transition); white-space: nowrap; }
+    .header-cta:hover { background: #d35400; color: var(--white); }
+
+    /* ── PAGE BANNER ── */
+    .page-banner { background: linear-gradient(135deg,#8e44ad 0%,#6c3483 60%,#5b2c6f 100%); color: var(--white); padding: 70px 0 60px; position: relative; overflow: hidden; }
+    .page-banner::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4z'/%3E%3C/g%3E%3C/svg%3E"); }
+    .page-banner .container { position: relative; }
+    .banner-content { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .banner-text h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 10px; }
+    .banner-text p { font-size: 1rem; opacity: .85; }
+    .banner-icon { width: 100px; height: 100px; background: rgba(255,255,255,.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; flex-shrink: 0; border: 2px solid rgba(255,255,255,.2); }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: .88rem; opacity: .8; list-style: none; }
+    .breadcrumb li + li::before { content: '\f104'; font-family: 'Font Awesome 6 Free'; font-weight: 900; margin-inline-end: 8px; font-size: .75rem; }
+
+    /* ── HELPERS ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 60px 0; }
+    .section-alt { background: var(--white); }
+    .section-header { margin-bottom: 36px; }
+    .section-title { font-size: 1.5rem; font-weight: 800; color: var(--blue-dark); display: flex; align-items: center; gap: 10px; }
+    .section-title-line { display: block; width: 50px; height: 3px; background: var(--orange); border-radius: 2px; margin-top: 8px; }
+    .section-sub { font-size: .9rem; color: var(--text-light); margin-top: 6px; }
+
+    /* ── STATS STRIP ── */
+    .stats-strip { background: var(--blue-dark); color: var(--white); padding: 28px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; text-align: center; }
+    .stat-item { padding: 10px; }
+    .stat-num { font-size: 2.4rem; font-weight: 900; color: var(--orange); line-height: 1; }
+    .stat-label { font-size: .85rem; opacity: .8; margin-top: 4px; }
+
+    /* ── COMMITTEES GRID ── */
+    .committees-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap: 24px; }
+
+    .committee-card {
+      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+      overflow: hidden; transition: var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .committee-card:hover { transform: translateY(-6px); box-shadow: 0 15px 40px rgba(30,95,138,.18); }
+
+    .committee-card-top {
+      padding: 28px 24px 20px; display: flex; align-items: flex-start; gap: 16px;
+    }
+    .committee-icon-wrap {
+      width: 60px; height: 60px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: var(--white); flex-shrink: 0;
+    }
+    .committee-info { flex: 1; }
+    .committee-name { font-size: 1.1rem; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; }
+    .committee-desc { font-size: .84rem; color: var(--text-mid); line-height: 1.7; }
+
+    .committee-card-meta {
+      border-top: 1px solid var(--border); padding: 14px 24px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .committee-meta-item { font-size: .82rem; color: var(--text-light); display: flex; align-items: center; gap: 8px; }
+    .committee-meta-item i { width: 14px; }
+
+    .committee-card-footer { padding: 14px 24px 20px; }
+    .btn-join {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 11px; border-radius: 9px; border: 2px solid;
+      font-family: 'Cairo',sans-serif; font-size: .9rem; font-weight: 700;
+      cursor: pointer; transition: var(--transition);
+    }
+    .btn-join:hover { color: var(--white) !important; }
+
+    /* Committee color themes */
+    .theme-blue   { background: linear-gradient(135deg,var(--blue-dark),var(--blue-mid)); }
+    .theme-green  { background: linear-gradient(135deg,var(--green),#1abc9c); }
+    .theme-orange { background: linear-gradient(135deg,var(--orange),#f39c12); }
+    .theme-purple { background: linear-gradient(135deg,var(--purple),#9b59b6); }
+    .theme-red    { background: linear-gradient(135deg,var(--red),#e74c3c); }
+    .theme-teal   { background: linear-gradient(135deg,var(--teal),#00bcd4); }
+    .theme-dark   { background: linear-gradient(135deg,#2c3e50,#34495e); }
+    .theme-indigo { background: linear-gradient(135deg,#3949ab,#5c6bc0); }
+
+    .btn-blue   { border-color: var(--blue-dark);  color: var(--blue-dark);  } .btn-blue:hover   { background: var(--blue-dark); }
+    .btn-green  { border-color: var(--green);       color: var(--green);      } .btn-green:hover  { background: var(--green); }
+    .btn-orange { border-color: var(--orange);      color: var(--orange);     } .btn-orange:hover { background: var(--orange); }
+    .btn-purple { border-color: var(--purple);      color: var(--purple);     } .btn-purple:hover { background: var(--purple); }
+    .btn-red    { border-color: var(--red);         color: var(--red);        } .btn-red:hover    { background: var(--red); }
+    .btn-teal   { border-color: var(--teal);        color: var(--teal);       } .btn-teal:hover   { background: var(--teal); }
+    .btn-dark   { border-color: #2c3e50;            color: #2c3e50;           } .btn-dark:hover   { background: #2c3e50; }
+    .btn-indigo { border-color: #3949ab;            color: #3949ab;           } .btn-indigo:hover { background: #3949ab; }
+
+    /* ── PRESS RELEASES ── */
+    .press-list { display: flex; flex-direction: column; gap: 16px; }
+    .press-item { background: var(--white); border-radius: var(--radius); padding: 22px 26px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 20px; transition: var(--transition); border-right: 4px solid var(--blue-dark); }
+    .press-item:hover { transform: translateX(-4px); box-shadow: 0 8px 25px rgba(30,95,138,.12); }
+    .press-date-badge { background: var(--blue-dark); color: var(--white); padding: 8px 14px; border-radius: 9px; text-align: center; flex-shrink: 0; }
+    .press-date-badge .pday { font-size: 1.3rem; font-weight: 900; line-height: 1; }
+    .press-date-badge .pmonth { font-size: .7rem; opacity: .8; }
+    .press-info { flex: 1; }
+    .press-title { font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+    .press-excerpt { font-size: .84rem; color: var(--text-mid); line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .btn-press { flex-shrink: 0; padding: 8px 16px; background: var(--blue-dark); color: var(--white); border-radius: 8px; font-size: .82rem; font-weight: 600; transition: var(--transition); display: flex; align-items: center; gap: 5px; }
+    .btn-press:hover { background: var(--orange); color: var(--white); }
+
+    /* ── PHOTO GALLERY ── */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 16px; }
+    .gallery-item { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; position: relative; cursor: pointer; box-shadow: var(--shadow); transition: var(--transition); }
+    .gallery-item:hover { transform: scale(1.03); box-shadow: 0 10px 30px rgba(30,95,138,.2); }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--white); }
+    .gallery-placeholder i { font-size: 2.5rem; opacity: .8; }
+    .gallery-placeholder span { font-size: .82rem; opacity: .7; font-weight: 600; }
+    .gallery-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; opacity: 0; transition: var(--transition); }
+    .gallery-overlay i { font-size: 2rem; color: var(--white); }
+
+    /* ── VIDEO LIBRARY ── */
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 20px; }
+    .video-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; }
+    .video-card:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(30,95,138,.15); }
+    .video-thumb { height: 160px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .play-btn { width: 54px; height: 54px; background: rgba(255,255,255,.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--blue-dark); position: relative; z-index: 1; transition: var(--transition); box-shadow: 0 4px 15px rgba(0,0,0,.3); }
+    .video-card:hover .play-btn { background: var(--orange); color: var(--white); transform: scale(1.1); }
+    .video-duration { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,.75); color: var(--white); padding: 2px 8px; border-radius: 4px; font-size: .75rem; font-weight: 600; }
+    .video-info { padding: 14px; }
+    .video-title { font-size: .9rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .video-meta { font-size: .78rem; color: var(--text-light); display: flex; gap: 10px; }
+
+    /* ── FOOTER ── */
+    .site-footer { background: #0d2035; color: rgba(255,255,255,.8); padding: 60px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-desc { font-size: .88rem; line-height: 1.9; color: rgba(255,255,255,.65); margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a { width: 38px; height: 38px; border-radius: 8px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); transition: var(--transition); font-size: .9rem; }
+    .footer-social a:hover { background: var(--orange); color: var(--white); }
+    .footer-heading { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid rgba(255,255,255,.08); }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: rgba(255,255,255,.65); font-size: .88rem; transition: var(--transition); display: flex; align-items: center; gap: 7px; }
+    .footer-links a:hover { color: var(--orange); padding-right: 5px; }
+    .footer-links a::before { content: '\f105'; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: .75rem; }
+    .footer-contact li { display: flex; align-items: flex-start; gap: 10px; color: rgba(255,255,255,.65); font-size: .88rem; margin-bottom: 12px; }
+    .footer-contact li i { color: var(--orange); margin-top: 3px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 20px 0; display: flex; align-items: center; justify-content: space-between; font-size: .82rem; color: rgba(255,255,255,.45); }
+    .footer-bottom a { color: var(--orange); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px) { .footer-grid { grid-template-columns: 1fr 1fr; } .stats-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:768px) { .banner-text h1 { font-size: 1.7rem; } .banner-icon { width: 70px; height: 70px; font-size: 2rem; } .committees-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; } .main-nav { display: none; } .footer-bottom { flex-direction: column; gap: 8px; text-align: center; } .press-item { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div><span><i class="fas fa-map-marker-alt"></i> دمنهور - البحيرة - مصر</span><span style="margin-inline-start:16px"><i class="fas fa-phone"></i> 046-3330123</span></div>
+      <div>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="logo-wrap">
+        <div class="logo-icon"><img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" /></div>
+        <div class="logo-text"><strong>نقابة المهندسين</strong><span>بالبحيرة - مصر</span></div>
+      </div>
+      <nav>
+        <ul class="main-nav">
+          <li><a href="../index.html">الرئيسية</a></li>
+          <li><a href="about.html">عن النقابة</a></li>
+          <li><a href="news.html">الأخبار</a></li>
+          <li><a href="events.html">الفعاليات</a></li>
+          <li><a href="committees.html" class="active">اللجان</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+          <li><a href="media.html">الإعلام</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </nav>
+      <a href="register.html" class="header-cta"><i class="fas fa-id-card"></i> بوابة العضوية</a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ PAGE BANNER ══════════ -->
+<section class="page-banner">
+  <div class="container">
+    <div class="banner-content">
+      <div class="banner-text">
+        <h1><i class="fas fa-sitemap" style="margin-left:12px;opacity:.85"></i> اللجان والمركز الإعلامي</h1>
+        <p>تعرّف على لجان نقابة المهندسين بالبحيرة واستعرض إصداراتنا الإعلامية، الصور، والمقاطع المرئية</p>
+        <ul class="breadcrumb">
+          <li><a href="../index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+          <li>اللجان والمركز الإعلامي</li>
+        </ul>
+      </div>
+      <div class="banner-icon"><i class="fas fa-sitemap"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ STATS STRIP ══════════ -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">لجنة فاعلة</div></div>
+      <div class="stat-item"><div class="stat-num">340+</div><div class="stat-label">عضو في اللجان</div></div>
+      <div class="stat-item"><div class="stat-num">60+</div><div class="stat-label">فعالية سنوية</div></div>
+      <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">سنة من العطاء</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ COMMITTEES SECTION ══════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><i class="fas fa-users-cog"></i> لجان النقابة</h2>
+      <span class="section-title-line"></span>
+      <p class="section-sub">لجاننا تعمل على خدمة المهندسين وتطوير المهنة الهندسية في محافظة البحيرة</p>
+    </div>
+
+    <div class="committees-grid">
+
+      <!-- 1. لجنة الشباب -->
+      <div class="committee-card">
+        <div class="committee-card-top">
+          <div class="committee-icon-wrap theme-blue"><i class="fas fa-users"></i></div>
+          <div class="committee-info">
+            <h3 class="committee-name">لجنة الشباب</h3>
+            <p class="committee-desc">تهتم بشؤون المهندسين الشباب وتعمل على تأهيلهم وتطوير قدراتهم المهنية والقيادية.</p>
+          </div>
+        </div>
+        <div class="committee-card-meta">
+          <div class="committee-meta-item"><i class="fas fa-user-tie" style="color:var(--blue-dark)"></i> م. أحمد محمد عبدالعزيز - رئيس اللجنة</div>
+          <div class="committee-meta-item"><i class="fas fa-calendar-alt" style="color:var(--blue-mid)"></i> اجتماع أسبوعي - كل ثلاثاء</div>
+          <div class="committee-meta-item"><i class="fas fa-users" style="color:var(--text-light)"></i> 45 عضو نشط</div>
+        </div>
+        <div class="committee-card-footer">
+          <button class="btn-join btn-blue"><i class="fas fa-plus-circle"></i> انضم للجنة</button>
+        </div>
+      </div>
+
+      <!-- 2. لجنة المرأة -->
+      <div class="committee-card">
+        <div class="committee-card-top">
+          <div class="committee-icon-wrap theme-purple"><i class="fas fa-venus"></i></div>
+          <div class="committee-info">
+            <h3 class="committee-name">لجنة المرأة المهندسة</h3>
+            <p class="committee-desc">تدعم المهندسات وتسعى لتمكينهن في بيئة العمل الهندسية وتوسيع فرصهن المهنية.</p>
+          </div>
+        </div>
+        <div class="committee-card-meta">
+          <div class="committee-meta-item"><i class="fas fa-user-tie" style="color:var(--purple)"></i> م. سمر علي إبراهيم - رئيسة اللجنة</div>
+          <div class="committee-meta-item"><i class="fas fa-calendar-alt" style="color:var(--blue-mid)"></i> اجتماع نصف شهري - أول وثالث خميس</div>
+          <div class="committee-meta-item"><i class="fas fa-users" style="color:var(--text-light)"></i> 38 عضو نشط</div>
+        </div>
+        <div class="committee-card-footer">
+          <button class="btn-join btn-purple"><i class="fas fa-plus-circle"></i> انضم للجنة</button>
+        </div>
+      </div>
+
+      <!-- 3. اللجنة الرياضية -->
+      <div class="committee-card">
+        <div class="committee-card-top">
+          <div class="committee-icon-wrap theme-red"><i class="fas fa-futbol"></i></div>
+          <div class="committee-info">
+            <h3 class="committee-name">اللجنة الرياضية</h3>
+            <p class="committee-desc">تنظّم البطولات والأنشطة الرياضية لأعضاء النقابة وتدعم الروح الجماعية والترفيه الصحي.</p>
+          </div>
+        </div>
+        <div class="committee-card-meta">
+          <div class="committee-meta-item"><i class="fas fa-user-tie" style="color:var(--red)"></i> م. محمود سعد الدين - رئيس اللجنة</div>
+          <div class="committee-meta-item"><i class="fas fa-calendar-alt" style="color:var(--blue-mid)"></i> اجتماع شهري - أول سبت</div>
+          <div class="committee-meta-item"><i class="fas fa-users" style="color:var(--text-light)"></i> 60 عضو نشط</div>
+        </div>
+        <div class="committee-card-footer">
+          <button class="btn-join btn-red"><i class="fas fa-plus-circle"></i> انضم للجنة</button>
+        </div>
+      </div>
+
+      <!-- 4. اللجنة الثقافية -->
+      <div class="committee-card">
+        <div class="committee-card-top">
+          <div class="committee-icon-wrap theme-teal"><i class="fas fa-book-reader"></i></div>
+          <div class="committee-info">
+            <h3 class="committee-name">اللجنة الثقافية</h3>
+            <p class="committee-desc">تنظّم الندوات الفكرية والمحاضرات العلمية وتُصدر النشرات الثقافية الدورية للمهندسين.</p>
+          </div>
+        </div>
+        <div class="committee-card-meta">
+          <div class="committee-meta-item"><i class="fas fa-user-tie" style="color:var(--teal)"></i> م. رامي حسن عبدالله - رئيس اللجنة</div>
+          <div class="committee-meta-item"><i class="fas fa-calendar-alt" style="color:var(--blue-mid)"></i> اجتماع أسبوعي - كل أربعاء</div>
+          <div class="committee-meta-item"><i class="fas fa-users" style="color:var(--text-light)"></i> 32 عضو نشط</div>
+        </div>
+        <div class="committee-card-footer">
+          <button class="btn-join btn-teal"><i class="fas fa-plus-circle"></i> انضم للجنة</button>
+        </div>
+      </div>
+
+      <!-- 5. اللجنة الفنية -->
+      <div class="committee-card">
+        <div class="committee-card-top">
+          <div class="committee-icon-wrap theme-orange"><i class="fas fa-drafting-compass"></i></div>
+          <div class="committee-info">
+            <h3 class="committee-name">اللجنة الفنية والهندسية</h3>
+            <p class="committee-desc">تتولى مراجعة المشاريع الهندسية وإصدار التوصيات الفنية وتطوير الأكواد والمعايير المهنية.</p>
+          </div>
+        </div>
+        <div class="committee-card-meta">
+          <div class="committee-meta-item"><i class="fas fa-user-tie" style="color:var(--orange)"></i> م. طارق فهمي سالم - رئيس اللجنة</div>
+          <div class="committee-meta-item"><i class="fas fa-calendar-alt" style="color:var(--blue-mid)"></i> اجتماع أسبوعي - كل اثنين</div>
+          <div class="committee-meta-item"><i class="fas fa-users" style="color:var(--text-light)"></i> 50 عضو نشط</div>
+        </div>
+        <div class="committee-card-footer">
+          <button class="btn-join btn-orange"><i class="fas fa-plus-circle"></i> انضم للجنة</button>
+        </div>
+      </div>
+
+      <!-- 6. لجنة القضايا والحقوق -->
+      <div class="committee-card">
+        <div class="committee-card-top">
+          <div class="committee-icon-wrap theme-dark"><i class="fas fa-balance-scale"></i></div>
+          <div class="committee-info">
+            <h3 class="committee-name">لجنة القضايا والحقوق</h3>
+            <p class="committee-desc">تدافع عن حقوق المهندسين القانونية، وتُتابع قضاياهم أمام الجهات المختصة وتُقدم الاستشارات القانونية.</p>
+          </div>
+        </div>
+        <div class="committee-card-meta">
+          <div class="committee-meta-item"><i class="fas fa-user-tie" style="color:#2c3e50"></i> م. كريم عادل منصور - رئيس اللجنة</div>
+          <div class="committee-meta-item"><i class="fas fa-calendar-alt" style="color:var(--blue-mid)"></i> اجتماع أسبوعي - كل خميس</div>
+          <div class="committee-meta-item"><i class="fas fa-users" style="color:var(--text-light)"></i> 28 عضو نشط</div>
+        </div>
+        <div class="committee-card-footer">
+          <button class="btn-join btn-dark"><i class="fas fa-plus-circle"></i> انضم للجنة</button>
+        </div>
+      </div>
+
+      <!-- 7. اللجنة الاجتماعية -->
+      <div class="committee-card">
+        <div class="committee-card-top">
+          <div class="committee-icon-wrap theme-green"><i class="fas fa-hands-helping"></i></div>
+          <div class="committee-info">
+            <h3 class="committee-name">اللجنة الاجتماعية</h3>
+            <p class="committee-desc">تُعنى بالشؤون الاجتماعية للأعضاء وتُقدم الدعم والمساعدة في المناسبات والأزمات.</p>
+          </div>
+        </div>
+        <div class="committee-card-meta">
+          <div class="committee-meta-item"><i class="fas fa-user-tie" style="color:var(--green)"></i> م. منال سعيد حجازي - رئيسة اللجنة</div>
+          <div class="committee-meta-item"><i class="fas fa-calendar-alt" style="color:var(--blue-mid)"></i> اجتماع نصف شهري - أول وثالث أحد</div>
+          <div class="committee-meta-item"><i class="fas fa-users" style="color:var(--text-light)"></i> 40 عضو نشط</div>
+        </div>
+        <div class="committee-card-footer">
+          <button class="btn-join btn-green"><i class="fas fa-plus-circle"></i> انضم للجنة</button>
+        </div>
+      </div>
+
+      <!-- 8. لجنة التدريب -->
+      <div class="committee-card">
+        <div class="committee-card-top">
+          <div class="committee-icon-wrap theme-indigo"><i class="fas fa-chalkboard-teacher"></i></div>
+          <div class="committee-info">
+            <h3 class="committee-name">لجنة التدريب والتطوير</h3>
+            <p class="committee-desc">تُنظّم الدورات التدريبية والبرامج التطويرية لرفع كفاءة المهندسين وتحديث مهاراتهم التقنية.</p>
+          </div>
+        </div>
+        <div class="committee-card-meta">
+          <div class="committee-meta-item"><i class="fas fa-user-tie" style="color:#3949ab"></i> م. عمر خالد الغزالي - رئيس اللجنة</div>
+          <div class="committee-meta-item"><i class="fas fa-calendar-alt" style="color:var(--blue-mid)"></i> اجتماع أسبوعي - كل اثنين وخميس</div>
+          <div class="committee-meta-item"><i class="fas fa-users" style="color:var(--text-light)"></i> 55 عضو نشط</div>
+        </div>
+        <div class="committee-card-footer">
+          <button class="btn-join btn-indigo"><i class="fas fa-plus-circle"></i> انضم للجنة</button>
+        </div>
+      </div>
+
+    </div><!-- /committees-grid -->
+  </div>
+</section>
+
+<!-- ══════════ PRESS RELEASES ══════════ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><i class="fas fa-file-alt"></i> البيانات الصحفية</h2>
+      <span class="section-title-line"></span>
+    </div>
+    <div class="press-list">
+      <div class="press-item">
+        <div class="press-date-badge"><div class="pday">18</div><div class="pmonth">نوفمبر 2026</div></div>
+        <div class="press-info">
+          <h3 class="press-title">بيان نقابة المهندسين بالبحيرة حول مشروع تطوير شبكة الصرف الصحي</h3>
+          <p class="press-excerpt">أصدرت نقابة المهندسين بالبحيرة بيانًا رسميًا يتعلق بمتابعة مشروع تطوير شبكة الصرف الصحي في مدينة دمنهور والمطالبة بتعيين مشرفين هندسيين مؤهلين على المشروع.</p>
+        </div>
+        <a href="#" class="btn-press"><i class="fas fa-download"></i> تحميل</a>
+      </div>
+      <div class="press-item">
+        <div class="press-date-badge"><div class="pday">05</div><div class="pmonth">نوفمبر 2026</div></div>
+        <div class="press-info">
+          <h3 class="press-title">النقابة تُطالب بمراجعة اشتراطات البناء في المناطق الريفية</h3>
+          <p class="press-excerpt">طالبت نقابة المهندسين بالبحيرة في بيان رسمي بمراجعة اشتراطات البناء في المناطق الريفية والزراعية لضمان سلامة المنشآت وحماية حقوق المهندسين المشرفين.</p>
+        </div>
+        <a href="#" class="btn-press"><i class="fas fa-download"></i> تحميل</a>
+      </div>
+      <div class="press-item">
+        <div class="press-date-badge"><div class="pday">20</div><div class="pmonth">أكتوبر 2026</div></div>
+        <div class="press-info">
+          <h3 class="press-title">بيان دعم نقابة المهندسين لقرارات مجلس النقابة العامة</h3>
+          <p class="press-excerpt">أعلنت نقابة المهندسين بالبحيرة تأييدها الكامل لقرارات مجلس النقابة العامة بالقاهرة المتعلقة بتعديل بدلات المهندسين وتفعيل آليات التحكيم الهندسي.</p>
+        </div>
+        <a href="#" class="btn-press"><i class="fas fa-download"></i> تحميل</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PHOTO GALLERY ══════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><i class="fas fa-images"></i> معرض الصور</h2>
+      <span class="section-title-line"></span>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid))">
+        <div class="gallery-placeholder"><i class="fas fa-camera"></i><span>اجتماع مجلس النقابة</span></div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,var(--green),#1abc9c)">
+        <div class="gallery-placeholder"><i class="fas fa-users"></i><span>ندوة الذكاء الاصطناعي</span></div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,var(--orange),#f39c12)">
+        <div class="gallery-placeholder"><i class="fas fa-award"></i><span>حفل التكريم السنوي</span></div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,var(--purple),#9b59b6)">
+        <div class="gallery-placeholder"><i class="fas fa-graduation-cap"></i><span>دورة الـ BIM التدريبية</span></div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#e74c3c,#c0392b)">
+        <div class="gallery-placeholder"><i class="fas fa-futbol"></i><span>البطولة الرياضية</span></div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,var(--teal),#00bcd4)">
+        <div class="gallery-placeholder"><i class="fas fa-bus"></i><span>رحلة العاصمة الإدارية</span></div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#2c3e50,#34495e)">
+        <div class="gallery-placeholder"><i class="fas fa-hard-hat"></i><span>زيارة المشاريع الميدانية</span></div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#3949ab,#5c6bc0)">
+        <div class="gallery-placeholder"><i class="fas fa-hands-helping"></i><span>يوم التطوع المهندس</span></div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VIDEO LIBRARY ══════════ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><i class="fas fa-video"></i> المكتبة المرئية</h2>
+      <span class="section-title-line"></span>
+    </div>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid))">
+          <div class="play-btn"><i class="fas fa-play" style="margin-right:3px"></i></div>
+          <span class="video-duration">24:30</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">كلمة النقيب في افتتاح السنة النقابية 2026</h3>
+          <div class="video-meta"><span><i class="far fa-calendar-alt"></i> 1 يناير 2026</span><span><i class="far fa-eye"></i> 1.2K مشاهدة</span></div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,var(--green),#1abc9c)">
+          <div class="play-btn"><i class="fas fa-play" style="margin-right:3px"></i></div>
+          <span class="video-duration">45:12</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">ندوة: تطبيق تقنية BIM في المشاريع الكبرى - كاملة</h3>
+          <div class="video-meta"><span><i class="far fa-calendar-alt"></i> 15 مارس 2026</span><span><i class="far fa-eye"></i> 850 مشاهدة</span></div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,var(--orange),#f39c12)">
+          <div class="play-btn"><i class="fas fa-play" style="margin-right:3px"></i></div>
+          <span class="video-duration">18:05</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">تغطية حفل تكريم المهندسين المتميزين 2025</h3>
+          <div class="video-meta"><span><i class="far fa-calendar-alt"></i> 20 سبتمبر 2025</span><span><i class="far fa-eye"></i> 2.1K مشاهدة</span></div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,var(--purple),#9b59b6)">
+          <div class="play-btn"><i class="fas fa-play" style="margin-right:3px"></i></div>
+          <span class="video-duration">32:48</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">جلسة حوارية: مستقبل الهندسة المدنية في محافظة البحيرة</h3>
+          <div class="video-meta"><span><i class="far fa-calendar-alt"></i> 10 أكتوبر 2026</span><span><i class="far fa-eye"></i> 640 مشاهدة</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo-wrap" style="margin-bottom:16px">
+          <div class="logo-icon" style="background:rgba(255,255,255,.1)"><i class="fas fa-hard-hat"></i></div>
+          <div class="logo-text"><strong style="color:#fff">نقابة المهندسين</strong><span style="color:rgba(255,255,255,.5)">بالبحيرة - مصر</span></div>
+        </div>
+        <p class="footer-desc">نقابة المهندسين بالبحيرة تأسست لخدمة المهندسين المصريين وتطوير المهنة الهندسية في محافظة البحيرة.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">روابط سريعة</h3>
+        <ul class="footer-links">
+          <li><a href="../index.html">الرئيسية</a></li>
+          <li><a href="about.html">عن النقابة</a></li>
+          <li><a href="news.html">الأخبار</a></li>
+          <li><a href="events.html">الفعاليات</a></li>
+          <li><a href="committees.html">اللجان</a></li>
+          <li><a href="media.html">المركز الإعلامي</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">اللجان</h3>
+        <ul class="footer-links">
+          <li><a href="#">لجنة الشباب</a></li>
+          <li><a href="#">لجنة المرأة</a></li>
+          <li><a href="#">اللجنة الرياضية</a></li>
+          <li><a href="#">اللجنة الثقافية</a></li>
+          <li><a href="#">لجنة التدريب</a></li>
+          <li><a href="#">لجنة القضايا</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">تواصل معنا</h3>
+        <ul class="footer-contact" style="list-style:none">
+          <li><i class="fas fa-map-marker-alt"></i> شارع الجيش - دمنهور، البحيرة</li>
+          <li><i class="fas fa-phone"></i> 046-3330123 / 046-3330456</li>
+          <li><i class="fas fa-envelope"></i> info@eng-beheira.org</li>
+          <li><i class="fas fa-clock"></i> السبت - الخميس: 9ص - 3م</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 نقابة المهندسين بالبحيرة. جميع الحقوق محفوظة.</span>
+      <span>تصميم وتطوير <a href="#">وحدة تكنولوجيا المعلومات</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script>
+  document.querySelectorAll('.btn-join').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const committeeName = this.closest('.committee-card').querySelector('.committee-name').textContent;
+      alert('سيتم تسجيل طلبك في ' + committeeName + '.\nسيتواصل معك رئيس اللجنة قريبًا.');
+    });
+  });
+</script>
+</body>
+</html>

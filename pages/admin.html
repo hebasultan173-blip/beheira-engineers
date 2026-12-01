@@ -1,0 +1,552 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة - نقابة المهندسين بالبحيرة</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <script src="../vendor/chart.umd.min.js"></script>
+  <script src="../vendor/xlsx.full.min.js"></script>
+  <style>
+    .official-letterhead {
+      display: none;
+      border-bottom: 3px double #1E5F8A;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .official-letterhead.show-preview { display: flex; }
+    @media print {
+      .main-header, .page-banner, .admin-sidebar, .no-print, .main-footer, .mobile-bottom-nav, .scroll-top-btn { display: none !important; }
+      .official-letterhead { display: flex !important; }
+      .admin-grid { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header" id="mainHeader">
+    <div class="header-top-bar">
+      <div class="container">
+        <div class="top-bar-content">
+          <span class="top-bar-date" id="currentDate"></span>
+          <span class="top-bar-sep">|</span>
+          <span class="top-bar-welcome">لوحة الإدارة - نقابة المهندسين بالبحيرة</span>
+          <div class="top-bar-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="header-main">
+      <div class="container">
+        <div class="header-grid">
+          <div class="header-logo">
+            <div class="logo-icon">
+              <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+            </div>
+            <div class="logo-text">
+              <span class="logo-title">نقابة المهندسين بالبحيرة</span>
+              <span class="logo-subtitle">لوحة الإدارة</span>
+            </div>
+          </div>
+          <nav class="main-nav" id="mainNav">
+            <ul class="nav-list">
+              <li><a href="../index.html">الرئيسية</a></li>
+              <li><a href="news.html">الأخبار</a></li>
+              <li><a href="events.html">الفعاليات</a></li>
+              <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+          </nav>
+          <div class="header-controls">
+            <div class="header-search">
+              <input type="text" placeholder="بحث..." class="search-input" />
+              <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner">
+    <div class="container">
+      <h1><i class="fas fa-cog"></i> لوحة الإدارة</h1>
+      <p>إدارة المنظومة الرقمية لنقابة المهندسين بالبحيرة</p>
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <i class="fas fa-chevron-left"></i>
+        <span>لوحة الإدارة</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTENT -->
+  <section class="page-content">
+    <div class="container">
+
+      <!-- 6-Role Evaluation Switcher Bar -->
+      <div class="card" style="padding:18px 22px;margin-bottom:28px;border:2px solid var(--blue-mid);background:#f8fbff;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <strong style="color:var(--blue-dark);font-size:1rem;"><i class="fas fa-user-shield"></i> شريط معاينة الصلاحيات الـ 6 للتقييم (تبديل فوري للدور):</strong>
+          <span id="activeRoleBadge" class="badge badge-blue">الدور الحالي: مدير عام المنظومة</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="roleSwitcherBtns">
+          <button class="filter-tab active" onclick="switchEvalRole('superadmin', 'مدير عام المنظومة', this)">مدير عام المنظومة</button>
+          <button class="filter-tab" onclick="switchEvalRole('branch_director', 'مدير النقابة الفرعية بالبحيرة', this)">مدير النقابة الفرعية بالبحيرة</button>
+          <button class="filter-tab" onclick="switchEvalRole('contracts', 'مسؤول التعاقدات', this)">مسؤول التعاقدات</button>
+          <button class="filter-tab" onclick="switchEvalRole('committee', 'مسؤول اللجنة', this)">مسؤول اللجنة</button>
+          <button class="filter-tab" onclick="switchEvalRole('support', 'موظف خدمة الأعضاء', this)">موظف خدمة الأعضاء</button>
+          <button class="filter-tab" onclick="switchEvalRole('vendor', 'المتعاقد/المورد', this)">المتعاقد/المورد</button>
+        </div>
+        <p id="rolePermDesc" style="margin-top:10px;font-size:.85rem;color:var(--text-mid);"></p>
+      </div>
+
+      <!-- Login Gate -->
+      <div id="adminLogin" style="max-width:420px;margin:0 auto 40px;display:none;">
+        <div class="card" style="padding:36px;">
+          <div style="text-align:center;margin-bottom:28px;">
+            <div style="width:70px;height:70px;border-radius:50%;background:#1E5F8A;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+              <i class="fas fa-lock" style="font-size:1.8rem;color:white;"></i>
+            </div>
+            <h2 style="font-size:1.3rem;font-weight:800;color:#1E5F8A;margin-bottom:6px;">تسجيل دخول الإدارة</h2>
+            <p style="font-size:.86rem;color:#6B7280;">للوصول إلى لوحة التحكم</p>
+          </div>
+          <div class="form-group">
+            <label>اسم المستخدم</label>
+            <input type="text" class="form-control" placeholder="أدخل اسم المستخدم" />
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <input type="password" class="form-control" placeholder="أدخل كلمة المرور" />
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;" onclick="showAdminPanel()">
+            <i class="fas fa-sign-in-alt"></i> دخول
+          </button>
+          <p style="text-align:center;margin-top:16px;font-size:.82rem;color:#6B7280;">
+            للتواصل مع الإدارة: <a href="contact.html" style="color:#E67E22;">اضغط هنا</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard (visible for role evaluation) -->
+      <div id="adminDashboard" style="display:block;">
+
+        <div class="stat-cards-row">
+          <div class="stat-card-mini">
+            <i class="fas fa-users"></i>
+            <div class="num">12,450</div>
+            <div class="lbl">إجمالي الأعضاء</div>
+          </div>
+          <div class="stat-card-mini">
+            <i class="fas fa-id-card"></i>
+            <div class="num">8,234</div>
+            <div class="lbl">بطاقات نشطة</div>
+          </div>
+          <div class="stat-card-mini">
+            <i class="fas fa-handshake"></i>
+            <div class="num">512</div>
+            <div class="lbl">شركاء تجاريون</div>
+          </div>
+          <div class="stat-card-mini">
+            <i class="fas fa-calendar-check"></i>
+            <div class="num">28</div>
+            <div class="lbl">فعاليات هذا الشهر</div>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <!-- Sidebar -->
+          <div class="admin-sidebar">
+            <h3>القائمة الرئيسية</h3>
+            <a href="#" class="admin-nav-link active">
+              <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+            </a>
+            <a href="#" class="admin-nav-link">
+              <i class="fas fa-users"></i> إدارة الأعضاء
+            </a>
+            <a href="#" class="admin-nav-link">
+              <i class="fas fa-id-card"></i> البطاقات الرقمية
+            </a>
+            <a href="#" class="admin-nav-link">
+              <i class="fas fa-tags"></i> إدارة الخصومات
+            </a>
+            <a href="#" class="admin-nav-link">
+              <i class="fas fa-newspaper"></i> إدارة الأخبار
+            </a>
+            <a href="#" class="admin-nav-link">
+              <i class="fas fa-calendar-alt"></i> إدارة الفعاليات
+            </a>
+            <a href="#" class="admin-nav-link">
+              <i class="fas fa-briefcase"></i> إدارة الوظائف
+            </a>
+            <a href="#" class="admin-nav-link">
+              <i class="fas fa-handshake"></i> إدارة المناقصات
+            </a>
+            <a href="#" class="admin-nav-link">
+              <i class="fas fa-chart-bar"></i> التقارير والإحصاءات
+            </a>
+            <a href="#" class="admin-nav-link" style="color:#dc2626;">
+              <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+            </a>
+          </div>
+
+          <!-- Content -->
+          <div class="admin-content">
+            <!-- Official Print Letterhead -->
+            <div class="official-letterhead" id="adminLetterhead">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" style="height:64px;width:auto;" />
+                <div>
+                  <h2 style="margin:0;color:#1E5F8A;font-size:1.15rem;font-weight:800;">نقابة المهندسين المصرية - النقابة الفرعية بالبحيرة</h2>
+                  <p style="margin:2px 0 0;font-size:.84rem;color:#475569;">تقرير إحصائي وإداري رسمي — المنظومة الرقمية المتكاملة</p>
+                </div>
+              </div>
+              <div style="text-align:left;font-size:.82rem;color:#475569;">
+                <div>التاريخ: <strong id="reportPrintDate"></strong></div>
+                <div>المرجع: <strong>REP-BH-2026</strong></div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
+              <h2 style="font-size:1.2rem;font-weight:800;color:#1E5F8A;margin:0;">
+                <i class="fas fa-tachometer-alt"></i> نظرة عامة والإحصائيات
+              </h2>
+              <button class="btn btn-primary no-print" style="padding:8px 16px;font-size:.84rem;" onclick="printOfficialReport()">
+                <i class="fas fa-print"></i> طباعة التقرير الرسمي
+              </button>
+            </div>
+
+            <!-- Chart.js Analytics Section (16 Beheira Districts) -->
+            <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:22px;">
+              <h3 style="font-size:1rem;font-weight:800;color:#1E5F8A;margin-bottom:14px;">
+                <i class="fas fa-chart-bar"></i> التوزيع الجغرافي للمهندسين والجهات المتعاقدة على مراكز البحيرة الـ 16
+              </h3>
+              <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:center;">
+                <div style="position:relative;height:300px;">
+                  <canvas id="districtsChart"></canvas>
+                </div>
+                <div style="position:relative;height:260px;">
+                  <canvas id="categoriesChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Excel / CSV Data Import Section -->
+            <div class="no-print" style="background:#f0f7ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:20px;margin-bottom:22px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                <h3 style="font-size:1rem;font-weight:800;color:#1E5F8A;margin:0;">
+                  <i class="fas fa-file-excel" style="color:#16a34a;"></i> استيراد بيانات من ملف Excel / CSV
+                </h3>
+                <button type="button" class="btn" style="background:#fff;color:#1E5F8A;border:1px solid #93c5fd;padding:6px 12px;font-size:.8rem;" onclick="downloadSampleCSV()">
+                  <i class="fas fa-download"></i> تحميل نموذج CSV تجريبي
+                </button>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <select id="importTargetType" class="form-control" style="max-width:210px;">
+                  <option value="members">أعضاء جدد (مهندسين)</option>
+                  <option value="discounts">جهات خصومات متعاقدة</option>
+                </select>
+                <input type="file" id="excelCsvInput" accept=".xlsx,.xls,.csv" class="form-control" style="flex:1;min-width:220px;background:#fff;" />
+                <button type="button" class="btn" style="background:#16a34a;color:#fff;" onclick="handleExcelCsvImport()">
+                  <i class="fas fa-upload"></i> استيراد بيانات من ملف Excel / CSV
+                </button>
+              </div>
+              <div id="importFeedback" style="margin-top:10px;font-size:.86rem;font-weight:700;"></div>
+              <div id="importedTableWrap" style="margin-top:14px;overflow-x:auto;"></div>
+            </div>
+
+            <!-- Recent activities -->
+            <div style="background:#F4F7FA;border-radius:12px;padding:20px;margin-bottom:20px;">
+              <h3 style="font-size:.95rem;font-weight:700;color:#1A2535;margin-bottom:14px;">آخر النشاطات</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;gap:12px;padding:10px;background:white;border-radius:8px;border:1px solid #DDE3EC;">
+                  <i class="fas fa-user-plus" style="color:#1E5F8A;width:20px;text-align:center;"></i>
+                  <span style="font-size:.86rem;flex:1;">تسجيل عضو جديد: م. أحمد محمد علي - تخصص إنشاءات</span>
+                  <span style="font-size:.74rem;color:#6B7280;">منذ 10 دقائق</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:10px;background:white;border-radius:8px;border:1px solid #DDE3EC;">
+                  <i class="fas fa-id-card" style="color:#3B82B6;width:20px;text-align:center;"></i>
+                  <span style="font-size:.86rem;flex:1;">طلب بطاقة رقمية: م. فاطمة أحمد إبراهيم</span>
+                  <span style="font-size:.74rem;color:#6B7280;">منذ 25 دقيقة</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:10px;background:white;border-radius:8px;border:1px solid #DDE3EC;">
+                  <i class="fas fa-tags" style="color:#E67E22;width:20px;text-align:center;"></i>
+                  <span style="font-size:.86rem;flex:1;">انضمام شريك تجاري جديد: مستشفى النور التخصصي</span>
+                  <span style="font-size:.74rem;color:#6B7280;">منذ ساعة</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:10px;background:white;border-radius:8px;border:1px solid #DDE3EC;">
+                  <i class="fas fa-handshake" style="color:#16a34a;width:20px;text-align:center;"></i>
+                  <span style="font-size:.86rem;flex:1;">مناقصة جديدة: مشروع توسعة طريق كفر الدوار - النوبارية</span>
+                  <span style="font-size:.74hex;color:#6B7280;">منذ 3 ساعات</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick actions -->
+            <h3 style="font-size:.95rem;font-weight:700;color:#1A2535;margin-bottom:14px;">إجراءات سريعة</h3>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+              <button class="btn btn-primary" style="justify-content:center;padding:11px;font-size:.84rem;">
+                <i class="fas fa-user-plus"></i> إضافة عضو
+              </button>
+              <button class="btn" style="justify-content:center;padding:11px;font-size:.84rem;background:#F4F7FA;color:#1E5F8A;border:1.5px solid #DDE3EC;">
+                <i class="fas fa-newspaper"></i> نشر خبر
+              </button>
+              <button class="btn" style="justify-content:center;padding:11px;font-size:.84rem;background:#F4F7FA;color:#1E5F8A;border:1.5px solid #DDE3EC;">
+                <i class="fas fa-calendar-plus"></i> إضافة فعالية
+              </button>
+              <button class="btn" style="justify-content:center;padding:11px;font-size:.84rem;background:#F4F7FA;color:#1E5F8A;border:1.5px solid #DDE3EC;">
+                <i class="fas fa-tags"></i> إضافة خصم
+              </button>
+              <button class="btn" style="justify-content:center;padding:11px;font-size:.84rem;background:#F4F7FA;color:#1E5F8A;border:1.5px solid #DDE3EC;">
+                <i class="fas fa-chart-bar"></i> تقرير شهري
+              </button>
+              <button class="btn" style="justify-content:center;padding:11px;font-size:.84rem;background:#F4F7FA;color:#E67E22;border:1.5px solid #E67E22;">
+                <i class="fas fa-download"></i> تصدير البيانات
+              </button>
+            </div>
+
+            <div style="margin-top:20px;padding:18px;background:#f8fafc;border-radius:10px;border:1px solid var(--border);">
+              <h3 style="font-size:.98rem;font-weight:700;color:#1E5F8A;margin-bottom:12px;"><i class="fas fa-search"></i> محرك البحث الفوري والرد السريع (واتساب)</h3>
+              <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+                <input type="text" id="adminQuickSearch" class="form-control" style="flex:1;min-width:220px;" placeholder="ابحث بالاسم أو رقم القيد أو الخدمة (مثال: أحمد، خصم، مناقصة)..." oninput="runAdminQuickSearch()" />
+                <button class="btn btn-primary" onclick="runAdminQuickSearch()"><i class="fas fa-search"></i> بحث</button>
+              </div>
+              <div id="adminSearchResults" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+
+            <div style="margin-top:20px;padding:16px;background:rgba(230,126,34,.08);border-radius:10px;border:1px solid rgba(230,126,34,.2);">
+              <p style="font-size:.86rem;color:#CF6D17;font-weight:600;">
+                <i class="fas fa-shield-alt"></i>
+                تنبيه: هذه اللوحة لإدارة المنظومة الرقمية فقط. جميع العمليات المالية تتم خارج المنصة.
+                النظام لا يتضمن أي بوابات دفع إلكتروني.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-content">
+          <p>© 2026 نقابة المهندسين بالبحيرة - جميع الحقوق محفوظة</p>
+          <p><a href="../index.html" style="color:rgba(255,255,255,.5);">العودة للرئيسية</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const ROLE_PERMS = {
+      superadmin: 'صلاحيات كاملة: إدارة جميع الفروع، اعتماد التعاقدات، إدارة المستخدمين، التقارير الشاملة، وتعديل الإعدادات.',
+      branch_director: 'صلاحيات مدير الفرع: متابعة مؤشرات نقابة البحيرة، اعتماد الفعاليات واللجان، ومراجعة تقارير الأعضاء.',
+      contracts: 'صلاحيات مسؤول التعاقدات: مراجعة العقود المختومة في بوابة المتعاقدين، اعتماد ونشر الموردين (Live)، وتحديث مصفوفة الخصومات.',
+      committee: 'صلاحيات مسؤول اللجنة: إدارة فعاليات وندوات اللجنة، تسجيل الحضور، ونشر أخبار اللجنة.',
+      support: 'صلاحيات موظف خدمة الأعضاء: الاستعلام الفوري عن الأعضاء والبطاقات الرقمية، ونسخ الردود الجاهزة للواتساب.',
+      vendor: 'صلاحيات المتعاقد/المورد: تعديل بيانات المنشأة، تحديث نسب الخصم، ومتابعة حالة اعتماد العقد.'
+    };
+
+    const ADMIN_RECORDS = [
+      { title: 'م. أحمد محمد السيد (BEH-2021-00456)', detail: 'عضوية فعّالة حتى 2027 - هندسة مدنية - دمنهور', wa: 'مرحباً م. أحمد محمد السيد، عضويتك برقم BEH-2021-00456 فعّالة حتى 2027. يمكنك استخدام البطاقة الرقمية مباشرة.' },
+      { title: 'مستشفى دمنهور التخصصي - خصم 30%', detail: 'شريك طبي معتمد (Live) - الكشوفات والعمليات والطوارئ', wa: 'مرحباً، خصم نقابة المهندسين بالبحيرة لدى مستشفى دمنهور التخصصي 30% على الكشوفات والعمليات بإبراز البطاقة الرقمية QR.' },
+      { title: 'مناقصة تطوير مبنى الخدمات (TND-2024-101)', detail: 'مفتوحة للتقديم حتى 25 ديسمبر - دمنهور', wa: 'تفاصيل مناقصة TND-2024-101: تطوير مبنى الخدمات الهندسية بدمنهور. التقديم متاح عبر بوابة المتعاقدين.' }
+    ];
+
+    function switchEvalRole(roleKey, roleTitle, btn) {
+      document.querySelectorAll('#roleSwitcherBtns .filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('activeRoleBadge').textContent = 'الدور الحالي: ' + roleTitle;
+      document.getElementById('rolePermDesc').textContent = ROLE_PERMS[roleKey] || '';
+      document.getElementById('adminLogin').style.display = 'none';
+      document.getElementById('adminDashboard').style.display = 'block';
+    }
+
+    function runAdminQuickSearch() {
+      const q = (document.getElementById('adminQuickSearch').value || '').trim().toLowerCase();
+      const box = document.getElementById('adminSearchResults');
+      const items = ADMIN_RECORDS.map((r, idx) => ({ r, idx })).filter(o => !q || o.r.title.toLowerCase().includes(q) || o.r.detail.toLowerCase().includes(q));
+      if (!items.length) {
+        box.innerHTML = '<p style="font-size:.86rem;color:#64748b;">لا توجد نتائج مطابقة.</p>';
+        return;
+      }
+      box.innerHTML = items.map(({ r, idx }) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;">
+          <div>
+            <strong style="font-size:.88rem;color:#1E5F8A;">${r.title}</strong>
+            <div style="font-size:.8rem;color:#64748b;">${r.detail}</div>
+          </div>
+          <button class="btn" style="background:#16a34a;color:#fff;padding:6px 12px;font-size:.8rem;" onclick="copyWaReply(${idx})">
+            <i class="fab fa-whatsapp"></i> نسخ الرد الجاهز للواتساب
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function copyWaReply(idx) {
+      const text = ADMIN_RECORDS[idx].wa;
+      if (navigator.clipboard) navigator.clipboard.writeText(text);
+      alert('تم نسخ الرد الجاهز للواتساب:\n\n' + text);
+    }
+
+    function showAdminPanel() {
+      document.getElementById('adminLogin').style.display = 'none';
+      document.getElementById('adminDashboard').style.display = 'block';
+      window.showToast && window.showToast('مرحباً بك في لوحة الإدارة', 'success');
+    }
+
+    function printOfficialReport() {
+      document.getElementById('reportPrintDate').textContent = new Date().toLocaleDateString('ar-EG');
+      document.getElementById('adminLetterhead').classList.add('show-preview');
+      window.print();
+    }
+
+    function initCharts() {
+      if (typeof Chart === 'undefined') return;
+      const districts16 = [
+        "دمنهور", "كفر الدوار", "رشيد", "إدكو", "أبو حمص", "المحمودية",
+        "الرحمانية", "شبراخيت", "إيتاي البارود", "الدلنجات", "كوم حمادة",
+        "حوش عيسى", "أبو المطامير", "النوبارية", "وادي النطرون", "بدر"
+      ];
+      const engineersCount = [3850, 2640, 1120, 780, 940, 860, 540, 610, 1290, 890, 1340, 720, 810, 650, 420, 580];
+      const partnersCount  = [68, 42, 18, 12, 14, 15, 9, 10, 24, 13, 22, 11, 12, 14, 8, 10];
+
+      const ctx1 = document.getElementById('districtsChart');
+      if (ctx1) {
+        new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: districts16,
+            datasets: [
+              { label: 'عدد المهندسين', data: engineersCount, backgroundColor: '#1E5F8A', borderRadius: 4 },
+              { label: 'الجهات المتعاقدة (×50 للتمثيل)', data: partnersCount.map(v => v * 50), backgroundColor: '#E67E22', borderRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top' } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+
+      const ctx2 = document.getElementById('categoriesChart');
+      if (ctx2) {
+        new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: ['جهات طبية', 'متاجر تجارية', 'تعليم وتدريب', 'مطاعم وسياحة'],
+            datasets: [{
+              data: [120, 55, 22, 30],
+              backgroundColor: ['#1E5F8A', '#E67E22', '#16a34a', '#3B82B6']
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } }
+          }
+        });
+      }
+    }
+
+    function downloadSampleCSV() {
+      const target = document.getElementById('importTargetType').value;
+      const csv = target === 'members'
+        ? "\uFEFFالاسم,رقم_القيد,التخصص,المركز\nم. كريم عادل حسن,BEH-2026-1001,هندسة مدنية,دمنهور\nم. ندى محمود علي,BEH-2026-1002,هندسة معمارية,كفر الدوار\n"
+        : "\uFEFFاسم_الجهة,الفئة,نسبة_الخصم,المركز\nمستشفى الأمل التخصصي,طبي وصحي,25%,دمنهور\nمعرض الدلتا للأثاث,تجاري,18%,إيتاي البارود\n";
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = target === 'members' ? 'نموذج-أعضاء.csv' : 'نموذج-خصومات.csv';
+      a.click();
+    }
+
+    function handleExcelCsvImport() {
+      const input = document.getElementById('excelCsvInput');
+      const feedback = document.getElementById('importFeedback');
+      const target = document.getElementById('importTargetType').value;
+      if (!input.files || !input.files[0]) {
+        feedback.innerHTML = '<span style="color:#dc2626;">يرجى اختيار ملف Excel (.xlsx) أو CSV أولاً.</span>';
+        return;
+      }
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        let rows = [];
+        try {
+          if (file.name.toLowerCase().endsWith('.csv')) {
+            const text = new TextDecoder('utf-8').decode(e.target.result);
+            rows = text.split(/\r?\n/).filter(l => l.trim()).map(l => l.split(',').map(c => c.trim().replace(/^"|"$/g, '')));
+          } else if (typeof XLSX !== 'undefined') {
+            const wb = XLSX.read(e.target.result, { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            rows = XLSX.utils.sheet_to_json(ws, { header: 1 }).filter(r => r && r.length);
+          }
+        } catch (err) {
+          feedback.innerHTML = '<span style="color:#dc2626;">تعذر قراءة الملف. تأكد من سلامة التنسيق.</span>';
+          return;
+        }
+
+        if (rows.length <= 1) {
+          feedback.innerHTML = '<span style="color:#dc2626;">الملف فارغ أو لا يحتوي على صفوف بيانات.</span>';
+          return;
+        }
+
+        const headers = rows[0];
+        const dataRows = rows.slice(1);
+        localStorage.setItem('beheira_imported_' + target, JSON.stringify(dataRows));
+
+        dataRows.forEach(r => {
+          ADMIN_RECORDS.unshift({
+            title: (r[0] || 'سجل جديد') + (r[1] ? ' (' + r[1] + ')' : ''),
+            detail: [r[2], r[3]].filter(Boolean).join(' - ') || 'مستورد من Excel/CSV',
+            wa: 'بيانات مسجلة: ' + r.join(' | ')
+          });
+        });
+        runAdminQuickSearch();
+
+        feedback.innerHTML = `<span style="color:#16a34a;"><i class="fas fa-check-circle"></i> تم استيراد وإضافة <strong>${dataRows.length}</strong> سجل بنجاح إلى (${target === 'members' ? 'جدول الأعضاء' : 'جدول جهات الخصومات'})!</span>`;
+        document.getElementById('importedTableWrap').innerHTML = `
+          <table class="results-table" style="width:100%;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #cbd5e1;font-size:.84rem;">
+            <thead style="background:#1E5F8A;color:#fff;"><tr>${headers.map(h => `<th style="padding:8px 12px;text-align:right;">${h}</th>`).join('')}</tr></thead>
+            <tbody>${dataRows.map(r => `<tr>${headers.map((_, idx) => `<td style="padding:8px 12px;border-top:1px solid #e2e8f0;">${r[idx] || '-'}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        `;
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('rolePermDesc').textContent = ROLE_PERMS.superadmin;
+      document.getElementById('reportPrintDate').textContent = new Date().toLocaleDateString('ar-EG');
+      runAdminQuickSearch();
+      initCharts();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="منصة التطوع والمبادرات المجتمعية والهندسية - نقابة المهندسين بالبحيرة" />
+  <title>التطوع والمبادرات - نقابة المهندسين بالبحيرة</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header" id="mainHeader">
+    <div class="header-top-bar">
+      <div class="container">
+        <div class="top-bar-content">
+          <span class="top-bar-date" id="currentDate"></span>
+          <span class="top-bar-sep">|</span>
+          <span class="top-bar-welcome">التطوع وخدمة المجتمع - نقابة المهندسين بالبحيرة</span>
+          <div class="top-bar-social">
+            <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container">
+        <div class="header-grid">
+          <div class="header-logo">
+            <div class="logo-icon">
+              <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+            </div>
+            <div class="logo-text">
+              <span class="logo-title">نقابة المهندسين بالبحيرة</span>
+              <span class="logo-subtitle">منصة التطوع والمبادرات</span>
+            </div>
+          </div>
+
+          <nav class="main-nav" id="mainNav">
+            <ul class="nav-list">
+              <li><a href="../index.html">الرئيسية</a></li>
+              <li><a href="committees.html">اللجان</a></li>
+              <li><a href="family.html">الخدمات الأسرية</a></li>
+              <li><a href="volunteer.html" class="active">التطوع</a></li>
+              <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+          </nav>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="القائمة">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner">
+    <div class="container">
+      <h1><i class="fas fa-hands-helping"></i> التطوع والمبادرات المجتمعية</h1>
+      <p>ساهم بخبرتك الهندسية ووقتك في تنمية محافظة البحيرة ومساعدة شباب المهندسين والمجتمع المحلي</p>
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <i class="fas fa-chevron-left"></i>
+        <span>التطوع</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <section class="page-content">
+    <div class="container">
+
+      <!-- Active Initiatives -->
+      <div class="section-header" style="margin-bottom:28px;">
+        <div>
+          <h2 class="section-title">المبادرات التطوعية الجارية<span></span></h2>
+          <p class="section-sub">اختر المبادرة المناسبة لتخصصك وسجل كمتطوع</p>
+        </div>
+      </div>
+
+      <div class="services-grid" style="margin-bottom:48px;">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <h3>مبادرة "مهندس يعلّم مهندساً"</h3>
+          <p>تقديم محاضرات وورش عمل مجانية لحديثي التخرج وطلاب كليات الهندسة في مهارات السوق.</p>
+          <span class="badge badge-blue" style="margin-bottom:10px;display:inline-block;">45 متطوعاً حالياً</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-home"></i></div>
+          <h3>قوافل الدعم الهندسي للقرى</h3>
+          <p>تقديم استشارات مجانية لفحص السلامة الإنشائية وتطوير المرافق بالقرى الأكثر احتياجاً.</p>
+          <span class="badge badge-orange" style="margin-bottom:10px;display:inline-block;">16 مركز بالبحيرة</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-leaf"></i></div>
+          <h3>البحيرة الخضراء والاستدامة</h3>
+          <p>مبادرات التوعية بالعمارة الخضراء والطاقة المتجددة وتقليل الانبعاثات في المنشآت.</p>
+          <span class="badge badge-blue" style="margin-bottom:10px;display:inline-block;">مفتوح للتسجيل</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+          <h3>فريق التحول الرقمي التطوعي</h3>
+          <p>تطوير الأدوات الرقمية للنقابة ودعم الأعضاء في استخدام الخدمات الإلكترونية.</p>
+          <span class="badge badge-orange" style="margin-bottom:10px;display:inline-block;">مفتوح للتسجيل</span>
+        </div>
+      </div>
+
+      <!-- Volunteer Registration Form -->
+      <div class="contact-form-card" style="max-width:760px;margin:0 auto;">
+        <h2 style="color:var(--blue-dark);margin-bottom:8px;"><i class="fas fa-user-plus"></i> استمارة التسجيل كمتطوع</h2>
+        <p style="color:var(--text-light);font-size:.9rem;margin-bottom:24px;">يحصل المتطوعون على شهادات تقدير معتمدة وأولوية في الدورات والفعاليات النقابية.</p>
+
+        <form onsubmit="submitVolunteer(event)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+            <div class="form-group">
+              <label>الاسم بالكامل</label>
+              <input type="text" class="form-control" required placeholder="م. ..." />
+            </div>
+            <div class="form-group">
+              <label>التخصص الهندسي</label>
+              <select class="form-control" required>
+                <option value="مدني">هندسة مدنية</option>
+                <option value="معماري">هندسة معمارية</option>
+                <option value="كهرباء">هندسة كهربائية</option>
+                <option value="ميكانيكا">هندسة ميكانيكية</option>
+                <option value="حاسبات">حاسبات ونظم</option>
+                <option value="أخرى">تخصص آخر</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>المركز / المدينة</label>
+              <input type="text" class="form-control" required placeholder="مثال: دمنهور" />
+            </div>
+            <div class="form-group">
+              <label>رقم الهاتف</label>
+              <input type="tel" class="form-control" required placeholder="01xxxxxxxxx" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>المبادرة التي ترغب في الانضمام إليها</label>
+            <select class="form-control" required>
+              <option value="مهندس يعلم مهندساً">مبادرة "مهندس يعلّم مهندساً"</option>
+              <option value="قوافل الدعم الهندسي">قوافل الدعم الهندسي للقرى</option>
+              <option value="البحيرة الخضراء">البحيرة الخضراء والاستدامة</option>
+              <option value="فريق التحول الرقمي">فريق التحول الرقمي التطوعي</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-orange"><i class="fas fa-heart"></i> تأكيد التسجيل في التطوع</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-about">
+            <div class="footer-logo">
+              <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+              <span>نقابة المهندسين بالبحيرة</span>
+            </div>
+            <p>المنظومة الرقمية المتكاملة لنقابة المهندسين المصرية - فرع البحيرة.</p>
+          </div>
+          <div class="footer-col">
+            <h4>روابط سريعة</h4>
+            <ul>
+              <li><a href="../index.html">الرئيسية</a></li>
+              <li><a href="committees.html">اللجان</a></li>
+              <li><a href="family.html">الخدمات الأسرية</a></li>
+              <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-content">
+          <p>© 2026 نقابة المهندسين بالبحيرة - جميع الحقوق محفوظة</p>
+          <p>تصميم وتطوير: وحدة التحول الرقمي - نقابة المهندسين بالبحيرة</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    function submitVolunteer(e) {
+      e.preventDefault();
+      alert('شكراً لمبادرتك! تم تسجيلك في قائمة متطوعي نقابة المهندسين بالبحيرة.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="منصة المناقصات B2B والمشاريع الهندسية - نقابة المهندسين بالبحيرة" />
+  <title>المناقصات B2B - نقابة المهندسين بالبحيرة</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header" id="mainHeader">
+    <div class="header-top-bar">
+      <div class="container">
+        <div class="top-bar-content">
+          <span class="top-bar-date" id="currentDate"></span>
+          <span class="top-bar-sep">|</span>
+          <span class="top-bar-welcome">منصة المناقصات B2B - نقابة المهندسين بالبحيرة</span>
+          <div class="top-bar-social">
+            <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container">
+        <div class="header-grid">
+          <div class="header-logo">
+            <div class="logo-icon">
+              <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+            </div>
+            <div class="logo-text">
+              <span class="logo-title">نقابة المهندسين بالبحيرة</span>
+              <span class="logo-subtitle">منصة المناقصات والأعمال B2B</span>
+            </div>
+          </div>
+
+          <nav class="main-nav" id="mainNav">
+            <ul class="nav-list">
+              <li><a href="../index.html">الرئيسية</a></li>
+              <li><a href="employment.html">التوظيف وريادة الأعمال</a></li>
+              <li><a href="tenders.html" class="active">المناقصات B2B</a></li>
+              <li><a href="contractors-portal.html">بوابة المتعاقدين</a></li>
+              <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-controls">
+            <div class="header-search">
+              <input type="text" id="tenderSearch" placeholder="ابحث في المناقصات..." class="search-input" oninput="renderTenders()" />
+              <button class="search-btn" onclick="renderTenders()"><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="القائمة">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner">
+    <div class="container">
+      <h1><i class="fas fa-handshake"></i> منصة المناقصات B2B والمشاريع الهندسية</h1>
+      <p>ربط أصحاب المشاريع والشركات بالمكاتب الهندسية والمقاولين المعتمدين في محافظة البحيرة</p>
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <i class="fas fa-chevron-left"></i>
+        <span>المناقصات B2B</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <section class="page-content">
+    <div class="container">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:28px;">
+        <div class="discount-filter-tabs" style="margin-bottom:0;">
+          <button class="filter-tab active" onclick="setTenderType('all', this)">جميع المناقصات</button>
+          <button class="filter-tab" onclick="setTenderType('civil', this)">مقاولات وإنشاءات</button>
+          <button class="filter-tab" onclick="setTenderType('consulting', this)">استشارات وتصميم</button>
+          <button class="filter-tab" onclick="setTenderType('mep', this)">كهروميكانيك</button>
+        </div>
+        <button class="btn btn-orange" onclick="document.getElementById('newTenderModal').style.display='flex'">
+          <i class="fas fa-plus-circle"></i> طرح مناقصة جديدة
+        </button>
+      </div>
+
+      <!-- Tenders List -->
+      <div id="tendersList"></div>
+
+    </div>
+  </section>
+
+  <!-- Submit Tender Modal -->
+  <div id="newTenderModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;align-items:center;justify-content:center;padding:20px;">
+    <div class="card" style="max-width:540px;width:100%;padding:32px;position:relative;">
+      <button onclick="document.getElementById('newTenderModal').style.display='none'" style="position:absolute;top:16px;left:16px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#718096;">&times;</button>
+      <h3 style="color:var(--blue-dark);margin-bottom:18px;"><i class="fas fa-file-contract"></i> طرح مناقصة أو مشروع جديد</h3>
+      <form onsubmit="submitTender(event)">
+        <div class="form-group">
+          <label>عنوان المشروع / المناقصة</label>
+          <input type="text" class="form-control" required placeholder="مثال: أعمال تشطيبات مبنى إداري بدمنهور" />
+        </div>
+        <div class="form-group">
+          <label>التخصص المطلوب</label>
+          <select class="form-control" required>
+            <option value="مقاولات وإنشاءات">مقاولات وإنشاءات</option>
+            <option value="استشارات وتصميم">استشارات وتصميم</option>
+            <option value="كهروميكانيك">كهروميكانيك</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الميزانية التقديرية</label>
+          <input type="text" class="form-control" required placeholder="مثال: 1,500,000 جنيه مصري" />
+        </div>
+        <div class="form-group">
+          <label>تفاصيل النطاق الزمني والمواصفات</label>
+          <textarea class="form-control" rows="3" required placeholder="اكتب وصفاً مختصراً للمشروع..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;"><i class="fas fa-check"></i> إرسال للمراجعة والنشر</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-about">
+            <div class="footer-logo">
+              <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+              <span>نقابة المهندسين بالبحيرة</span>
+            </div>
+            <p>المنظومة الرقمية المتكاملة لنقابة المهندسين المصرية - فرع البحيرة.</p>
+          </div>
+          <div class="footer-col">
+            <h4>الخدمات الرئيسية</h4>
+            <ul>
+              <li><a href="digital-card.html">البطاقة الرقمية</a></li>
+              <li><a href="discounts.html">منظومة الخصومات</a></li>
+              <li><a href="employment.html">التوظيف وريادة الأعمال</a></li>
+              <li><a href="tenders.html">المناقصات B2B</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>روابط مهمة</h4>
+            <ul>
+              <li><a href="contractors-portal.html">بوابة المتعاقدين</a></li>
+              <li><a href="about.html">عن النقابة</a></li>
+              <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-content">
+          <p>© 2026 نقابة المهندسين بالبحيرة - جميع الحقوق محفوظة</p>
+          <p>تصميم وتطوير: وحدة التحول الرقمي - نقابة المهندسين بالبحيرة</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const TENDERS = [
+      {
+        id: "TND-2024-101",
+        title: "تطوير ورفع كفاءة مبنى الخدمات الهندسية بدمنهور",
+        type: "civil",
+        typeLabel: "مقاولات وإنشاءات",
+        budget: "2,400,000 ج.م",
+        location: "دمنهور - البحيرة",
+        deadline: "25 ديسمبر 2024",
+        entity: "نقابة المهندسين بالبحيرة",
+        desc: "مناقصة عامة لأعمال الترميم والواجهات والتجهيزات الداخلية لمبنى الخدمات النقابية."
+      },
+      {
+        id: "TND-2024-102",
+        title: "التصميم المعماري والإنشائي لمجمع عيادات ومراكز تدريب",
+        type: "consulting",
+        typeLabel: "استشارات وتصميم",
+        budget: "450,000 ج.م",
+        location: "كفر الدوار - البحيرة",
+        deadline: "30 ديسمبر 2024",
+        entity: "شركة الدلتا للاستثمار الطبي",
+        desc: "مطلوب مكتب استشاري هندسي معتمد لإعداد الرسومات التنفيذية وجداول الكميات والمواصفات."
+      },
+      {
+        id: "TND-2024-103",
+        title: "توريد وتركيب منظومة طاقة شمسية بقدرة 120 كيلووات",
+        type: "mep",
+        typeLabel: "كهروميكانيك",
+        budget: "1,850,000 ج.م",
+        location: "النوبارية - البحيرة",
+        deadline: "5 يناير 2025",
+        entity: "شركة الوادي الأخضر الزراعية",
+        desc: "تصميم وتوريد وتشغيل محطة طاقة شمسية متصلة بالشبكة مع ضمان 5 سنوات."
+      },
+      {
+        id: "TND-2024-104",
+        title: "أعمال شبكات حريق وتكييف مركزي لمستشفى تخصصي",
+        type: "mep",
+        typeLabel: "كهروميكانيك",
+        budget: "3,100,000 ج.م",
+        location: "إيتاي البارود - البحيرة",
+        deadline: "12 يناير 2025",
+        entity: "مجموعة الشفاء الطبية",
+        desc: "تنفيذ شبكات مكافحة الحريق المعتمدة من الحماية المدنية وأنظمة التكييف VRF."
+      }
+    ];
+
+    let activeTenderType = 'all';
+
+    function setTenderType(type, btn) {
+      activeTenderType = type;
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTenders();
+    }
+
+    function renderTenders() {
+      const q = (document.getElementById('tenderSearch').value || '').trim().toLowerCase();
+      const filtered = TENDERS.filter(t => {
+        const matchType = activeTenderType === 'all' || t.type === activeTenderType;
+        const matchQ = !q || t.title.toLowerCase().includes(q) || t.entity.toLowerCase().includes(q) || t.location.toLowerCase().includes(q);
+        return matchType && matchQ;
+      });
+
+      const container = document.getElementById('tendersList');
+      if (!filtered.length) {
+        container.innerHTML = '<div class="card" style="text-align:center;padding:40px;">لا توجد مناقصات مطابقة للبحث حالياً.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(t => `
+        <div class="tender-card">
+          <div class="tender-header">
+            <div>
+              <span class="badge badge-blue" style="margin-bottom:8px;display:inline-block;">${t.id} | ${t.typeLabel}</span>
+              <h3 class="tender-title">${t.title}</h3>
+            </div>
+            <div class="tender-budget">${t.budget}</div>
+          </div>
+          <p style="font-size:.9rem;color:var(--text-mid);margin-bottom:14px;">${t.desc}</p>
+          <div class="tender-meta">
+            <span><i class="fas fa-building"></i> ${t.entity}</span>
+            <span><i class="fas fa-map-marker-alt"></i> ${t.location}</span>
+            <span><i class="fas fa-calendar-times"></i> آخر موعد للتقديم: ${t.deadline}</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="contractors-portal.html" class="btn btn-primary"><i class="fas fa-file-signature"></i> تقديم عرض فني ومالي</a>
+            <button class="btn" style="background:#edf2f7;color:#1E5F8A;" onclick="alert('تم تحميل كراسة الشروط المبدئية لـ ${t.id}')"><i class="fas fa-download"></i> كراسة الشروط</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitTender(e) {
+      e.preventDefault();
+      alert('تم استلام طلب طرح المناقصة بنجاح! ستتم مراجعته من اللجنة الهندسية خلال 24 ساعة.');
+      document.getElementById('newTenderModal').style.display = 'none';
+      e.target.reset();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderTenders);
+  </script>
+</body>
+</html>

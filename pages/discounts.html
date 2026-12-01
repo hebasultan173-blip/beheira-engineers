@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="منظومة الخصومات الطبية والتجارية لأعضاء نقابة المهندسين بالبحيرة وأسرهم" />
+  <title>منظومة الخصومات - نقابة المهندسين بالبحيرة</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header" id="mainHeader">
+    <div class="header-top-bar">
+      <div class="container">
+        <div class="top-bar-content">
+          <span class="top-bar-date" id="currentDate"></span>
+          <span class="top-bar-sep">|</span>
+          <span class="top-bar-welcome">منظومة الخصومات الطبية والتجارية - نقابة المهندسين بالبحيرة</span>
+          <div class="top-bar-social">
+            <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container">
+        <div class="header-grid">
+          <div class="header-logo">
+            <div class="logo-icon">
+              <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+            </div>
+            <div class="logo-text">
+              <span class="logo-title">نقابة المهندسين بالبحيرة</span>
+              <span class="logo-subtitle">منظومة الخصومات والمزايا</span>
+            </div>
+          </div>
+
+          <nav class="main-nav" id="mainNav">
+            <ul class="nav-list">
+              <li><a href="../index.html">الرئيسية</a></li>
+              <li><a href="digital-card.html">البطاقة الرقمية</a></li>
+              <li><a href="discounts.html" class="active">الخصومات</a></li>
+              <li><a href="family.html">الخدمات الأسرية</a></li>
+              <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-controls">
+            <div class="header-search">
+              <input type="text" id="discountSearchInput" placeholder="ابحث عن مستشفى، مطعم، متجر..." class="search-input" oninput="filterDiscounts()" />
+              <button class="search-btn" onclick="filterDiscounts()"><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="القائمة">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner">
+    <div class="container">
+      <h1><i class="fas fa-tags"></i> منظومة الخصومات الطبية والتجارية</h1>
+      <p>أكثر من 200 جهة متعاقدة في محافظة البحيرة والمحافظات المجاورة لخدمة المهندسين وأسرهم</p>
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <i class="fas fa-chevron-left"></i>
+        <span>منظومة الخصومات</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <section class="page-content">
+    <div class="container">
+
+      <!-- Quick Stats -->
+      <div class="services-grid" style="margin-bottom:36px;">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-hospital"></i></div>
+          <h3>+120 جهة طبية</h3>
+          <p>مستشفيات ومراكز أشعة ومعامل تحاليل وصيدليات بخصومات تصل إلى 40%</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shopping-bag"></i></div>
+          <h3>+55 متجر تجاري</h3>
+          <p>أثاث ومفروشات وإلكترونيات ومستلزمات هندسية ومنزلية</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-utensils"></i></div>
+          <h3>+30 مطعم ونادي</h3>
+          <p>مطاعم وكافيهات ونوادي رياضية وترفيهية في دمنهور وكفر الدوار</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-qrcode"></i></div>
+          <h3>تفعيل فوري بالبطاقة</h3>
+          <p>امسح كود QR بالبطاقة الرقمية للاستفادة المباشرة من الخصم</p>
+        </div>
+      </div>
+
+      <!-- Filter Tabs & District Select -->
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+        <div class="discount-filter-tabs" style="margin-bottom:0;">
+          <button class="filter-tab active" data-cat="all" onclick="setCategory('all', this)">الكل</button>
+          <button class="filter-tab" data-cat="medical" onclick="setCategory('medical', this)"><i class="fas fa-heartbeat"></i> طبي وصحي</button>
+          <button class="filter-tab" data-cat="commercial" onclick="setCategory('commercial', this)"><i class="fas fa-store"></i> تجاري</button>
+          <button class="filter-tab" data-cat="education" onclick="setCategory('education', this)"><i class="fas fa-graduation-cap"></i> تعليمي وتدريبي</button>
+          <button class="filter-tab" data-cat="tourism" onclick="setCategory('tourism', this)"><i class="fas fa-umbrella-beach"></i> مطاعم وسياحة</button>
+        </div>
+
+        <select id="districtFilter" class="form-control" style="max-width:220px;" onchange="filterDiscounts()">
+          <option value="all">جميع المراكز بالبحيرة</option>
+          <option value="دمنهور">دمنهور</option>
+          <option value="كفر الدوار">كفر الدوار</option>
+          <option value="إيتاي البارود">إيتاي البارود</option>
+          <option value="كوم حمادة">كوم حمادة</option>
+          <option value="رشيد">رشيد</option>
+        </select>
+      </div>
+
+      <!-- Discounts Grid -->
+      <div id="discountsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px;">
+      </div>
+
+      <!-- Partner CTA -->
+      <div class="card" style="margin-top:44px;padding:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(135deg,#1E5F8A,#3B82B6);color:#fff;">
+        <div>
+          <h3 style="font-size:1.3rem;margin-bottom:6px;"><i class="fas fa-handshake"></i> هل تمتلك منشأة طبية أو تجارية؟</h3>
+          <p style="opacity:.9;font-size:.92rem;">انضم لشبكة شركاء نقابة المهندسين بالبحيرة وقدّم عروضك لأكثر من 15,000 مهندس وأسرهم.</p>
+        </div>
+        <a href="contact.html" class="btn btn-orange"><i class="fas fa-paper-plane"></i> طلب تعاقد جديد</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-about">
+            <div class="footer-logo">
+              <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+              <span>نقابة المهندسين بالبحيرة</span>
+            </div>
+            <p>المنظومة الرقمية المتكاملة لنقابة المهندسين المصرية - فرع البحيرة. بيت المهندس.. وعطاء مستمر.</p>
+          </div>
+          <div class="footer-col">
+            <h4>الخدمات الرئيسية</h4>
+            <ul>
+              <li><a href="digital-card.html">البطاقة الرقمية والأسرة</a></li>
+              <li><a href="discounts.html">منظومة الخصومات</a></li>
+              <li><a href="employment.html">التوظيف وريادة الأعمال</a></li>
+              <li><a href="tenders.html">المناقصات B2B</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>روابط مهمة</h4>
+            <ul>
+              <li><a href="about.html">عن النقابة</a></li>
+              <li><a href="qr-verify.html">التحقق بـ QR</a></li>
+              <li><a href="inquiry.html">الاستعلام الفوري</a></li>
+              <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-content">
+          <p>© 2026 نقابة المهندسين بالبحيرة - جميع الحقوق محفوظة</p>
+          <p>تصميم وتطوير: وحدة التحول الرقمي - نقابة المهندسين بالبحيرة</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const DISCOUNTS = [
+      { name: "مستشفى دمنهور التخصصي", cat: "medical", catLabel: "طبي وصحي", pct: "30%", district: "دمنهور", desc: "خصم على الكشوفات والعمليات الجراحية والطوارئ لأعضاء النقابة والأسرة.", phone: "045-3312400" },
+      { name: "معامل المختبر للتحاليل الطبية", cat: "medical", catLabel: "طبي وصحي", pct: "35%", district: "دمنهور", desc: "خصم شامل على جميع التحاليل الطبية وفحوصات ما قبل السفر.", phone: "19014" },
+      { name: "مركز النيل للأشعة التشخيصية", cat: "medical", catLabel: "طبي وصحي", pct: "25%", district: "كفر الدوار", desc: "أشعة مقطعية ورنين مغناطيسي وسونار بأحدث الأجهزة.", phone: "045-2219800" },
+      { name: "صيدليات العزبي - فرع البحيرة", cat: "medical", catLabel: "طبي وصحي", pct: "12%", district: "دمنهور", desc: "خصم على الأدوية المحلية والمستوردة ومستحضرات التجميل.", phone: "19600" },
+      { name: "مجموعة المهندس للأدوات الصحية والسيراميك", cat: "commercial", catLabel: "تجاري", pct: "20%", district: "إيتاي البارود", desc: "توريدات هندسية وتشطيبات بأسعار خاصة للمهندسين والمقاولين.", phone: "0100-4521890" },
+      { name: "معارض الأثاث الحديث - دمنهور", cat: "commercial", catLabel: "تجاري", pct: "18%", district: "دمنهور", desc: "أثاث منزلي ومكتبي مع إمكانية التقسيط بدون فوائد لأعضاء النقابة.", phone: "045-3348712" },
+      { name: "أكاديمية الدلتا للتدريب الهندسي", cat: "education", catLabel: "تعليمي وتدريبي", pct: "40%", district: "دمنهور", desc: "دورات AutoCAD وRevit وBIM وإدارة المشروعات PMP.", phone: "0109-8823411" },
+      { name: "مدارس النور الخاصة للغات", cat: "education", catLabel: "تعليمي وتدريبي", pct: "15%", district: "كوم حمادة", desc: "خصم على المصروفات الدراسية لأبناء المهندسين بجميع المراحل.", phone: "045-3681200" },
+      { name: "قرية ونادي النخيل السياحي", cat: "tourism", catLabel: "مطاعم وسياحة", pct: "25%", district: "رشيد", desc: "تخفيضات على الإقامة اليومية والرحلات النيلية والوجبات العائلية.", phone: "045-2923100" },
+      { name: "مطعم ومشويات البحر المتوسط", cat: "tourism", catLabel: "مطاعم وسياحة", pct: "15%", district: "كفر الدوار", desc: "خصم على الوجبات العائلية والحجوزات الجماعية عند إبراز البطاقة الرقمية.", phone: "0122-7741205" }
+    ];
+
+    let activeCat = 'all';
+
+    function setCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterDiscounts();
+    }
+
+    function filterDiscounts() {
+      const q = (document.getElementById('discountSearchInput').value || '').trim().toLowerCase();
+      const dist = document.getElementById('districtFilter').value;
+      const filtered = DISCOUNTS.filter(item => {
+        const matchCat = activeCat === 'all' || item.cat === activeCat;
+        const matchDist = dist === 'all' || item.district === dist;
+        const matchQ = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.district.toLowerCase().includes(q);
+        return matchCat && matchDist && matchQ;
+      });
+
+      const grid = document.getElementById('discountsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;padding:40px;"><i class="fas fa-search" style="font-size:2rem;color:#718096;margin-bottom:10px;"></i><p>لا توجد جهات مطابقة لبحثك حالياً.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="discount-card">
+          <div class="discount-pct">${item.pct}</div>
+          <div class="discount-info">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <div class="discount-tags">
+              <span class="badge badge-blue"><i class="fas fa-tag"></i> ${item.catLabel}</span>
+              <span class="badge badge-orange"><i class="fas fa-map-marker-alt"></i> ${item.district}</span>
+              <span class="badge" style="background:#edf2f7;color:#2d3748;"><i class="fas fa-phone"></i> ${item.phone}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', filterDiscounts);
+  </script>
+</body>
+</html>

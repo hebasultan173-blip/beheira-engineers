@@ -1,0 +1,613 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="بوابة المتعاقدين والمقاولين والمكاتب الهندسية - نقابة المهندسين بالبحيرة" />
+  <title>بوابة المتعاقدين - نقابة المهندسين بالبحيرة</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <style>
+    .wizard-stepper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .wizard-step-tab {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+    .wizard-step-tab.active {
+      border-color: var(--blue-dark);
+      background: #f0f7ff;
+      box-shadow: var(--shadow-sm);
+    }
+    .wizard-step-tab.completed {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .wizard-step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--border);
+      color: var(--text-dark);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+      font-size: .9rem;
+    }
+    .wizard-step-tab.active .wizard-step-num { background: var(--blue-dark); color: #fff; }
+    .wizard-step-tab.completed .wizard-step-num { background: #16a34a; color: #fff; }
+    .wizard-step-title { display: block; font-size: .82rem; font-weight: 700; color: var(--text-dark); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .status-draft { background: #e2e8f0; color: #334155; }
+    .status-review { background: #fef3c7; color: #92400e; }
+    .status-live { background: #dcfce7; color: #166534; }
+    .wizard-panel { display: none; }
+    .wizard-panel.active { display: block; }
+    .contract-paper {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 32px;
+      line-height: 1.9;
+      font-size: .94rem;
+      color: #1e293b;
+      margin-bottom: 20px;
+    }
+    .discount-matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: .88rem;
+    }
+    .discount-matrix-table th, .discount-matrix-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: right;
+    }
+    .discount-matrix-table thead { background: var(--blue-dark); color: #fff; }
+    @media (max-width: 900px) {
+      .wizard-stepper { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      .main-header, .page-banner, .wizard-stepper, .no-print, .main-footer, .mobile-bottom-nav { display: none !important; }
+      .contract-paper { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header" id="mainHeader">
+    <div class="header-top-bar">
+      <div class="container">
+        <div class="top-bar-content">
+          <span class="top-bar-date" id="currentDate"></span>
+          <span class="top-bar-sep">|</span>
+          <span class="top-bar-welcome">بوابة المتعاقدين والمكاتب الهندسية - نقابة المهندسين بالبحيرة</span>
+          <div class="top-bar-social">
+            <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container">
+        <div class="header-grid">
+          <div class="header-logo">
+            <div class="logo-icon">
+              <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" class="syndicate-logo-img" />
+            </div>
+            <div class="logo-text">
+              <span class="logo-title">نقابة المهندسين بالبحيرة</span>
+              <span class="logo-subtitle">بوابة المتعاقدين والموردين</span>
+            </div>
+          </div>
+
+          <nav class="main-nav" id="mainNav">
+            <ul class="nav-list">
+              <li><a href="../index.html">الرئيسية</a></li>
+              <li><a href="tenders.html">المناقصات B2B</a></li>
+              <li><a href="contractors-portal.html" class="active">بوابة المتعاقدين</a></li>
+              <li><a href="discounts.html">الخصومات</a></li>
+              <li><a href="inquiry.html">الاستعلام الفوري</a></li>
+              <li><a href="admin.html">لوحة الإدارة</a></li>
+            </ul>
+          </nav>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="القائمة">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner">
+    <div class="container">
+      <h1><i class="fas fa-hard-hat"></i> بوابة المتعاقدين والشركاء (5 خطوات للاعتماد)</h1>
+      <p>دورة التسجيل والتعاقد الإلكتروني الكاملة من إدخال البيانات وحتى الاعتماد والنشر المباشر</p>
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <i class="fas fa-chevron-left"></i>
+        <span>بوابة المتعاقدين</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <section class="page-content">
+    <div class="container">
+
+      <!-- Status Bar -->
+      <div class="card no-print" style="padding:18px 24px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <strong style="color:var(--blue-dark);font-size:1rem;">حالة ملف التعاقد الحالي:</strong>
+          <span id="workflowStatusBadge" class="status-pill status-draft" style="margin-right:8px;">
+            <i class="fas fa-pen"></i> مسودة (Draft)
+          </span>
+        </div>
+        <div style="font-size:.86rem;color:var(--text-light);">
+          رقم الطلب: <strong id="requestIdDisplay" style="color:var(--blue-dark);">CON-2026-408</strong>
+        </div>
+      </div>
+
+      <!-- 5-Step Stepper -->
+      <div class="wizard-stepper no-print" id="wizardStepper">
+        <div class="wizard-step-tab active" data-step="1" onclick="goToStep(1)">
+          <span class="wizard-step-num">1</span>
+          <span class="wizard-step-title">بيانات المنشأة والفروع</span>
+        </div>
+        <div class="wizard-step-tab" data-step="2" onclick="goToStep(2)">
+          <span class="wizard-step-num">2</span>
+          <span class="wizard-step-title">مصفوفة الخصومات</span>
+        </div>
+        <div class="wizard-step-tab" data-step="3" onclick="goToStep(3)">
+          <span class="wizard-step-num">3</span>
+          <span class="wizard-step-title">معاينة وتحميل العقد</span>
+        </div>
+        <div class="wizard-step-tab" data-step="4" onclick="goToStep(4)">
+          <span class="wizard-step-num">4</span>
+          <span class="wizard-step-title">رفع العقد المختوم</span>
+        </div>
+        <div class="wizard-step-tab" data-step="5" onclick="goToStep(5)">
+          <span class="wizard-step-num">5</span>
+          <span class="wizard-step-title">اعتماد مسؤول التعاقدات</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: Company Info & Branches [Draft] -->
+      <div class="wizard-panel active" id="stepPanel1">
+        <div class="contact-form-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+            <h2 style="color:var(--blue-dark);font-size:1.25rem;"><i class="fas fa-building"></i> الخطوة 1: بيانات المنشأة والسجل التجاري والفروع</h2>
+            <span class="status-pill status-draft">مسودة Draft</span>
+          </div>
+
+          <form onsubmit="saveStep1(event)">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+              <div class="form-group">
+                <label>اسم المنشأة / المستشفى / الشركة *</label>
+                <input type="text" id="compName" class="form-control" required value="مركز النيل التخصصي للأشعة والتحاليل" />
+              </div>
+              <div class="form-group">
+                <label>التصنيف / النشاط *</label>
+                <select id="compCategory" class="form-control" required>
+                  <option value="طبي وصحي">طبي وصحي</option>
+                  <option value="تجاري وتوريدات">تجاري وتوريدات</option>
+                  <option value="تعليمي وتدريبي">تعليمي وتدريبي</option>
+                  <option value="مطاعم وسياحة">مطاعم وسياحة</option>
+                  <option value="مقاولات واستشارات">مقاولات واستشارات</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>رقم السجل التجاري *</label>
+                <input type="text" id="compReg" class="form-control" required value="CR-BH-98421" />
+              </div>
+              <div class="form-group">
+                <label>رقم البطاقة الضريبية *</label>
+                <input type="text" id="compTax" class="form-control" required value="412-889-103" />
+              </div>
+              <div class="form-group">
+                <label>اسم الممثل القانوني / المفوض *</label>
+                <input type="text" id="compRep" class="form-control" required value="د. طارق محمود السيد" />
+              </div>
+              <div class="form-group">
+                <label>رقم الهاتف (واتساب للتعاقد) *</label>
+                <input type="tel" id="compPhone" class="form-control" required value="01001234567" />
+              </div>
+            </div>
+
+            <div style="margin-top:20px;padding:18px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <strong style="color:var(--blue-dark);"><i class="fas fa-code-branch"></i> الفروع المشمولة بالتعاقد</strong>
+                <button type="button" class="btn" style="background:#e2e8f0;color:#1e293b;padding:6px 14px;font-size:.82rem;" onclick="addBranchRow()">
+                  <i class="fas fa-plus"></i> إضافة فرع
+                </button>
+              </div>
+              <div id="branchesContainer" style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:center;">
+                  <input type="text" class="form-control branch-city" value="دمنهور" placeholder="المركز / المدينة" required />
+                  <input type="text" class="form-control branch-addr" value="شارع عبد السلام الشاذلي - برج الأطباء" placeholder="العنوان التفصيلي" required />
+                  <button type="button" class="btn" style="background:#fee2e2;color:#b91c1c;padding:8px 12px;" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:center;">
+                  <input type="text" class="form-control branch-city" value="كفر الدوار" placeholder="المركز / المدينة" required />
+                  <input type="text" class="form-control branch-addr" value="شارع المحكمة - الدور الثاني" placeholder="العنوان التفصيلي" required />
+                  <button type="button" class="btn" style="background:#fee2e2;color:#b91c1c;padding:8px 12px;" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:24px;display:flex;justify-content:flex-end;gap:12px;">
+              <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ المسودة والانتقال لمصفوفة الخصومات</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- STEP 2: Discount Matrix -->
+      <div class="wizard-panel" id="stepPanel2">
+        <div class="contact-form-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+            <h2 style="color:var(--blue-dark);font-size:1.25rem;"><i class="fas fa-percent"></i> الخطوة 2: مصفوفة الخصومات ونسب الخصم</h2>
+            <button type="button" class="btn btn-orange" onclick="addDiscountRow()"><i class="fas fa-plus"></i> إضافة بند خصم</button>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="discount-matrix-table">
+              <thead>
+                <tr>
+                  <th>الخدمة / البند</th>
+                  <th>نسبة الخصم (%)</th>
+                  <th>الفئة المستفيدة</th>
+                  <th>ملاحظات / شروط</th>
+                  <th>حذف</th>
+                </tr>
+              </thead>
+              <tbody id="discountMatrixBody"></tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn" style="background:#e2e8f0;color:#1e293b;" onclick="goToStep(1)"><i class="fas fa-arrow-right"></i> السابق</button>
+            <button type="button" class="btn btn-primary" onclick="saveStep2()"><i class="fas fa-file-contract"></i> حفظ المصفوفة ومعاينة العقد</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Auto-filled Contract Preview & Print -->
+      <div class="wizard-panel" id="stepPanel3">
+        <div class="contact-form-card">
+          <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+            <h2 style="color:var(--blue-dark);font-size:1.25rem;"><i class="fas fa-file-signature"></i> الخطوة 3: معاينة وتحميل العقد المعبأ تلقائياً</h2>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-orange" onclick="window.print()"><i class="fas fa-print"></i> طباعة / حفظ PDF للختم</button>
+              <button type="button" class="btn" style="background:#e2e8f0;color:#1e293b;" onclick="downloadContractFile()"><i class="fas fa-download"></i> تحميل نسخة العقد</button>
+            </div>
+          </div>
+
+          <div class="contract-paper" id="contractPreviewBox"></div>
+
+          <div class="no-print" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn" style="background:#e2e8f0;color:#1e293b;" onclick="goToStep(2)"><i class="fas fa-arrow-right"></i> تعديل الخصومات</button>
+            <button type="button" class="btn btn-primary" onclick="goToStep(4)"><i class="fas fa-upload"></i> التالي: رفع العقد المختوم</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Upload Stamped Contract [Under Syndicate Review] -->
+      <div class="wizard-panel" id="stepPanel4">
+        <div class="contact-form-card" style="max-width:720px;margin:0 auto;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+            <h2 style="color:var(--blue-dark);font-size:1.25rem;"><i class="fas fa-cloud-upload-alt"></i> الخطوة 4: رفع العقد الموقع والمختوم</h2>
+            <span class="status-pill status-review">قيد المراجعة النقابية</span>
+          </div>
+
+          <p style="color:var(--text-mid);font-size:.92rem;margin-bottom:20px;">بعد طباعة العقد من الخطوة السابقة وتوقيعه وختمه بختم المنشأة، يرجى رفع نسخة ممسوحة ضوئياً (PDF أو صورة واضحة).</p>
+
+          <form onsubmit="submitStep4(event)">
+            <div style="border:2px dashed var(--blue-mid);border-radius:12px;padding:36px 20px;text-align:center;background:#f8fafc;margin-bottom:20px;">
+              <i class="fas fa-file-pdf" style="font-size:2.8rem;color:var(--blue-dark);margin-bottom:12px;"></i>
+              <p style="font-weight:700;margin-bottom:10px;">اختر ملف العقد المختوم</p>
+              <input type="file" id="stampedContractFile" accept=".pdf,.png,.jpg,.jpeg" required onchange="previewUploadedFile(this)" />
+              <div id="uploadedFileInfo" style="margin-top:12px;font-size:.86rem;color:#16a34a;font-weight:700;"></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <button type="button" class="btn" style="background:#e2e8f0;color:#1e293b;" onclick="goToStep(3)"><i class="fas fa-arrow-right"></i> السابق</button>
+              <button type="submit" class="btn btn-orange"><i class="fas fa-paper-plane"></i> إرسال للمراجعة النقابية</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- STEP 5: Contracts Officer Approval [Approved & Live] -->
+      <div class="wizard-panel" id="stepPanel5">
+        <div class="contact-form-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+            <h2 style="color:var(--blue-dark);font-size:1.25rem;"><i class="fas fa-user-check"></i> الخطوة 5: شاشة اعتماد مسؤول التعاقدات</h2>
+            <span id="step5StatusBadge" class="status-pill status-review">بانتظار اعتماد مسؤول التعاقدات</span>
+          </div>
+
+          <div id="officerReviewSummary" style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:24px;"></div>
+
+          <div id="officerActions" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn" style="background:#fee2e2;color:#b91c1c;" onclick="returnToDraft()"><i class="fas fa-undo"></i> إرجاع للمورد لاستيفاء ملاحظات</button>
+            <button type="button" class="btn" style="background:#16a34a;color:#fff;" onclick="approveAndPublish()"><i class="fas fa-check-circle"></i> اعتماد ونشر المورد بالمنظومة (Live)</button>
+          </div>
+
+          <div id="liveSuccessBox" style="display:none;margin-top:24px;padding:24px;background:#f0fdf4;border:2px solid #16a34a;border-radius:12px;text-align:center;">
+            <i class="fas fa-check-circle" style="font-size:3rem;color:#16a34a;margin-bottom:10px;"></i>
+            <h3 style="color:#166534;margin-bottom:8px;">تم اعتماد المنشأة ونشرها بنجاح (Live)!</h3>
+            <p style="color:#15803d;font-size:.92rem;margin-bottom:16px;">أصبحت خصومات المورد ظاهرة الآن لجميع أعضاء نقابة المهندسين بالبحيرة على المنظومة والبطاقة الرقمية.</p>
+            <a href="discounts.html" class="btn btn-primary"><i class="fas fa-tags"></i> معاينة في منظومة الخصومات</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-content">
+          <p>© 2026 نقابة المهندسين بالبحيرة - جميع الحقوق محفوظة</p>
+          <p>تصميم وتطوير: وحدة التحول الرقمي - نقابة المهندسين بالبحيرة</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const state = {
+      step: 1,
+      status: 'draft', // draft | review | live
+      company: {
+        name: 'مركز النيل التخصصي للأشعة والتحاليل',
+        category: 'طبي وصحي',
+        reg: 'CR-BH-98421',
+        tax: '412-889-103',
+        rep: 'د. طارق محمود السيد',
+        phone: '01001234567',
+        branches: [
+          { city: 'دمنهور', addr: 'شارع عبد السلام الشاذلي - برج الأطباء' },
+          { city: 'كفر الدوار', addr: 'شارع المحكمة - الدور الثاني' }
+        ]
+      },
+      discounts: [
+        { item: 'الأشعة المقطعية والرنين المغناطيسي', pct: 25, target: 'المهندس والأسرة', note: 'بإبراز البطاقة الرقمية' },
+        { item: 'تحاليل الفحص الشامل', pct: 35, target: 'المهندس والأسرة والوالدين', note: 'يشمل السحب المنزلي بدمنهور' },
+        { item: 'السونار والموجات الصوتية', pct: 20, target: 'المهندس والأسرة', note: 'حجز مسبق' }
+      ],
+      uploadedFile: ''
+    };
+
+    function updateStatusUI() {
+      const badge = document.getElementById('workflowStatusBadge');
+      const s5 = document.getElementById('step5StatusBadge');
+      if (state.status === 'draft') {
+        badge.className = 'status-pill status-draft';
+        badge.innerHTML = '<i class="fas fa-pen"></i> مسودة (Draft)';
+        if (s5) { s5.className = 'status-pill status-draft'; s5.textContent = 'مسودة - لم يرفع العقد بعد'; }
+      } else if (state.status === 'review') {
+        badge.className = 'status-pill status-review';
+        badge.innerHTML = '<i class="fas fa-clock"></i> قيد المراجعة النقابية';
+        if (s5) { s5.className = 'status-pill status-review'; s5.textContent = 'قيد المراجعة النقابية - بانتظار الاعتماد'; }
+      } else {
+        badge.className = 'status-pill status-live';
+        badge.innerHTML = '<i class="fas fa-check-circle"></i> معتمد ومنشور (Live)';
+        if (s5) { s5.className = 'status-pill status-live'; s5.textContent = 'معتمد ومنشور Live'; }
+      }
+    }
+
+    function goToStep(n) {
+      state.step = n;
+      document.querySelectorAll('.wizard-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('stepPanel' + n).classList.add('active');
+
+      document.querySelectorAll('.wizard-step-tab').forEach(tab => {
+        const s = Number(tab.dataset.step);
+        tab.classList.remove('active', 'completed');
+        if (s === n) tab.classList.add('active');
+        else if (s < n || state.status === 'live') tab.classList.add('completed');
+      });
+
+      if (n === 2) renderDiscountMatrix();
+      if (n === 3) renderContractPreview();
+      if (n === 5) renderOfficerSummary();
+      window.scrollTo({ top: 220, behavior: 'smooth' });
+    }
+
+    function addBranchRow() {
+      const div = document.createElement('div');
+      div.style.cssText = 'display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:center;';
+      div.innerHTML = `
+        <input type="text" class="form-control branch-city" placeholder="المركز / المدينة" required />
+        <input type="text" class="form-control branch-addr" placeholder="العنوان التفصيلي" required />
+        <button type="button" class="btn" style="background:#fee2e2;color:#b91c1c;padding:8px 12px;" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>
+      `;
+      document.getElementById('branchesContainer').appendChild(div);
+    }
+
+    function saveStep1(e) {
+      e.preventDefault();
+      state.company.name = document.getElementById('compName').value.trim();
+      state.company.category = document.getElementById('compCategory').value;
+      state.company.reg = document.getElementById('compReg').value.trim();
+      state.company.tax = document.getElementById('compTax').value.trim();
+      state.company.rep = document.getElementById('compRep').value.trim();
+      state.company.phone = document.getElementById('compPhone').value.trim();
+      const cities = document.querySelectorAll('.branch-city');
+      const addrs = document.querySelectorAll('.branch-addr');
+      state.company.branches = [];
+      cities.forEach((c, i) => {
+        if (c.value.trim()) state.company.branches.push({ city: c.value.trim(), addr: addrs[i].value.trim() });
+      });
+      updateStatusUI();
+      goToStep(2);
+    }
+
+    function renderDiscountMatrix() {
+      const tbody = document.getElementById('discountMatrixBody');
+      tbody.innerHTML = state.discounts.map((d, i) => `
+        <tr>
+          <td><input type="text" class="form-control" value="${d.item}" onchange="state.discounts[${i}].item=this.value" /></td>
+          <td style="width:110px;"><input type="number" min="1" max="100" class="form-control" value="${d.pct}" onchange="state.discounts[${i}].pct=Number(this.value)" /></td>
+          <td>
+            <select class="form-control" onchange="state.discounts[${i}].target=this.value">
+              <option ${d.target==='المهندس فقط'?'selected':''}>المهندس فقط</option>
+              <option ${d.target==='المهندس والأسرة'?'selected':''}>المهندس والأسرة</option>
+              <option ${d.target==='المهندس والأسرة والوالدين'?'selected':''}>المهندس والأسرة والوالدين</option>
+            </select>
+          </td>
+          <td><input type="text" class="form-control" value="${d.note}" onchange="state.discounts[${i}].note=this.value" /></td>
+          <td><button type="button" class="btn" style="background:#fee2e2;color:#b91c1c;padding:6px 10px;" onclick="state.discounts.splice(${i},1);renderDiscountMatrix()"><i class="fas fa-trash"></i></button></td>
+        </tr>
+      `).join('');
+    }
+
+    function addDiscountRow() {
+      state.discounts.push({ item: 'خدمة جديدة', pct: 15, target: 'المهندس والأسرة', note: '' });
+      renderDiscountMatrix();
+    }
+
+    function saveStep2() {
+      if (!state.discounts.length) {
+        alert('يرجى إضافة بند خصم واحد على الأقل.');
+        return;
+      }
+      goToStep(3);
+    }
+
+    function renderContractPreview() {
+      const c = state.company;
+      const branchesHtml = c.branches.map((b, i) => `<li>فرع ${i + 1}: ${b.city} — ${b.addr}</li>`).join('');
+      const rowsHtml = state.discounts.map(d => `<tr><td>${d.item}</td><td><strong>${d.pct}%</strong></td><td>${d.target}</td><td>${d.note || '-'}</td></tr>`).join('');
+      document.getElementById('contractPreviewBox').innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:3px double #1E5F8A;padding-bottom:16px;margin-bottom:20px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <img src="../images/logo.png" alt="شعار نقابة المهندسين المصرية" style="height:68px;width:auto;" />
+            <div>
+              <h3 style="color:#1E5F8A;font-size:1.25rem;font-weight:900;margin:0;">نقابة المهندسين المصرية - النقابة الفرعية بالبحيرة</h3>
+              <p style="font-size:.86rem;color:#475569;margin:4px 0 0;">إدارة التعاقدات والخدمات النقابية — وثيقة عقد اتفاق رسمية</p>
+            </div>
+          </div>
+          <div style="text-align:left;font-size:.82rem;color:#475569;">
+            <div>التاريخ: <strong>${new Date().toLocaleDateString('ar-EG')}</strong></div>
+            <div>رقم الطلب: <strong>CON-2026-408</strong></div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-bottom:18px;">
+          <h4 style="color:#1E5F8A;font-size:1.15rem;text-decoration:underline;">عقد اتفاق وتعاون في منظومة الخصومات النقابية</h4>
+        </div>
+        <p>إنه في يوم <strong>${new Date().toLocaleDateString('ar-EG')}</strong>، تم الاتفاق بين كل من:</p>
+        <p><strong>أولاً:</strong> نقابة المهندسين الفرعية بالبحيرة، ومقرها دمنهور - شارع عبد السلام الشاذلي (الطرف الأول).</p>
+        <p><strong>ثانياً:</strong> <strong>${c.name}</strong> (نشاط: ${c.category})، سجل تجاري رقم: <strong>${c.reg}</strong>، بطاقة ضريبية: <strong>${c.tax}</strong>، ويمثلها قانوناً: <strong>${c.rep}</strong>، هاتف: <strong>${c.phone}</strong> (الطرف الثاني).</p>
+        <p><strong>الفروع المعتمدة:</strong></p>
+        <ul style="margin-right:22px;margin-bottom:14px;">${branchesHtml}</ul>
+        <p><strong>بند الخصومات المتفق عليها لأعضاء النقابة عند إبراز البطاقة الرقمية (QR):</strong></p>
+        <table class="discount-matrix-table">
+          <thead><tr><th>الخدمة / المنتج</th><th>نسبة الخصم</th><th>المستفيدون</th><th>ملاحظات</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px;text-align:center;">
+          <div><strong>توقيع الطرف الأول (النقابة)</strong><br/><span style="color:#94a3b8;">........................................</span></div>
+          <div><strong>توقيع وختم الطرف الثاني (${c.name})</strong><br/><span style="color:#94a3b8;">........................................</span></div>
+        </div>
+      `;
+    }
+
+    function downloadContractFile() {
+      const content = document.getElementById('contractPreviewBox').innerText;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'عقد-نقابة-المهندسين-' + state.company.reg + '.txt';
+      a.click();
+    }
+
+    function previewUploadedFile(input) {
+      const info = document.getElementById('uploadedFileInfo');
+      if (input.files && input.files[0]) {
+        state.uploadedFile = input.files[0].name;
+        info.innerHTML = `<i class="fas fa-check-circle"></i> تم إرفاق الملف: ${input.files[0].name} (${Math.round(input.files[0].size / 1024)} ك.ب)`;
+      }
+    }
+
+    function submitStep4(e) {
+      e.preventDefault();
+      state.status = 'review';
+      updateStatusUI();
+      goToStep(5);
+    }
+
+    function renderOfficerSummary() {
+      const c = state.company;
+      document.getElementById('officerReviewSummary').innerHTML = `
+        <h4 style="color:var(--blue-dark);margin-bottom:10px;"><i class="fas fa-clipboard-check"></i> ملخص ملف الاعتماد للمراجعة</h4>
+        <p><strong>المنشأة:</strong> ${c.name} (${c.category})</p>
+        <p><strong>السجل التجاري:</strong> ${c.reg} | <strong>البطاقة الضريبية:</strong> ${c.tax}</p>
+        <p><strong>عدد الفروع:</strong> ${c.branches.length} | <strong>عدد بنود الخصم:</strong> ${state.discounts.length}</p>
+        <p><strong>ملف العقد المختوم:</strong> ${state.uploadedFile || 'عقد-مختوم-مرفق.pdf'}</p>
+      `;
+    }
+
+    function returnToDraft() {
+      state.status = 'draft';
+      updateStatusUI();
+      document.getElementById('liveSuccessBox').style.display = 'none';
+      alert('تم إرجاع الطلب إلى حالة مسودة (Draft) لتعديل البيانات.');
+      goToStep(1);
+    }
+
+    function approveAndPublish() {
+      state.status = 'live';
+      updateStatusUI();
+      document.getElementById('liveSuccessBox').style.display = 'block';
+      document.getElementById('officerActions').style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStatusUI();
+      renderDiscountMatrix();
+    });
+  </script>
+</body>
+</html>
